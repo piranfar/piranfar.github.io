@@ -37,6 +37,8 @@
   {
     "listing": "/mb-ascp.html",
     "items": [
+      "/mb-ascp/06-human-microbial-genetics.html",
+      "/mb-ascp/05-biochemical-reagents-assay-design.html",
       "/mb-ascp/04-genetic-code-and-translation.html",
       "/mb-ascp/03-transcription-rna-processing.html",
       "/mb-ascp/02-dna-replication.html",

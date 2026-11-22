@@ -1,0 +1,296 @@
+---
+title: "MB 5. Biochemical reagents and assay design"
+description: "DNA and RNA polymerases, reverse transcriptase, nucleases, ligase, Proteinase K, primer and probe design, hydrolysis and beacon chemistries, and a complete molecular-assay design checklist."
+author: "Vahhab Piranfar"
+date: "2026-11-21"
+lesson: 5
+categories: [MB-ASCP]
+---
+
+```{=html}
+<p class="mb-kicker">MB(ASCP) study notes · Lesson 5</p>
+```
+
+A molecular assay is a system, not a primer sequence. The exam expects you to pick the right enzyme for the template, know what a polymerase needs chemically, design primers and probes that stay specific under the chosen stringency, and place controls that catch contamination, inhibition, and nonspecific product.
+
+::: {.callout-note}
+## Scope
+Original study notes for MB(ASCP) and MB(ASCPi) preparation, reconstructed from the supplied Lessons 4–6 high-yield review (Lesson 5 section). Diagrams and quiz items are original. This is not an official ASCP publication and does not reproduce examination questions. Confirm the current Board of Certification content guideline for your sitting.
+:::
+
+## Enzymes by job, not by brand name
+
+Memorize the job first. Brand and kit names change; catalytic roles do not.
+
+| Enzyme / reagent | Primary function | Typical use |
+|---|---|---|
+| DNA-dependent DNA polymerase | Synthesizes DNA from a DNA template; needs a primer 3′-OH | Amplification and DNA synthesis |
+| Reverse transcriptase | Synthesizes cDNA from an RNA template | RNA-virus detection; expression work; RT-PCR workflows |
+| RNA polymerase | Synthesizes RNA from a DNA template | In-vitro transcription; probe or RNA reagent production |
+| Endonuclease | Cleaves phosphodiester bonds *within* a strand | Restriction digestion; sequence-specific cleavage |
+| Exonuclease | Removes nucleotides from a strand *end* | Primer removal, proofreading, end polishing (enzyme-dependent) |
+| DNA ligase | Joins DNA ends by forming phosphodiester bonds | Fragment joining; adapter ligation; cloning constructs |
+| Nuclease | General term for nucleic-acid degrading enzymes | Specificity varies; always ask which substrate and which end |
+| Proteinase K | Broad-spectrum protease that digests proteins | Protein removal during nucleic-acid extraction |
+
+**Endo- vs exo-** is a favorite trap. Endonuclease cuts inside. Exonuclease chews from an end. “Nuclease” alone is not a complete answer.
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of endonuclease cut within a strand versus exonuclease removal from an end">
+  <rect width="780" height="300" fill="#F8FAFC"/>
+  <text x="32" y="36" fill="#334155" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Where the cut happens matters</text>
+  <rect x="32" y="58" width="340" height="200" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="202" y="90" text-anchor="middle" fill="#4338CA" font-family="Outfit, sans-serif" font-size="15" font-weight="700">Endonuclease</text>
+  <line x1="70" y1="140" x2="334" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <line x1="202" y1="118" x2="202" y2="162" stroke="#B91C1C" stroke-width="4"/>
+  <polygon points="202,118 196,130 208,130" fill="#B91C1C"/>
+  <polygon points="202,162 196,150 208,150" fill="#B91C1C"/>
+  <text x="202" y="198" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="13">cleaves within the chain</text>
+  <text x="202" y="220" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="13">restriction enzymes · many RNases</text>
+  <rect x="408" y="58" width="340" height="200" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="578" y="90" text-anchor="middle" fill="#0F766E" font-family="Outfit, sans-serif" font-size="15" font-weight="700">Exonuclease</text>
+  <line x1="448" y1="140" x2="708" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="448,140 466,130 466,150" fill="#0F766E"/>
+  <text x="470" y="126" fill="#0F766E" font-family="Outfit, sans-serif" font-size="13" font-weight="700">5′ or 3′ end</text>
+  <text x="578" y="198" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="13">removes nucleotides from an end</text>
+  <text x="578" y="220" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="13">proofreading · primer cleanup</text>
+  <text x="32" y="286" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. Ask “inside or from an end?” before naming the enzyme class.</text>
+</svg>
+<p class="learn-caption">Restriction digests are endonuclease reactions. Polymerase proofreading is usually a 3′→5′ exonuclease activity on the same enzyme.</p>
+</div>
+```
+
+## What a DNA polymerase actually needs
+
+DNA polymerases do not invent DNA from scratch. They extend a primer on a template.
+
+Requirements:
+
+1. **Template** — DNA for a DNA-dependent DNA polymerase
+2. **Primer with a free 3′-OH** — synthesis adds to that hydroxyl
+3. **dNTPs** — dATP, dCTP, dGTP, dTTP
+4. **Divalent metal cofactor** — commonly **Mg²⁺**
+5. **Buffer and ionic conditions** suited to the enzyme
+
+Synthesis proceeds **5′→3′**. Some polymerases also have **3′→5′ exonuclease proofreading**, which removes a misincorporated nucleotide and raises fidelity. Thermostability, processivity, fidelity, and proofreading differ by enzyme. Match the enzyme to the assay: high-fidelity cloning is not the same problem as a rugged diagnostic PCR on fragmented DNA.
+
+Reverse transcriptase uses an **RNA template** to make DNA (cDNA). If the specimen is RNA and the readout is a DNA amplification, reverse transcription is required first—or the chemistry must include an RT step.
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 780 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DNA polymerase extending a primer on a template with dNTPs and magnesium">
+  <rect width="780" height="280" fill="#F8FAFC"/>
+  <text x="32" y="36" fill="#334155" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Polymerase chemistry in one picture</text>
+  <text x="32" y="78" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="14">Template</text>
+  <line x1="120" y1="72" x2="620" y2="72" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+  <text x="640" y="78" fill="#64748B" font-family="Outfit, sans-serif" font-size="14" font-weight="700">3′</text>
+  <text x="100" y="78" fill="#64748B" font-family="Outfit, sans-serif" font-size="14" font-weight="700">5′</text>
+  <text x="32" y="128" fill="#0F766E" font-family="IBM Plex Sans, sans-serif" font-size="14">Primer</text>
+  <line x1="120" y1="122" x2="340" y2="122" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="340" cy="122" r="10" fill="#0F766E"/>
+  <text x="358" y="126" fill="#0F766E" font-family="Outfit, sans-serif" font-size="14" font-weight="700">3′-OH</text>
+  <line x1="350" y1="122" x2="520" y2="122" stroke="#4338CA" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <text x="540" y="126" fill="#4338CA" font-family="Outfit, sans-serif" font-size="14" font-weight="700">new DNA 5′→3′</text>
+  <rect x="120" y="168" width="140" height="54" rx="10" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="190" y="200" text-anchor="middle" fill="#312E81" font-family="Outfit, sans-serif" font-size="14" font-weight="700">dNTPs</text>
+  <rect x="290" y="168" width="140" height="54" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="360" y="200" text-anchor="middle" fill="#92400E" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Mg²⁺</text>
+  <rect x="460" y="168" width="200" height="54" rx="10" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>
+  <text x="560" y="200" text-anchor="middle" fill="#115E59" font-family="Outfit, sans-serif" font-size="14" font-weight="700">polymerase + buffer</text>
+  <text x="32" y="260" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. No free 3′-OH → no extension. Wrong metal or buffer → weak or nonspecific product.</text>
+</svg>
+<p class="learn-caption">Mg²⁺ concentration interacts with primer annealing and polymerase activity. “More Mg²⁺” is not automatically better.</p>
+</div>
+```
+
+## Primer design checklist
+
+Primers define the flanks of the intended amplicon. Design mistakes create dimers, off-target product, or silent failure on poor specimens.
+
+| Check | Why it matters |
+|---|---|
+| Compatible Tm for the pair | Uneven annealing favors the colder primer or nonspecific binding |
+| Low self-complementarity / hairpins | Especially dangerous at 3′ ends |
+| Low primer–primer complementarity | Primer-dimers compete with target amplification |
+| Target specificity | BLAST or equivalent against relevant non-targets |
+| Amplicon length suited to specimen | Shorter targets often win on fragmented nucleic acid |
+| Concentration and annealing conditions | Interact with Mg²⁺ and polymerase choice |
+
+Optimization is assay-specific. A primer that “looks fine” on paper can still fail under the thermal and ionic conditions of the run.
+
+## Probes: how signal is made
+
+A **probe** is a labeled nucleic-acid sequence that hybridizes to a complementary target. Sequence and hybridization stringency set specificity. A mismatch can reduce hybridization, especially near the center of a short allele-specific probe.
+
+| Probe concept | Distinguishing feature |
+|---|---|
+| Hydrolysis probe (TaqMan-style) | Bound probe is cleaved by polymerase **5′ nuclease** activity during extension; reporter separates from quencher → fluorescence rises |
+| Molecular beacon | Hairpin keeps reporter and quencher close when unbound; target binding opens the stem → fluorescence rises |
+| Hybridization probe pair | Two nearby probes; signal when both hybridize appropriately, often by energy transfer |
+| Allele-specific probe | Designed to discriminate variants; mismatch position and stringency decide discrimination |
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hydrolysis probe cleavage versus molecular beacon hairpin opening">
+  <rect width="800" height="320" fill="#F8FAFC"/>
+  <text x="28" y="34" fill="#334155" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Two common real-time probe logics</text>
+  <rect x="28" y="52" width="360" height="230" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="208" y="84" text-anchor="middle" fill="#4338CA" font-family="Outfit, sans-serif" font-size="15" font-weight="700">Hydrolysis probe</text>
+  <line x1="70" y1="130" x2="346" y2="130" stroke="#94A3B8" stroke-width="5"/>
+  <rect x="130" y="112" width="150" height="36" rx="8" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+  <circle cx="145" cy="130" r="8" fill="#16A34A"/>
+  <circle cx="265" cy="130" r="8" fill="#64748B"/>
+  <text x="155" y="126" fill="#166534" font-family="Outfit, sans-serif" font-size="11" font-weight="700">R</text>
+  <text x="255" y="126" fill="#334155" font-family="Outfit, sans-serif" font-size="11" font-weight="700">Q</text>
+  <path d="M208 148 L208 175" stroke="#B91C1C" stroke-width="3"/>
+  <text x="208" y="198" text-anchor="middle" fill="#991B1B" font-family="IBM Plex Sans, sans-serif" font-size="12">5′ nuclease cleaves probe</text>
+  <text x="208" y="220" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="12">R separates from Q → signal</text>
+  <text x="208" y="250" text-anchor="middle" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="12">needs polymerase extension</text>
+  <rect x="412" y="52" width="360" height="230" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="592" y="84" text-anchor="middle" fill="#0F766E" font-family="Outfit, sans-serif" font-size="15" font-weight="700">Molecular beacon</text>
+  <path d="M520 150 C520 110, 560 100, 592 100 C624 100, 664 110, 664 150" fill="none" stroke="#0F766E" stroke-width="4"/>
+  <line x1="520" y1="150" x2="560" y2="190" stroke="#0F766E" stroke-width="4"/>
+  <line x1="664" y1="150" x2="624" y2="190" stroke="#0F766E" stroke-width="4"/>
+  <circle cx="520" cy="150" r="8" fill="#16A34A"/>
+  <circle cx="664" cy="150" r="8" fill="#64748B"/>
+  <text x="592" y="220" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="12">closed hairpin: R near Q</text>
+  <text x="592" y="242" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="12">target opens stem → signal</text>
+  <text x="592" y="264" text-anchor="middle" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="12">cleavage not required</text>
+  <text x="28" y="308" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. R = reporter, Q = quencher. Both strategies report hybridization, by different physical routes.</text>
+</svg>
+<p class="learn-caption">If an item asks why a TaqMan-style signal appears during extension, the answer is polymerase 5′ nuclease activity on a hybridized probe.</p>
+</div>
+```
+
+## Assay design as a decision tree
+
+Work in this order:
+
+1. **Define the analyte** — DNA, RNA, specific variant, transcript abundance, or microbial target.
+2. **Define intended use** — qualitative detection, quantification, genotyping, or sequence characterization.
+3. **Choose chemistry** — enzyme(s), primers, probes, labels, and detection must fit the analyte and the reportable result.
+4. **Build controls** — positive; negative / no-template; and an internal, extraction, or amplification control as appropriate.
+5. **Anticipate failure modes** — contamination, inhibition, poor target quality, nonspecific amplification, primer-dimers, probe mismatch, and missing or misinterpreted controls.
+
+Design principle: **specificity is a property of the complete system**—target, oligonucleotides, reaction chemistry, thermal/ionic conditions, controls, and interpretation—not of a primer sequence alone.
+
+| Failure you see | First things to reconsider |
+|---|---|
+| No signal, controls OK | Extraction, target integrity, primers, annealing, enzyme choice |
+| No signal, internal control also fails | Inhibition or gross amplification failure |
+| Signal in no-template control | Contamination or primer-dimer / nonspecific product |
+| Unexpected genotype call | Allele-specific probe design, stringency, mixed template |
+
+## Say these without looking
+
+- DNA polymerase needs template, primer 3′-OH, dNTPs, and usually Mg²⁺; synthesis is 5′→3′.
+- Reverse transcriptase makes DNA from RNA; RNA polymerase makes RNA from DNA.
+- Endonuclease cuts inside; exonuclease removes from an end.
+- Ligase seals nicks by making phosphodiester bonds; Proteinase K digests proteins during extraction.
+- Proofreading is typically 3′→5′ exonuclease activity and raises fidelity.
+- Primer design: matched Tm, low 3′ complementarity, specificity, length suited to specimen quality.
+- Hydrolysis probes: 5′ nuclease cleavage separates reporter from quencher.
+- Molecular beacons: hairpin opens on target binding.
+- Assay specificity belongs to the whole system, including controls and interpretation.
+
+Previous: [Genetic code and translation](04-genetic-code-and-translation.qmd). Next: [Human and microbial genetics](06-human-microbial-genetics.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
+
+## Check yourself
+
+Ten original questions. Answer all of them before checking; the explanation appears with the key.
+
+```{=html}
+<div class="mb-quiz" data-mb-quiz>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">1. Which enzyme synthesizes DNA using an RNA template?</p>
+    <label><input type="radio" name="d5q1" value="a"> DNA-dependent DNA polymerase</label>
+    <label><input type="radio" name="d5q1" value="b"> Reverse transcriptase</label>
+    <label><input type="radio" name="d5q1" value="c"> RNA polymerase</label>
+    <label><input type="radio" name="d5q1" value="d"> DNA ligase</label>
+    <p class="mb-q-why" hidden>Reverse transcriptase makes complementary DNA from RNA. DNA-dependent DNA polymerase uses a DNA template. RNA polymerase makes RNA from DNA.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">2. DNA polymerase can extend which chemical group on the primer?</p>
+    <label><input type="radio" name="d5q2" value="a"> A free 5′ phosphate only</label>
+    <label><input type="radio" name="d5q2" value="b"> A 2′-OH on deoxyribose</label>
+    <label><input type="radio" name="d5q2" value="c"> A free 3′-OH</label>
+    <label><input type="radio" name="d5q2" value="d"> An unpaired nitrogenous base</label>
+    <p class="mb-q-why" hidden>Nucleotides are added to the primer 3′-OH, so the new strand grows 5′→3′.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">3. Which statement correctly contrasts endonuclease and exonuclease activity?</p>
+    <label><input type="radio" name="d5q3" value="a"> Endonuclease cleaves within a strand; exonuclease removes nucleotides from an end</label>
+    <label><input type="radio" name="d5q3" value="b"> Both only cut RNA</label>
+    <label><input type="radio" name="d5q3" value="c"> Exonuclease joins DNA ends; endonuclease seals nicks</label>
+    <label><input type="radio" name="d5q3" value="d"> Endonuclease requires a primer 3′-OH</label>
+    <p class="mb-q-why" hidden>Position of the cut defines the class. Ligase joins ends; polymerases need the 3′-OH.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">4. Proofreading by many DNA polymerases is primarily which activity?</p>
+    <label><input type="radio" name="d5q4" value="a"> 5′→3′ polymerase activity alone</label>
+    <label><input type="radio" name="d5q4" value="b"> 5′ nuclease hydrolysis of probes</label>
+    <label><input type="radio" name="d5q4" value="c"> 3′→5′ exonuclease removal of misincorporated nucleotides</label>
+    <label><input type="radio" name="d5q4" value="d"> Proteinase K digestion of template DNA</label>
+    <p class="mb-q-why" hidden>Editing removes the wrong nucleotide from the growing 3′ end. Hydrolysis-probe cleavage uses 5′ nuclease activity during extension and is a different job.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">5. Strong complementarity between the 3′ ends of a primer pair most directly increases risk of:</p>
+    <label><input type="radio" name="d5q5" value="a"> Higher proofreading fidelity</label>
+    <label><input type="radio" name="d5q5" value="b"> Primer-dimer formation</label>
+    <label><input type="radio" name="d5q5" value="c"> Mandatory reverse transcription</label>
+    <label><input type="radio" name="d5q5" value="d"> Mitochondrial inheritance patterns</label>
+    <p class="mb-q-why" hidden>3′ complementary primers can extend on each other, producing dimers that compete with the intended amplicon.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">6. In a TaqMan-style hydrolysis-probe assay, fluorescence increases primarily because:</p>
+    <label><input type="radio" name="d5q6" value="a"> Polymerase 5′ nuclease activity cleaves the hybridized probe and separates reporter from quencher</label>
+    <label><input type="radio" name="d5q6" value="b"> The probe forms a covalent bond with Proteinase K</label>
+    <label><input type="radio" name="d5q6" value="c"> Ligase joins the reporter to the quencher</label>
+    <label><input type="radio" name="d5q6" value="d"> Mg²⁺ fluoresces when dNTPs are depleted</label>
+    <p class="mb-q-why" hidden>Cleavage during extension physically separates the dyes. Molecular beacons instead open a hairpin without requiring cleavage.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">7. A molecular beacon increases fluorescence when:</p>
+    <label><input type="radio" name="d5q7" value="a"> The stem stays closed in the absence of target</label>
+    <label><input type="radio" name="d5q7" value="b"> Ligase seals Okazaki fragments</label>
+    <label><input type="radio" name="d5q7" value="c"> Target hybridization opens the hairpin and separates reporter from quencher</label>
+    <label><input type="radio" name="d5q7" value="d"> The probe is covalently destroyed by exonuclease III only</label>
+    <p class="mb-q-why" hidden>Unbound beacon is quenched by the stem. Binding to target opens the structure and allows signal.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">8. Proteinase K is included during many nucleic-acid extractions primarily to:</p>
+    <label><input type="radio" name="d5q8" value="a"> Synthesize cDNA from mRNA</label>
+    <label><input type="radio" name="d5q8" value="b"> Digest proteins that can interfere with recovery or downstream enzymes</label>
+    <label><input type="radio" name="d5q8" value="c"> Provide the primer 3′-OH</label>
+    <label><input type="radio" name="d5q8" value="d"> Quench TaqMan reporters</label>
+    <p class="mb-q-why" hidden>It is a protease. Removing protein protects nucleic acids and clears inhibitors for later enzymatic steps.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">9. You need qualitative detection of an RNA virus by a DNA-amplification readout. Which statement is required?</p>
+    <label><input type="radio" name="d5q9" value="a"> Only DNA ligase is needed</label>
+    <label><input type="radio" name="d5q9" value="b"> Only an endonuclease digest is needed</label>
+    <label><input type="radio" name="d5q9" value="c"> A reverse-transcription step (or RT-capable chemistry) is required before or with DNA amplification</label>
+    <label><input type="radio" name="d5q9" value="d"> RNA polymerase must copy the viral RNA into more RNA for PCR</label>
+    <p class="mb-q-why" hidden>Standard DNA polymerases do not use RNA templates. cDNA must be made first, or the kit must include reverse transcriptase.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">10. Which control most directly flags reagent or workspace contamination that produces amplicon without added specimen nucleic acid?</p>
+    <label><input type="radio" name="d5q10" value="a"> No-template / negative control</label>
+    <label><input type="radio" name="d5q10" value="b"> Positive control alone</label>
+    <label><input type="radio" name="d5q10" value="c"> An allele-specific probe without primers</label>
+    <label><input type="radio" name="d5q10" value="d"> Omitting Mg²⁺ from every well</label>
+    <p class="mb-q-why" hidden>A no-template control should stay negative. Signal there points to contamination or nonspecific product such as primer-dimers under the detection chemistry.</p>
+  </div>
+  <div class="mb-quiz-actions">
+    <button type="button" class="mb-quiz-check">Check answers</button>
+    <button type="button" class="mb-quiz-reset">Try again</button>
+  </div>
+  <p class="mb-quiz-score" aria-live="polite"></p>
+</div>
+<script src="mb-quiz.js"></script>
+```
+
+## Sources and figure note
+
+All figures on this page are original SVG study schematics created for this lesson. No third-party images are embedded. The primary lesson source is the supplied *MB(ASCP) Lessons 4–6 Consolidated High-Yield Review* (Lesson 5: Biochemical Reagents and Molecular Assay Design), which identifies Lela Buckingham, *Molecular Diagnostics: Fundamentals, Methods, and Clinical Applications*, as the course textbook basis. Probe-chemistry and control-strategy details are standard molecular-diagnostics teaching points expanded for exam reasoning. Use the current ASCP Board of Certification content guideline to confirm scope for your examination date.

@@ -1,0 +1,337 @@
+---
+title: "MB 6. Human and microbial genetics"
+description: "Human genome organization, nucleosomes, mtDNA and heteroplasmy, plasmids and phages, horizontal gene transfer, mutation classes, protein structure levels, Mendelian and mitochondrial inheritance, and germline versus somatic variants."
+author: "Vahhab Piranfar"
+date: "2026-11-21"
+lesson: 6
+categories: [MB-ASCP]
+---
+
+```{=html}
+<p class="mb-kicker">MB(ASCP) study notes · Lesson 6</p>
+```
+
+This lesson ties human chromosomal genetics to the microbial genetics that drive antimicrobial resistance and laboratory genotyping. Keep inheritance patterns, mutation arithmetic (especially frameshifts), and the three horizontal-transfer routes in separate mental drawers—exam items love to mix them.
+
+::: {.callout-note}
+## Scope
+Original study notes for MB(ASCP) and MB(ASCPi) preparation, reconstructed from the supplied Lessons 4–6 high-yield review (Lesson 6 section). Diagrams and quiz items are original. This is not an official ASCP publication and does not reproduce examination questions. Confirm the current Board of Certification content guideline for your sitting.
+:::
+
+## Human genome organization
+
+Typical human somatic cells are **diploid** with **46 chromosomes**: 22 autosomal pairs plus one sex-chromosome pair (XX or XY). Gametes are **haploid** with **23 chromosomes**.
+
+| Term | Meaning |
+|---|---|
+| Gene | Functional DNA unit |
+| Locus | Chromosomal location of a gene or marker |
+| Allele | Alternative sequence at a locus |
+| Genotype | Genetic constitution at the loci of interest |
+| Phenotype | Observable or measurable characteristics |
+
+Chromatin packaging starts with the **nucleosome**: about **147 bp** of DNA wrapped around a histone **core octamer**—two copies each of **H2A, H2B, H3, and H4**. **H1** is a **linker** histone, not part of the core octamer.
+
+**Euchromatin** is generally less condensed and more transcriptionally accessible. **Heterochromatin** is generally more condensed and less accessible. Accessibility is a tendency, not a guarantee that every euchromatic gene is on and every heterochromatic region is silent.
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nucleosome core octamer with DNA wrap and H1 linker histone">
+  <rect width="780" height="260" fill="#F8FAFC"/>
+  <text x="32" y="36" fill="#334155" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Nucleosome: DNA + histone octamer</text>
+  <ellipse cx="260" cy="140" rx="110" ry="78" fill="#E0E7FF" stroke="#4338CA" stroke-width="3"/>
+  <circle cx="230" cy="120" r="22" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/><text x="230" y="125" text-anchor="middle" fill="#115E59" font-family="Outfit, sans-serif" font-size="11" font-weight="700">H2A</text>
+  <circle cx="290" cy="120" r="22" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/><text x="290" y="125" text-anchor="middle" fill="#115E59" font-family="Outfit, sans-serif" font-size="11" font-weight="700">H2B</text>
+  <circle cx="230" cy="165" r="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="230" y="170" text-anchor="middle" fill="#92400E" font-family="Outfit, sans-serif" font-size="11" font-weight="700">H3</text>
+  <circle cx="290" cy="165" r="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="290" y="170" text-anchor="middle" fill="#92400E" font-family="Outfit, sans-serif" font-size="11" font-weight="700">H4</text>
+  <path d="M140 90 C180 40, 340 40, 380 90 C420 140, 420 180, 360 210 C300 240, 180 230, 140 180 C100 130, 100 120, 140 90" fill="none" stroke="#334155" stroke-width="5"/>
+  <text x="400" y="100" fill="#334155" font-family="IBM Plex Sans, sans-serif" font-size="14">~147 bp DNA on the core</text>
+  <rect x="480" y="120" width="70" height="40" rx="10" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="515" y="145" text-anchor="middle" fill="#991B1B" font-family="Outfit, sans-serif" font-size="14" font-weight="700">H1</text>
+  <text x="570" y="145" fill="#991B1B" font-family="IBM Plex Sans, sans-serif" font-size="14">linker (not in octamer)</text>
+  <text x="400" y="190" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="13">Core = 2× H2A, H2B, H3, H4</text>
+  <text x="32" y="246" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. Counting H1 inside the octamer is a common exam mistake.</text>
+</svg>
+<p class="learn-caption">Remember 147 bp and the four core histones as pairs. H1 packages higher-order fiber, but it is not a core histone.</p>
+</div>
+```
+
+## Mitochondrial DNA
+
+Human **mtDNA** is **circular, double-stranded**, about **16.6 kb**, with **37 genes**: **13** protein-coding, **22** tRNA, and **2** rRNA genes.
+
+Transmission is typically **maternal**. An affected father does not usually transmit mtDNA variants to offspring.
+
+| Term | Meaning |
+|---|---|
+| Homoplasmy | Mitochondrial genomes in a cell/tissue are essentially the same sequence |
+| Heteroplasmy | A mixture of mtDNA genotypes exists |
+| Threshold effect | Phenotype appears when mutant load exceeds a tissue-specific functional threshold |
+
+Variant proportion and tissue distribution can change severity even when the DNA change is the same.
+
+## Microbial genomes, plasmids, and phages
+
+Many bacteria keep a principal **circular double-stranded chromosome** in a **nucleoid** (no membrane-bound nucleus). Exceptions exist, but the exam default is circular chromosome + optional plasmids.
+
+**Plasmids** are independently replicating extrachromosomal DNA. They may carry antimicrobial-resistance, virulence, or metabolic genes. An **origin of replication (ori)** supports replication.
+
+The **F plasmid** encodes conjugative-transfer functions. **F⁺** cells can donate to **F⁻** recipients. **Hfr** cells have the F factor integrated into the chromosome and can transfer chromosomal genes during conjugation.
+
+**Bacteriophages** infect bacteria:
+
+| Cycle | What happens |
+|---|---|
+| Lytic | Phage replication leads to host-cell lysis and release of virions |
+| Lysogenic | Phage DNA persists as a **prophage** and may later enter the lytic cycle |
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three horizontal gene transfer routes: transformation, transduction, conjugation">
+  <rect width="800" height="300" fill="#F8FAFC"/>
+  <text x="28" y="34" fill="#334155" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Horizontal gene transfer: three vehicles</text>
+  <rect x="28" y="55" width="236" height="200" rx="14" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="146" y="88" text-anchor="middle" fill="#4338CA" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Transformation</text>
+  <circle cx="100" cy="140" r="28" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="100" y="145" text-anchor="middle" fill="#312E81" font-family="Outfit, sans-serif" font-size="12" font-weight="700">cell</text>
+  <line x1="150" y1="140" x2="210" y2="140" stroke="#334155" stroke-width="3" stroke-dasharray="6 5"/>
+  <text x="180" y="128" text-anchor="middle" fill="#334155" font-family="IBM Plex Sans, sans-serif" font-size="11">naked DNA</text>
+  <text x="146" y="210" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="12">uptake from environment</text>
+  <rect x="282" y="55" width="236" height="200" rx="14" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="400" y="88" text-anchor="middle" fill="#0F766E" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Transduction</text>
+  <polygon points="360,130 390,115 420,130 390,145" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>
+  <line x1="390" y1="145" x2="390" y2="170" stroke="#0F766E" stroke-width="3"/>
+  <circle cx="440" cy="155" r="26" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <text x="400" y="210" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="12">phage carries bacterial DNA</text>
+  <rect x="536" y="55" width="236" height="200" rx="14" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="654" y="88" text-anchor="middle" fill="#C2410C" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Conjugation</text>
+  <circle cx="600" cy="150" r="26" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="600" y="155" text-anchor="middle" fill="#92400E" font-family="Outfit, sans-serif" font-size="11" font-weight="700">F⁺</text>
+  <circle cx="710" cy="150" r="26" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/><text x="710" y="155" text-anchor="middle" fill="#475569" font-family="Outfit, sans-serif" font-size="11" font-weight="700">F⁻</text>
+  <line x1="626" y1="150" x2="684" y2="150" stroke="#C2410C" stroke-width="4"/>
+  <text x="654" y="210" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="12">direct contact · often plasmid</text>
+  <text x="28" y="284" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. Same DNA molecule can travel by different routes; the vehicle defines the mechanism name.</text>
+</svg>
+<p class="learn-caption">Generalized transduction can move many chromosomal regions. Specialized transduction moves genes near the prophage integration site.</p>
+</div>
+```
+
+## Horizontal gene transfer
+
+| Mechanism | DNA source / vehicle | Defining feature |
+|---|---|---|
+| Transformation | Free extracellular DNA | Recipient takes up naked DNA |
+| Transduction | Bacteriophage | Phage transfers bacterial DNA |
+| Conjugation | Donor bacterial cell | Direct cell-to-cell contact and transfer machinery; often plasmid-mediated |
+
+Do not confuse **vertical** inheritance (parent to offspring) with these **horizontal** routes between cells.
+
+## Mutation classes and consequences
+
+| Variant class | Definition / likely consequence |
+|---|---|
+| SNV / substitution | One nucleotide replaced; may be synonymous, missense, or nonsense |
+| Synonymous (silent) | Codon changes; amino acid unchanged (splicing/expression effects still possible) |
+| Missense | Substitution changes one amino acid to another |
+| Nonsense | Substitution creates a premature stop codon |
+| Indel | Insertion or deletion of nucleotides |
+| Frameshift | Coding indel whose length is **not** divisible by three |
+| In-frame indel | Indel length divisible by three; frame preserved |
+| Chromosomal rearrangement | Large deletion, duplication, inversion, or translocation |
+| Aneuploidy | Abnormal chromosome number (gain or loss of chromosomes) |
+
+**Frameshift rule:** coding indels of 1, 2, 4, 5… nucleotides generally shift the reading frame; indels of 3, 6, 9… generally preserve it.
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frameshift versus in-frame deletion of one codon">
+  <rect width="780" height="250" fill="#F8FAFC"/>
+  <text x="32" y="34" fill="#334155" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Reading-frame arithmetic</text>
+  <text x="32" y="70" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="14">Wild type</text>
+  <rect x="120" y="50" width="70" height="36" rx="6" fill="#CCFBF1"/><text x="155" y="74" text-anchor="middle" fill="#115E59" font-family="Outfit, sans-serif" font-size="14" font-weight="700">AUG</text>
+  <rect x="200" y="50" width="70" height="36" rx="6" fill="#E0E7FF"/><text x="235" y="74" text-anchor="middle" fill="#312E81" font-family="Outfit, sans-serif" font-size="14" font-weight="700">UUU</text>
+  <rect x="280" y="50" width="70" height="36" rx="6" fill="#E0E7FF"/><text x="315" y="74" text-anchor="middle" fill="#312E81" font-family="Outfit, sans-serif" font-size="14" font-weight="700">GGC</text>
+  <rect x="360" y="50" width="70" height="36" rx="6" fill="#FEE2E2"/><text x="395" y="74" text-anchor="middle" fill="#991B1B" font-family="Outfit, sans-serif" font-size="14" font-weight="700">UAA</text>
+  <text x="32" y="130" fill="#C2410C" font-family="IBM Plex Sans, sans-serif" font-size="14">−1 nt (frameshift)</text>
+  <rect x="160" y="110" width="70" height="36" rx="6" fill="#FEF3C7"/><text x="195" y="134" text-anchor="middle" fill="#92400E" font-family="Outfit, sans-serif" font-size="14" font-weight="700">AUG</text>
+  <rect x="240" y="110" width="70" height="36" rx="6" fill="#FEF3C7"/><text x="275" y="134" text-anchor="middle" fill="#92400E" font-family="Outfit, sans-serif" font-size="13" font-weight="700">UUG</text>
+  <rect x="320" y="110" width="70" height="36" rx="6" fill="#FEF3C7"/><text x="355" y="134" text-anchor="middle" fill="#92400E" font-family="Outfit, sans-serif" font-size="13" font-weight="700">GCU</text>
+  <text x="410" y="134" fill="#C2410C" font-family="IBM Plex Sans, sans-serif" font-size="13">downstream frame rewritten</text>
+  <text x="32" y="190" fill="#0F766E" font-family="IBM Plex Sans, sans-serif" font-size="14">−3 nt (in-frame)</text>
+  <rect x="160" y="170" width="70" height="36" rx="6" fill="#CCFBF1"/><text x="195" y="194" text-anchor="middle" fill="#115E59" font-family="Outfit, sans-serif" font-size="14" font-weight="700">AUG</text>
+  <rect x="240" y="170" width="70" height="36" rx="6" fill="#E0E7FF"/><text x="275" y="194" text-anchor="middle" fill="#312E81" font-family="Outfit, sans-serif" font-size="14" font-weight="700">GGC</text>
+  <rect x="320" y="170" width="70" height="36" rx="6" fill="#FEE2E2"/><text x="355" y="194" text-anchor="middle" fill="#991B1B" font-family="Outfit, sans-serif" font-size="14" font-weight="700">UAA</text>
+  <text x="410" y="194" fill="#0F766E" font-family="IBM Plex Sans, sans-serif" font-size="13">one codon lost; frame kept</text>
+  <text x="32" y="236" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. Divisibility by three is the exam shortcut—not a claim that every in-frame change is benign.</text>
+</svg>
+<p class="learn-caption">A frameshift often creates a premature stop later. An in-frame indel can still destroy function if a critical residue is lost.</p>
+</div>
+```
+
+## Protein structure levels
+
+| Level | Description |
+|---|---|
+| Primary | Linear amino-acid sequence |
+| Secondary | Local folds such as α-helices and β-sheets (mainly backbone H-bonds) |
+| Tertiary | 3D fold of one polypeptide |
+| Quaternary | Assembly of multiple polypeptide subunits |
+
+A DNA variant can change an amino acid and alter folding, stability, binding, or activity. The label “missense” does not by itself prove pathogenicity; biochemical context and functional evidence matter.
+
+## Mendelian and mitochondrial inheritance
+
+| Pattern | High-yield pedigree clue |
+|---|---|
+| Autosomal dominant | Often successive generations; either sex affected; heterozygous parent may transmit to ~50% of children |
+| Autosomal recessive | May appear among siblings with unaffected carrier parents |
+| X-linked recessive | More common in males; **no father-to-son** transmission; affected father passes his X to **all daughters** |
+| Mitochondrial | Maternal transmission; heteroplasmy and tissue load modify severity |
+
+### Calculation you must be able to write
+
+For carrier × carrier (**Aa × Aa**):
+
+- P(affected **aa**) = 1/4 = **25%**
+- P(carrier **Aa**) = 2/4 = **50%**
+- P(non-carrier **AA**) = 1/4 = **25%**
+
+Each pregnancy is independent. Previous children’s genotypes do not change the next pregnancy’s probabilities.
+
+## Germline versus somatic variants
+
+| | Germline | Somatic |
+|---|---|---|
+| Origin | Present in the inherited genome | Arise after fertilization in a cell lineage |
+| Tissue pattern | Detectable in non-tumor / constitutional tissue | Present in a subset of cells (e.g., tumor) |
+| Offspring | May be transmitted | Not transmitted unless the germline is also affected |
+
+A variant found in tumor DNA but absent from an appropriate non-tumor specimen supports a **somatic** origin.
+
+**Variant of uncertain significance (VUS)** is not the same as pathogenic. Interpretation integrates population frequency, phenotype, inheritance, segregation, functional data, and technical quality.
+
+## Cross-lesson contrasts worth drilling
+
+| Do not confuse | Correct distinction |
+|---|---|
+| Codon vs anticodon | Codon on mRNA; anticodon on tRNA |
+| Synthetase vs ribosome | Synthetase charges tRNA; ribosome decodes and makes peptide bonds |
+| Endonuclease vs exonuclease | Inside cut vs end removal |
+| DNA polymerase vs reverse transcriptase | DNA template vs RNA→DNA |
+| Transformation / transduction / conjugation | Naked DNA / phage / cell contact |
+| Germline vs somatic | Constitutional vs acquired in a lineage |
+| Frameshift vs in-frame indel | Length not ÷3 vs length ÷3 |
+
+## Say these without looking
+
+- Diploid somatic cells: 46 chromosomes; gametes: 23.
+- Nucleosome ~147 bp; octamer = 2×H2A/H2B/H3/H4; H1 is linker.
+- mtDNA ~16.6 kb, 37 genes (13 + 22 + 2); usually maternal; heteroplasmy matters.
+- Plasmids replicate with an ori; F plasmid enables conjugation; Hfr is integrated F.
+- Lytic = lysis; lysogeny = prophage persistence.
+- HGT: transformation = naked DNA; transduction = phage; conjugation = contact.
+- Frameshift: coding indel not divisible by three.
+- Aa × Aa → 25% aa, 50% Aa, 25% AA.
+- X-linked recessive: no father-to-son transmission.
+- Germline is constitutional; somatic is acquired—compare tumor with non-tumor when relevant.
+- VUS ≠ pathogenic.
+
+Previous: [Biochemical reagents and assay design](05-biochemical-reagents-assay-design.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
+
+## Check yourself
+
+Ten original questions. Answer all of them before checking; the explanation appears with the key.
+
+```{=html}
+<div class="mb-quiz" data-mb-quiz>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">1. Which statement about the nucleosome core is correct?</p>
+    <label><input type="radio" name="d6q1" value="a"> It contains one copy each of H1, H2A, H2B, and H3</label>
+    <label><input type="radio" name="d6q1" value="b"> It wraps about 16.6 kb of mtDNA</label>
+    <label><input type="radio" name="d6q1" value="c"> About 147 bp of DNA wrap a histone octamer of two copies each of H2A, H2B, H3, and H4</label>
+    <label><input type="radio" name="d6q1" value="d"> H1 is required inside the octamer for DNA wrapping</label>
+    <p class="mb-q-why" hidden>The core octamer excludes H1. Roughly 147 bp of DNA wrap the four paired core histones.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">2. Human mitochondrial DNA typically shows which inheritance pattern?</p>
+    <label><input type="radio" name="d6q2" value="a"> Father-to-son only</label>
+    <label><input type="radio" name="d6q2" value="b"> Maternal transmission</label>
+    <label><input type="radio" name="d6q2" value="c"> Equal biparental transmission every generation</label>
+    <label><input type="radio" name="d6q2" value="d"> X-linked recessive only</label>
+    <p class="mb-q-why" hidden>mtDNA is usually transmitted from the mother. An affected father does not ordinarily pass mtDNA variants to children.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">3. Heteroplasmy means:</p>
+    <label><input type="radio" name="d6q3" value="a"> A mixture of mtDNA genotypes exists within a cell or tissue</label>
+    <label><input type="radio" name="d6q3" value="b"> All mtDNA copies are identical</label>
+    <label><input type="radio" name="d6q3" value="c"> The nuclear genome has 47 chromosomes</label>
+    <label><input type="radio" name="d6q3" value="d"> A phage has integrated as a prophage</label>
+    <p class="mb-q-why" hidden>Homoplasmy is uniformity; heteroplasmy is a mixture. Mutant load can cross a phenotypic threshold.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">4. Uptake of naked extracellular DNA by a competent bacterium is:</p>
+    <label><input type="radio" name="d6q4" value="a"> Conjugation</label>
+    <label><input type="radio" name="d6q4" value="b"> Transduction</label>
+    <label><input type="radio" name="d6q4" value="c"> Transformation</label>
+    <label><input type="radio" name="d6q4" value="d"> Lysogeny</label>
+    <p class="mb-q-why" hidden>Transformation uses free DNA. Transduction uses phage. Conjugation uses direct cell contact.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">5. Bacteriophage-mediated transfer of bacterial DNA is:</p>
+    <label><input type="radio" name="d6q5" value="a"> Transformation</label>
+    <label><input type="radio" name="d6q5" value="b"> Transduction</label>
+    <label><input type="radio" name="d6q5" value="c"> Autosomal dominant inheritance</label>
+    <label><input type="radio" name="d6q5" value="d"> Nonsense-mediated decay</label>
+    <p class="mb-q-why" hidden>The phage is the vehicle. Generalized transduction can move many regions; specialized transduction moves genes near the prophage site.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">6. A one-nucleotide insertion in a coding exon most directly produces:</p>
+    <label><input type="radio" name="d6q6" value="a"> A frameshift</label>
+    <label><input type="radio" name="d6q6" value="b"> An in-frame indel</label>
+    <label><input type="radio" name="d6q6" value="c"> Synonymous substitution only</label>
+    <label><input type="radio" name="d6q6" value="d"> Aneuploidy of chromosome 21</label>
+    <p class="mb-q-why" hidden>Length change not divisible by three shifts the downstream codon frame. A three-base insertion would be in-frame.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">7. For autosomal recessive Aa × Aa, the probability that a child is affected (aa) is:</p>
+    <label><input type="radio" name="d6q7" value="a"> 0%</label>
+    <label><input type="radio" name="d6q7" value="b"> 50%</label>
+    <label><input type="radio" name="d6q7" value="c"> 25%</label>
+    <label><input type="radio" name="d6q7" value="d"> 100%</label>
+    <p class="mb-q-why" hidden>Punnett square: AA 25%, Aa 50%, aa 25%. Each pregnancy is independent.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">8. Which pedigree feature is most characteristic of X-linked recessive inheritance?</p>
+    <label><input type="radio" name="d6q8" value="a"> Father-to-son transmission of the trait</label>
+    <label><input type="radio" name="d6q8" value="b"> No father-to-son transmission; affected fathers pass the X to all daughters</label>
+    <label><input type="radio" name="d6q8" value="c"> Strict maternal transmission of mtDNA only</label>
+    <label><input type="radio" name="d6q8" value="d"> Only females can be affected</label>
+    <p class="mb-q-why" hidden>Sons get their X from the mother. An affected father’s X goes to daughters, not sons.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">9. A variant detected in tumor DNA but absent from matched non-tumor tissue is best described as:</p>
+    <label><input type="radio" name="d6q9" value="a"> Somatic</label>
+    <label><input type="radio" name="d6q9" value="b"> Germline</label>
+    <label><input type="radio" name="d6q9" value="c"> Necessarily pathogenic</label>
+    <label><input type="radio" name="d6q9" value="d"> Necessarily a VUS</label>
+    <p class="mb-q-why" hidden>Absence from constitutional tissue supports an acquired (somatic) origin. Pathogenicity is a separate interpretive step.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">10. An Hfr bacterial cell is best described as:</p>
+    <label><input type="radio" name="d6q10" value="a"> A cell that cannot conjugate</label>
+    <label><input type="radio" name="d6q10" value="b"> A phage in the lytic cycle only</label>
+    <label><input type="radio" name="d6q10" value="c"> A cell with the F factor integrated into the chromosome, able to transfer chromosomal genes</label>
+    <label><input type="radio" name="d6q10" value="d"> A haploid human gamete</label>
+    <p class="mb-q-why" hidden>Hfr = high-frequency recombination donor because integrated F can mobilize chromosomal DNA during conjugation.</p>
+  </div>
+  <div class="mb-quiz-actions">
+    <button type="button" class="mb-quiz-check">Check answers</button>
+    <button type="button" class="mb-quiz-reset">Try again</button>
+  </div>
+  <p class="mb-quiz-score" aria-live="polite"></p>
+</div>
+<script src="mb-quiz.js"></script>
+```
+
+## Sources and figure note
+
+All figures on this page are original SVG study schematics created for this lesson. No third-party images are embedded. The primary lesson source is the supplied *MB(ASCP) Lessons 4–6 Consolidated High-Yield Review* (Lesson 6: Human and Microbial Genetics), which identifies Lela Buckingham, *Molecular Diagnostics: Fundamentals, Methods, and Clinical Applications*, as the course textbook basis—including human genome and chromosome overview material associated with Chapter 7 in that text. Inheritance calculations and HGT contrasts follow standard molecular-genetics teaching used for clinical board prep. Use the current ASCP Board of Certification content guideline to confirm scope for your examination date.

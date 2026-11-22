@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Vahhab Piranfar">
+<meta name="dcterms.date" content="2026-11-21">
+<meta name="description" content="DNA and RNA polymerases, reverse transcriptase, nucleases, ligase, Proteinase K, primer and probe design, hydrolysis and beacon chemistries, and a complete molecular-assay design checklist.">
+
+<title>MB 5. Biochemical reagents and assay design – Vahhab Piranfar</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../profile.jpg" rel="icon" type="image/jpeg">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e129801d9c101e069b00c6e0cce4b65f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Vahhab Piranfar",
+  "url": "https://vahhabpiranfar.com/",
+  "image": "https://vahhabpiranfar.com/profile.jpg",
+  "jobTitle": "Molecular Microbiologist and Computational Researcher",
+  "description": "Molecular microbiologist and computational researcher working on antimicrobial resistance, antibiotic PK/PD modeling, bacterial modeling, and reproducible evidence synthesis.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Jersey City",
+    "addressRegion": "NJ",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://orcid.org/0000-0003-3653-5739",
+    "https://scholar.google.com/citations?user=o2GdH2oAAAAJ&hl=en",
+    "https://www.linkedin.com/in/vahhab-piranfar/",
+    "https://www.researchgate.net/profile/Vahhab-Piranfar",
+    "https://github.com/piranfar",
+    "https://ssrn.com/abstract=7533152"
+  ],
+  "knowsAbout": [
+    "Antimicrobial resistance",
+    "Antibiotic PK/PD",
+    "Pharmacometrics",
+    "Bacterial modeling",
+    "Clinical microbiology",
+    "Monte Carlo simulation",
+    "Reproducible research"
+  ]
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;family=Outfit:wght@400;600;700;800;900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="MB 5. Biochemical reagents and assay design – Vahhab Piranfar">
+<meta property="og:description" content="DNA and RNA polymerases, reverse transcriptase, nucleases, ligase, Proteinase K, primer and probe design, hydrolysis and beacon chemistries, and a complete molecular-assay design checklist.">
+<meta property="og:image" content="https://vahhabpiranfar.com/mb-ascp/profile.jpg">
+<meta property="og:site_name" content="Vahhab Piranfar">
+<meta name="twitter:title" content="MB 5. Biochemical reagents and assay design – Vahhab Piranfar">
+<meta name="twitter:description" content="DNA and RNA polymerases, reverse transcriptase, nucleases, ligase, Proteinase K, primer and probe design, hydrolysis and beacon chemistries, and a complete molecular-assay design checklist.">
+<meta name="twitter:image" content="https://vahhabpiranfar.com/mb-ascp/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Vahhab Piranfar</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../learning.html"> 
+<span class="menu-text">Learning</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../blog.html"> 
+<span class="menu-text">Discuss &amp; Review</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#enzymes-by-job-not-by-brand-name" id="toc-enzymes-by-job-not-by-brand-name" class="nav-link active" data-scroll-target="#enzymes-by-job-not-by-brand-name">Enzymes by job, not by brand name</a></li>
+  <li><a href="#what-a-dna-polymerase-actually-needs" id="toc-what-a-dna-polymerase-actually-needs" class="nav-link" data-scroll-target="#what-a-dna-polymerase-actually-needs">What a DNA polymerase actually needs</a></li>
+  <li><a href="#primer-design-checklist" id="toc-primer-design-checklist" class="nav-link" data-scroll-target="#primer-design-checklist">Primer design checklist</a></li>
+  <li><a href="#probes-how-signal-is-made" id="toc-probes-how-signal-is-made" class="nav-link" data-scroll-target="#probes-how-signal-is-made">Probes: how signal is made</a></li>
+  <li><a href="#assay-design-as-a-decision-tree" id="toc-assay-design-as-a-decision-tree" class="nav-link" data-scroll-target="#assay-design-as-a-decision-tree">Assay design as a decision tree</a></li>
+  <li><a href="#say-these-without-looking" id="toc-say-these-without-looking" class="nav-link" data-scroll-target="#say-these-without-looking">Say these without looking</a></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
+  <li><a href="#sources-and-figure-note" id="toc-sources-and-figure-note" class="nav-link" data-scroll-target="#sources-and-figure-note">Sources and figure note</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">MB 5. Biochemical reagents and assay design</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">MB-ASCP</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    DNA and RNA polymerases, reverse transcriptase, nucleases, ligase, Proteinase K, primer and probe design, hydrolysis and beacon chemistries, and a complete molecular-assay design checklist.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Vahhab Piranfar </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 21, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p class="mb-kicker">MB(ASCP) study notes · Lesson 5</p>
+<p>A molecular assay is a system, not a primer sequence. The exam expects you to pick the right enzyme for the template, know what a polymerase needs chemically, design primers and probes that stay specific under the chosen stringency, and place controls that catch contamination, inhibition, and nonspecific product.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Original study notes for MB(ASCP) and MB(ASCPi) preparation, reconstructed from the supplied Lessons 4–6 high-yield review (Lesson 5 section). Diagrams and quiz items are original. This is not an official ASCP publication and does not reproduce examination questions. Confirm the current Board of Certification content guideline for your sitting.</p>
+</div>
+</div>
+<section id="enzymes-by-job-not-by-brand-name" class="level2">
+<h2 class="anchored" data-anchor-id="enzymes-by-job-not-by-brand-name">Enzymes by job, not by brand name</h2>
+<p>Memorize the job first. Brand and kit names change; catalytic roles do not.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Enzyme / reagent</th>
+<th>Primary function</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DNA-dependent DNA polymerase</td>
+<td>Synthesizes DNA from a DNA template; needs a primer 3′-OH</td>
+<td>Amplification and DNA synthesis</td>
+</tr>
+<tr class="even">
+<td>Reverse transcriptase</td>
+<td>Synthesizes cDNA from an RNA template</td>
+<td>RNA-virus detection; expression work; RT-PCR workflows</td>
+</tr>
+<tr class="odd">
+<td>RNA polymerase</td>
+<td>Synthesizes RNA from a DNA template</td>
+<td>In-vitro transcription; probe or RNA reagent production</td>
+</tr>
+<tr class="even">
+<td>Endonuclease</td>
+<td>Cleaves phosphodiester bonds <em>within</em> a strand</td>
+<td>Restriction digestion; sequence-specific cleavage</td>
+</tr>
+<tr class="odd">
+<td>Exonuclease</td>
+<td>Removes nucleotides from a strand <em>end</em></td>
+<td>Primer removal, proofreading, end polishing (enzyme-dependent)</td>
+</tr>
+<tr class="even">
+<td>DNA ligase</td>
+<td>Joins DNA ends by forming phosphodiester bonds</td>
+<td>Fragment joining; adapter ligation; cloning constructs</td>
+</tr>
+<tr class="odd">
+<td>Nuclease</td>
+<td>General term for nucleic-acid degrading enzymes</td>
+<td>Specificity varies; always ask which substrate and which end</td>
+</tr>
+<tr class="even">
+<td>Proteinase K</td>
+<td>Broad-spectrum protease that digests proteins</td>
+<td>Protein removal during nucleic-acid extraction</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Endo- vs exo-</strong> is a favorite trap. Endonuclease cuts inside. Exonuclease chews from an end. “Nuclease” alone is not a complete answer.</p>
+<div class="learn-figure">
+<svg viewbox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of endonuclease cut within a strand versus exonuclease removal from an end">
+  <rect width="780" height="300" fill="#F8FAFC"></rect>
+  <text x="32" y="36" fill="#334155" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Where the cut happens matters</text>
+  <rect x="32" y="58" width="340" height="200" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="2"></rect>
+  <text x="202" y="90" text-anchor="middle" fill="#4338CA" font-family="Outfit, sans-serif" font-size="15" font-weight="700">Endonuclease</text>
+  <line x1="70" y1="140" x2="334" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"></line>
+  <line x1="202" y1="118" x2="202" y2="162" stroke="#B91C1C" stroke-width="4"></line>
+  <polygon points="202,118 196,130 208,130" fill="#B91C1C"></polygon>
+  <polygon points="202,162 196,150 208,150" fill="#B91C1C"></polygon>
+  <text x="202" y="198" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="13">cleaves within the chain</text>
+  <text x="202" y="220" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="13">restriction enzymes · many RNases</text>
+  <rect x="408" y="58" width="340" height="200" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="2"></rect>
+  <text x="578" y="90" text-anchor="middle" fill="#0F766E" font-family="Outfit, sans-serif" font-size="15" font-weight="700">Exonuclease</text>
+  <line x1="448" y1="140" x2="708" y2="140" stroke="#334155" stroke-width="6" stroke-linecap="round"></line>
+  <polygon points="448,140 466,130 466,150" fill="#0F766E"></polygon>
+  <text x="470" y="126" fill="#0F766E" font-family="Outfit, sans-serif" font-size="13" font-weight="700">5′ or 3′ end</text>
+  <text x="578" y="198" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="13">removes nucleotides from an end</text>
+  <text x="578" y="220" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="13">proofreading · primer cleanup</text>
+  <text x="32" y="286" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. Ask “inside or from an end?” before naming the enzyme class.</text>
+</svg>
+<p class="learn-caption">Restriction digests are endonuclease reactions. Polymerase proofreading is usually a 3′→5′ exonuclease activity on the same enzyme.</p>
+</div>
+</section>
+<section id="what-a-dna-polymerase-actually-needs" class="level2">
+<h2 class="anchored" data-anchor-id="what-a-dna-polymerase-actually-needs">What a DNA polymerase actually needs</h2>
+<p>DNA polymerases do not invent DNA from scratch. They extend a primer on a template.</p>
+<p>Requirements:</p>
+<ol type="1">
+<li><strong>Template</strong> — DNA for a DNA-dependent DNA polymerase</li>
+<li><strong>Primer with a free 3′-OH</strong> — synthesis adds to that hydroxyl</li>
+<li><strong>dNTPs</strong> — dATP, dCTP, dGTP, dTTP</li>
+<li><strong>Divalent metal cofactor</strong> — commonly <strong>Mg²⁺</strong></li>
+<li><strong>Buffer and ionic conditions</strong> suited to the enzyme</li>
+</ol>
+<p>Synthesis proceeds <strong>5′→3′</strong>. Some polymerases also have <strong>3′→5′ exonuclease proofreading</strong>, which removes a misincorporated nucleotide and raises fidelity. Thermostability, processivity, fidelity, and proofreading differ by enzyme. Match the enzyme to the assay: high-fidelity cloning is not the same problem as a rugged diagnostic PCR on fragmented DNA.</p>
+<p>Reverse transcriptase uses an <strong>RNA template</strong> to make DNA (cDNA). If the specimen is RNA and the readout is a DNA amplification, reverse transcription is required first—or the chemistry must include an RT step.</p>
+<div class="learn-figure">
+<svg viewbox="0 0 780 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DNA polymerase extending a primer on a template with dNTPs and magnesium">
+  <rect width="780" height="280" fill="#F8FAFC"></rect>
+  <text x="32" y="36" fill="#334155" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Polymerase chemistry in one picture</text>
+  <text x="32" y="78" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="14">Template</text>
+  <line x1="120" y1="72" x2="620" y2="72" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"></line>
+  <text x="640" y="78" fill="#64748B" font-family="Outfit, sans-serif" font-size="14" font-weight="700">3′</text>
+  <text x="100" y="78" fill="#64748B" font-family="Outfit, sans-serif" font-size="14" font-weight="700">5′</text>
+  <text x="32" y="128" fill="#0F766E" font-family="IBM Plex Sans, sans-serif" font-size="14">Primer</text>
+  <line x1="120" y1="122" x2="340" y2="122" stroke="#0F766E" stroke-width="6" stroke-linecap="round"></line>
+  <circle cx="340" cy="122" r="10" fill="#0F766E"></circle>
+  <text x="358" y="126" fill="#0F766E" font-family="Outfit, sans-serif" font-size="14" font-weight="700">3′-OH</text>
+  <line x1="350" y1="122" x2="520" y2="122" stroke="#4338CA" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"></line>
+  <text x="540" y="126" fill="#4338CA" font-family="Outfit, sans-serif" font-size="14" font-weight="700">new DNA 5′→3′</text>
+  <rect x="120" y="168" width="140" height="54" rx="10" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"></rect>
+  <text x="190" y="200" text-anchor="middle" fill="#312E81" font-family="Outfit, sans-serif" font-size="14" font-weight="700">dNTPs</text>
+  <rect x="290" y="168" width="140" height="54" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"></rect>
+  <text x="360" y="200" text-anchor="middle" fill="#92400E" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Mg²⁺</text>
+  <rect x="460" y="168" width="200" height="54" rx="10" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"></rect>
+  <text x="560" y="200" text-anchor="middle" fill="#115E59" font-family="Outfit, sans-serif" font-size="14" font-weight="700">polymerase + buffer</text>
+  <text x="32" y="260" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. No free 3′-OH → no extension. Wrong metal or buffer → weak or nonspecific product.</text>
+</svg>
+<p class="learn-caption">Mg²⁺ concentration interacts with primer annealing and polymerase activity. “More Mg²⁺” is not automatically better.</p>
+</div>
+</section>
+<section id="primer-design-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="primer-design-checklist">Primer design checklist</h2>
+<p>Primers define the flanks of the intended amplicon. Design mistakes create dimers, off-target product, or silent failure on poor specimens.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Compatible Tm for the pair</td>
+<td>Uneven annealing favors the colder primer or nonspecific binding</td>
+</tr>
+<tr class="even">
+<td>Low self-complementarity / hairpins</td>
+<td>Especially dangerous at 3′ ends</td>
+</tr>
+<tr class="odd">
+<td>Low primer–primer complementarity</td>
+<td>Primer-dimers compete with target amplification</td>
+</tr>
+<tr class="even">
+<td>Target specificity</td>
+<td>BLAST or equivalent against relevant non-targets</td>
+</tr>
+<tr class="odd">
+<td>Amplicon length suited to specimen</td>
+<td>Shorter targets often win on fragmented nucleic acid</td>
+</tr>
+<tr class="even">
+<td>Concentration and annealing conditions</td>
+<td>Interact with Mg²⁺ and polymerase choice</td>
+</tr>
+</tbody>
+</table>
+<p>Optimization is assay-specific. A primer that “looks fine” on paper can still fail under the thermal and ionic conditions of the run.</p>
+</section>
+<section id="probes-how-signal-is-made" class="level2">
+<h2 class="anchored" data-anchor-id="probes-how-signal-is-made">Probes: how signal is made</h2>
+<p>A <strong>probe</strong> is a labeled nucleic-acid sequence that hybridizes to a complementary target. Sequence and hybridization stringency set specificity. A mismatch can reduce hybridization, especially near the center of a short allele-specific probe.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Probe concept</th>
+<th>Distinguishing feature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hydrolysis probe (TaqMan-style)</td>
+<td>Bound probe is cleaved by polymerase <strong>5′ nuclease</strong> activity during extension; reporter separates from quencher → fluorescence rises</td>
+</tr>
+<tr class="even">
+<td>Molecular beacon</td>
+<td>Hairpin keeps reporter and quencher close when unbound; target binding opens the stem → fluorescence rises</td>
+</tr>
+<tr class="odd">
+<td>Hybridization probe pair</td>
+<td>Two nearby probes; signal when both hybridize appropriately, often by energy transfer</td>
+</tr>
+<tr class="even">
+<td>Allele-specific probe</td>
+<td>Designed to discriminate variants; mismatch position and stringency decide discrimination</td>
+</tr>
+</tbody>
+</table>
+<div class="learn-figure">
+<svg viewbox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hydrolysis probe cleavage versus molecular beacon hairpin opening">
+  <rect width="800" height="320" fill="#F8FAFC"></rect>
+  <text x="28" y="34" fill="#334155" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Two common real-time probe logics</text>
+  <rect x="28" y="52" width="360" height="230" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="2"></rect>
+  <text x="208" y="84" text-anchor="middle" fill="#4338CA" font-family="Outfit, sans-serif" font-size="15" font-weight="700">Hydrolysis probe</text>
+  <line x1="70" y1="130" x2="346" y2="130" stroke="#94A3B8" stroke-width="5"></line>
+  <rect x="130" y="112" width="150" height="36" rx="8" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"></rect>
+  <circle cx="145" cy="130" r="8" fill="#16A34A"></circle>
+  <circle cx="265" cy="130" r="8" fill="#64748B"></circle>
+  <text x="155" y="126" fill="#166534" font-family="Outfit, sans-serif" font-size="11" font-weight="700">R</text>
+  <text x="255" y="126" fill="#334155" font-family="Outfit, sans-serif" font-size="11" font-weight="700">Q</text>
+  <path d="M208 148 L208 175" stroke="#B91C1C" stroke-width="3"></path>
+  <text x="208" y="198" text-anchor="middle" fill="#991B1B" font-family="IBM Plex Sans, sans-serif" font-size="12">5′ nuclease cleaves probe</text>
+  <text x="208" y="220" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="12">R separates from Q → signal</text>
+  <text x="208" y="250" text-anchor="middle" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="12">needs polymerase extension</text>
+  <rect x="412" y="52" width="360" height="230" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="2"></rect>
+  <text x="592" y="84" text-anchor="middle" fill="#0F766E" font-family="Outfit, sans-serif" font-size="15" font-weight="700">Molecular beacon</text>
+  <path d="M520 150 C520 110, 560 100, 592 100 C624 100, 664 110, 664 150" fill="none" stroke="#0F766E" stroke-width="4"></path>
+  <line x1="520" y1="150" x2="560" y2="190" stroke="#0F766E" stroke-width="4"></line>
+  <line x1="664" y1="150" x2="624" y2="190" stroke="#0F766E" stroke-width="4"></line>
+  <circle cx="520" cy="150" r="8" fill="#16A34A"></circle>
+  <circle cx="664" cy="150" r="8" fill="#64748B"></circle>
+  <text x="592" y="220" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="12">closed hairpin: R near Q</text>
+  <text x="592" y="242" text-anchor="middle" fill="#475569" font-family="IBM Plex Sans, sans-serif" font-size="12">target opens stem → signal</text>
+  <text x="592" y="264" text-anchor="middle" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="12">cleavage not required</text>
+  <text x="28" y="308" fill="#64748B" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. R = reporter, Q = quencher. Both strategies report hybridization, by different physical routes.</text>
+</svg>
+<p class="learn-caption">If an item asks why a TaqMan-style signal appears during extension, the answer is polymerase 5′ nuclease activity on a hybridized probe.</p>
+</div>
+</section>
+<section id="assay-design-as-a-decision-tree" class="level2">
+<h2 class="anchored" data-anchor-id="assay-design-as-a-decision-tree">Assay design as a decision tree</h2>
+<p>Work in this order:</p>
+<ol type="1">
+<li><strong>Define the analyte</strong> — DNA, RNA, specific variant, transcript abundance, or microbial target.</li>
+<li><strong>Define intended use</strong> — qualitative detection, quantification, genotyping, or sequence characterization.</li>
+<li><strong>Choose chemistry</strong> — enzyme(s), primers, probes, labels, and detection must fit the analyte and the reportable result.</li>
+<li><strong>Build controls</strong> — positive; negative / no-template; and an internal, extraction, or amplification control as appropriate.</li>
+<li><strong>Anticipate failure modes</strong> — contamination, inhibition, poor target quality, nonspecific amplification, primer-dimers, probe mismatch, and missing or misinterpreted controls.</li>
+</ol>
+<p>Design principle: <strong>specificity is a property of the complete system</strong>—target, oligonucleotides, reaction chemistry, thermal/ionic conditions, controls, and interpretation—not of a primer sequence alone.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Failure you see</th>
+<th>First things to reconsider</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No signal, controls OK</td>
+<td>Extraction, target integrity, primers, annealing, enzyme choice</td>
+</tr>
+<tr class="even">
+<td>No signal, internal control also fails</td>
+<td>Inhibition or gross amplification failure</td>
+</tr>
+<tr class="odd">
+<td>Signal in no-template control</td>
+<td>Contamination or primer-dimer / nonspecific product</td>
+</tr>
+<tr class="even">
+<td>Unexpected genotype call</td>
+<td>Allele-specific probe design, stringency, mixed template</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="say-these-without-looking" class="level2">
+<h2 class="anchored" data-anchor-id="say-these-without-looking">Say these without looking</h2>
+<ul>
+<li>DNA polymerase needs template, primer 3′-OH, dNTPs, and usually Mg²⁺; synthesis is 5′→3′.</li>
+<li>Reverse transcriptase makes DNA from RNA; RNA polymerase makes RNA from DNA.</li>
+<li>Endonuclease cuts inside; exonuclease removes from an end.</li>
+<li>Ligase seals nicks by making phosphodiester bonds; Proteinase K digests proteins during extraction.</li>
+<li>Proofreading is typically 3′→5′ exonuclease activity and raises fidelity.</li>
+<li>Primer design: matched Tm, low 3′ complementarity, specificity, length suited to specimen quality.</li>
+<li>Hydrolysis probes: 5′ nuclease cleavage separates reporter from quencher.</li>
+<li>Molecular beacons: hairpin opens on target binding.</li>
+<li>Assay specificity belongs to the whole system, including controls and interpretation.</li>
+</ul>
+<p>Previous: <a href="../mb-ascp/04-genetic-code-and-translation.html">Genetic code and translation</a>. Next: <a href="../mb-ascp/06-human-microbial-genetics.html">Human and microbial genetics</a>. All lessons: <a href="../mb-ascp.html">MB(ASCP) study notes</a>.</p>
+</section>
+<section id="check-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="check-yourself">Check yourself</h2>
+<p>Ten original questions. Answer all of them before checking; the explanation appears with the key.</p>
+<div class="mb-quiz" data-mb-quiz="">
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">1. Which enzyme synthesizes DNA using an RNA template?</p>
+    <label><input type="radio" name="d5q1" value="a"> DNA-dependent DNA polymerase</label>
+    <label><input type="radio" name="d5q1" value="b"> Reverse transcriptase</label>
+    <label><input type="radio" name="d5q1" value="c"> RNA polymerase</label>
+    <label><input type="radio" name="d5q1" value="d"> DNA ligase</label>
+    <p class="mb-q-why" hidden="">Reverse transcriptase makes complementary DNA from RNA. DNA-dependent DNA polymerase uses a DNA template. RNA polymerase makes RNA from DNA.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">2. DNA polymerase can extend which chemical group on the primer?</p>
+    <label><input type="radio" name="d5q2" value="a"> A free 5′ phosphate only</label>
+    <label><input type="radio" name="d5q2" value="b"> A 2′-OH on deoxyribose</label>
+    <label><input type="radio" name="d5q2" value="c"> A free 3′-OH</label>
+    <label><input type="radio" name="d5q2" value="d"> An unpaired nitrogenous base</label>
+    <p class="mb-q-why" hidden="">Nucleotides are added to the primer 3′-OH, so the new strand grows 5′→3′.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">3. Which statement correctly contrasts endonuclease and exonuclease activity?</p>
+    <label><input type="radio" name="d5q3" value="a"> Endonuclease cleaves within a strand; exonuclease removes nucleotides from an end</label>
+    <label><input type="radio" name="d5q3" value="b"> Both only cut RNA</label>
+    <label><input type="radio" name="d5q3" value="c"> Exonuclease joins DNA ends; endonuclease seals nicks</label>
+    <label><input type="radio" name="d5q3" value="d"> Endonuclease requires a primer 3′-OH</label>
+    <p class="mb-q-why" hidden="">Position of the cut defines the class. Ligase joins ends; polymerases need the 3′-OH.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">4. Proofreading by many DNA polymerases is primarily which activity?</p>
+    <label><input type="radio" name="d5q4" value="a"> 5′→3′ polymerase activity alone</label>
+    <label><input type="radio" name="d5q4" value="b"> 5′ nuclease hydrolysis of probes</label>
+    <label><input type="radio" name="d5q4" value="c"> 3′→5′ exonuclease removal of misincorporated nucleotides</label>
+    <label><input type="radio" name="d5q4" value="d"> Proteinase K digestion of template DNA</label>
+    <p class="mb-q-why" hidden="">Editing removes the wrong nucleotide from the growing 3′ end. Hydrolysis-probe cleavage uses 5′ nuclease activity during extension and is a different job.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">5. Strong complementarity between the 3′ ends of a primer pair most directly increases risk of:</p>
+    <label><input type="radio" name="d5q5" value="a"> Higher proofreading fidelity</label>
+    <label><input type="radio" name="d5q5" value="b"> Primer-dimer formation</label>
+    <label><input type="radio" name="d5q5" value="c"> Mandatory reverse transcription</label>
+    <label><input type="radio" name="d5q5" value="d"> Mitochondrial inheritance patterns</label>
+    <p class="mb-q-why" hidden="">3′ complementary primers can extend on each other, producing dimers that compete with the intended amplicon.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">6. In a TaqMan-style hydrolysis-probe assay, fluorescence increases primarily because:</p>
+    <label><input type="radio" name="d5q6" value="a"> Polymerase 5′ nuclease activity cleaves the hybridized probe and separates reporter from quencher</label>
+    <label><input type="radio" name="d5q6" value="b"> The probe forms a covalent bond with Proteinase K</label>
+    <label><input type="radio" name="d5q6" value="c"> Ligase joins the reporter to the quencher</label>
+    <label><input type="radio" name="d5q6" value="d"> Mg²⁺ fluoresces when dNTPs are depleted</label>
+    <p class="mb-q-why" hidden="">Cleavage during extension physically separates the dyes. Molecular beacons instead open a hairpin without requiring cleavage.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">7. A molecular beacon increases fluorescence when:</p>
+    <label><input type="radio" name="d5q7" value="a"> The stem stays closed in the absence of target</label>
+    <label><input type="radio" name="d5q7" value="b"> Ligase seals Okazaki fragments</label>
+    <label><input type="radio" name="d5q7" value="c"> Target hybridization opens the hairpin and separates reporter from quencher</label>
+    <label><input type="radio" name="d5q7" value="d"> The probe is covalently destroyed by exonuclease III only</label>
+    <p class="mb-q-why" hidden="">Unbound beacon is quenched by the stem. Binding to target opens the structure and allows signal.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">8. Proteinase K is included during many nucleic-acid extractions primarily to:</p>
+    <label><input type="radio" name="d5q8" value="a"> Synthesize cDNA from mRNA</label>
+    <label><input type="radio" name="d5q8" value="b"> Digest proteins that can interfere with recovery or downstream enzymes</label>
+    <label><input type="radio" name="d5q8" value="c"> Provide the primer 3′-OH</label>
+    <label><input type="radio" name="d5q8" value="d"> Quench TaqMan reporters</label>
+    <p class="mb-q-why" hidden="">It is a protease. Removing protein protects nucleic acids and clears inhibitors for later enzymatic steps.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">9. You need qualitative detection of an RNA virus by a DNA-amplification readout. Which statement is required?</p>
+    <label><input type="radio" name="d5q9" value="a"> Only DNA ligase is needed</label>
+    <label><input type="radio" name="d5q9" value="b"> Only an endonuclease digest is needed</label>
+    <label><input type="radio" name="d5q9" value="c"> A reverse-transcription step (or RT-capable chemistry) is required before or with DNA amplification</label>
+    <label><input type="radio" name="d5q9" value="d"> RNA polymerase must copy the viral RNA into more RNA for PCR</label>
+    <p class="mb-q-why" hidden="">Standard DNA polymerases do not use RNA templates. cDNA must be made first, or the kit must include reverse transcriptase.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">10. Which control most directly flags reagent or workspace contamination that produces amplicon without added specimen nucleic acid?</p>
+    <label><input type="radio" name="d5q10" value="a"> No-template / negative control</label>
+    <label><input type="radio" name="d5q10" value="b"> Positive control alone</label>
+    <label><input type="radio" name="d5q10" value="c"> An allele-specific probe without primers</label>
+    <label><input type="radio" name="d5q10" value="d"> Omitting Mg²⁺ from every well</label>
+    <p class="mb-q-why" hidden="">A no-template control should stay negative. Signal there points to contamination or nonspecific product such as primer-dimers under the detection chemistry.</p>
+  </div>
+  <div class="mb-quiz-actions">
+    <button type="button" class="mb-quiz-check">Check answers</button>
+    <button type="button" class="mb-quiz-reset">Try again</button>
+  </div>
+  <p class="mb-quiz-score" aria-live="polite"></p>
+</div>
+<script src="mb-quiz.js"></script>
+</section>
+<section id="sources-and-figure-note" class="level2">
+<h2 class="anchored" data-anchor-id="sources-and-figure-note">Sources and figure note</h2>
+<p>All figures on this page are original SVG study schematics created for this lesson. No third-party images are embedded. The primary lesson source is the supplied <em>MB(ASCP) Lessons 4–6 Consolidated High-Yield Review</em> (Lesson 5: Biochemical Reagents and Molecular Assay Design), which identifies Lela Buckingham, <em>Molecular Diagnostics: Fundamentals, Methods, and Clinical Applications</em>, as the course textbook basis. Probe-chemistry and control-strategy details are standard molecular-diagnostics teaching points expanded for exam reasoning. Use the current ASCP Board of Certification content guideline to confirm scope for your examination date.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/vahhabpiranfar\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Vahhab Piranfar — Molecular Microbiologist · Antimicrobial Resistance &amp; Computational Modeling</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/vahhab-piranfar/">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=o2GdH2oAAAAJ&amp;hl=en">
+      <i class="bi bi-google" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/piranfar">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

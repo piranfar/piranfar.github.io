@@ -305,7 +305,7 @@ For a premature stop, separate three questions: confirm the DNA variant; test wh
 - RF1 recognizes UAA/UAG; RF2 recognizes UAA/UGA; eRF1 recognizes all three.
 - Missense substitutes, nonsense stops, frameshift changes the downstream frame.
 
-Previous: [Transcription and RNA processing](03-transcription-rna-processing.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
+Previous: [Transcription and RNA processing](03-transcription-rna-processing.qmd). Next: [Biochemical reagents and assay design](05-biochemical-reagents-assay-design.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
 
 ## Check yourself
 
