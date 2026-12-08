@@ -25,6 +25,11 @@ venv/
 .venv/
 env/
 
+# Local model-build deps (GLB is committed; rebuild with scripts/build-acinetobacter-glb.py)
+scripts/node_modules/
+scripts/package-lock.json
+scripts/package.json
+
 # Build
 *.log
 
