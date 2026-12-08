@@ -2,7 +2,7 @@
 title: "Vahhab Piranfar"
 pagetitle: "Vahhab Piranfar | Antimicrobial Resistance and Antibiotic PK/PD Modeling"
 description: "Vahhab Piranfar is a molecular microbiologist and computational researcher working on antimicrobial resistance, bacterial modeling, antibiotic PK/PD simulation, pharmacometrics, and reproducible evidence synthesis."
-keywords: "antimicrobial resistance, bacterial modeling, antibiotic PK/PD, antimicrobial pharmacometrics, Monte Carlo simulation, virtual populations, clinical microbiology, reproducible research, Acinetobacter baumannii, CRAB"
+keywords: "antimicrobial resistance, bacterial modeling, antibiotic PK/PD, antimicrobial pharmacometrics, Monte Carlo simulation, virtual populations, clinical microbiology, reproducible research, KPC-2, beta-lactamase"
 toc: false
 title-block-style: none
 page-layout: full
@@ -12,37 +12,157 @@ include-before-body: gtm-body.html
 
 ::: {.hero-panel}
 
-```{=html}
-<script type="importmap">
-{
-  "imports": {
-    "three": "./assets/js/vendor/three/three.module.js",
-    "three/addons/": "./assets/js/vendor/three/addons/"
-  }
-}
-</script>
-<div class="hero-visual" id="hero-bacterium" aria-hidden="true">
-  <canvas id="hero-bacterium-canvas" class="hero-visual-canvas"></canvas>
-  <div class="hero-visual-fallback"></div>
-</div>
-```
-
 ::: {.hero-layout}
 ::: {.hero-copy}
+<span class="hero-eyebrow">Molecular Microbiologist · EB-1A Recipient</span>
 
 # Vahhab Piranfar
 
 <p class="hero-headline">Modeling bacterial pathogens, antibiotic exposure, and antimicrobial resistance</p>
 
-<p class="hero-body">Carbapenem-resistant <em>Acinetobacter baumannii</em> (CRAB) and U.S. hospital AMR — turned into reproducible antibiotic PK/PD simulations.</p>
+<p class="hero-body">I turn clinical microbiology and antibiotic PK/PD evidence into reproducible simulations of treatment response and resistance.</p>
 
 [Explore my projects](projects.qmd){.btn .btn-light} [Read my publications](publications.qmd){.btn .btn-outline-light}
 :::
-:::
 
+::: {.hero-structure-col}
 ```{=html}
-<script type="module" src="assets/js/hero-bacterium.js"></script>
+<figure class="hero-structure">
+  <div class="hero-structure-frame" id="hero-structure-frame">
+    <img
+      class="hero-structure-fallback"
+      src="kpc2-4zbe.jpg"
+      width="640"
+      height="640"
+      alt="Crystal structure of KPC-2 beta-lactamase bound to avibactam (PDB 4ZBE)"
+      decoding="async"
+    />
+    <div id="hero-structure-viewer" class="hero-structure-viewer" aria-hidden="true"></div>
+  </div>
+  <figcaption class="hero-structure-caption">
+    PDB <a href="https://www.rcsb.org/structure/4ZBE" target="_blank" rel="noopener">4ZBE</a>
+    · KPC-2 β-lactamase + avibactam
+  </figcaption>
+</figure>
+<script>
+(function () {
+  var started = false;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function supportsWebGL() {
+    try {
+      var canvas = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext &&
+        (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      if (window.$3Dmol) {
+        resolve();
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function startViewer() {
+    var el = document.getElementById('hero-structure-viewer');
+    var frame = document.getElementById('hero-structure-frame');
+    if (!el || !window.$3Dmol) return;
+
+    var viewer = window.$3Dmol.createViewer(el, {
+      backgroundColor: 'rgba(0,0,0,0)',
+      antialias: true
+    });
+
+    window.$3Dmol.download('pdb:4ZBE', viewer, { doAssembly: false }, function () {
+      viewer.setStyle({}, {
+        cartoon: { color: 'spectrum', thickness: 0.45, arrows: true }
+      });
+      viewer.setStyle({ resn: 'NXL' }, {
+        stick: { colorscheme: 'orangeCarbon', radius: 0.22 }
+      });
+      viewer.resize();
+      viewer.zoomTo();
+      viewer.zoom(1.08);
+      if (!reduceMotion) {
+        viewer.spin('y', 0.22);
+      }
+      viewer.render();
+      if (frame) frame.classList.add('is-ready');
+      requestAnimationFrame(function () {
+        viewer.resize();
+        viewer.render();
+      });
+    });
+  }
+
+  function onActivate() {
+    if (started) return;
+    started = true;
+    loadScript('https://3Dmol.org/build/3Dmol-min.js')
+      .then(startViewer)
+      .catch(function () {
+        started = false;
+      });
+  }
+
+  function init() {
+    var frame = document.getElementById('hero-structure-frame');
+    if (!frame) return;
+    if (!supportsWebGL()) return;
+
+    function arm() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function () { onActivate(); }, { timeout: 1500 });
+      } else {
+        setTimeout(onActivate, 200);
+      }
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      arm();
+      return;
+    }
+
+    var armed = false;
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        if (!armed) {
+          armed = true;
+          arm();
+        }
+      }
+    }, { rootMargin: '80px', threshold: 0.05 });
+    io.observe(frame);
+    setTimeout(function () {
+      if (!armed) {
+        armed = true;
+        arm();
+      }
+    }, 1200);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 ```
+:::
+:::
 :::
 
 ::: {.home-metrics}

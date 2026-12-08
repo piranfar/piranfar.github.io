@@ -7,12 +7,6 @@ project:
     - profile.jpg
     - kpc2-4zbe.jpg
     - mb-ascp/mb-quiz.js
-    - assets/js/hero-bacterium.js
-    - assets/js/vendor/three/three.module.js
-    - assets/js/vendor/three/addons/loaders/GLTFLoader.js
-    - assets/js/vendor/three/addons/utils/BufferGeometryUtils.js
-    - assets/models/acinetobacter-baumannii.glb
-    - assets/models/LICENSE.md
 
 website:
   title: "Vahhab Piranfar"
