@@ -395,7 +395,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Vahhab Piranfar</h1></header>
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 <!-- Google Tag Manager (noscript) -->
 
@@ -502,11 +502,23 @@ I turn clinical microbiology and antibiotic PK/PD evidence into reproducible sim
       return;
     }
 
-    // Opaque black: transparent clearColor + dark theme compositing often blanks the ribbon
+    // Clear color matches the hero card surface so the ribbon is not in a black square.
+    // Alpha 0 when supported; otherwise solid hero-surface color. Theme toggle still
+    // triggers resize/paint (prior dark-mode blank-canvas bug).
+    var heroSurface = 0x101b2f;
     viewer = window.$3Dmol.createViewer(el, {
-      backgroundColor: '0x000000',
-      antialias: true
+      backgroundColor: heroSurface,
+      backgroundAlpha: 0,
+      antialias: true,
+      id: 'hero-structure-gl'
     });
+    if (typeof viewer.setBackgroundColor === 'function') {
+      try {
+        viewer.setBackgroundColor(heroSurface, 0);
+      } catch (e) {
+        viewer.setBackgroundColor(heroSurface);
+      }
+    }
 
     window.$3Dmol.download('pdb:4ZBE', viewer, { doAssembly: false }, function () {
       viewer.setStyle({}, {
@@ -517,7 +529,7 @@ I turn clinical microbiology and antibiotic PK/PD evidence into reproducible sim
       });
       viewer.resize();
       viewer.zoomTo();
-      viewer.zoom(1.72);
+      viewer.zoom(1.55);
       if (!reduceMotion) {
         viewer.spin('y', 0.22);
       }
