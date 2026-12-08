@@ -502,22 +502,17 @@ I turn clinical microbiology and antibiotic PK/PD evidence into reproducible sim
       return;
     }
 
-    // Clear color matches the hero card surface so the ribbon is not in a black square.
-    // Alpha 0 when supported; otherwise solid hero-surface color. Theme toggle still
-    // triggers resize/paint (prior dark-mode blank-canvas bug).
+    // Match the hero card surface (#101b2f) so the ribbon is not in a pure-black square.
+    // True GL alpha is unreliable across Quarto light/dark; solid surface color blends.
+    // Theme toggle still triggers resize/paint (prior dark-mode blank-canvas bug).
     var heroSurface = 0x101b2f;
     viewer = window.$3Dmol.createViewer(el, {
       backgroundColor: heroSurface,
-      backgroundAlpha: 0,
       antialias: true,
       id: 'hero-structure-gl'
     });
     if (typeof viewer.setBackgroundColor === 'function') {
-      try {
-        viewer.setBackgroundColor(heroSurface, 0);
-      } catch (e) {
-        viewer.setBackgroundColor(heroSurface);
-      }
+      viewer.setBackgroundColor(heroSurface);
     }
 
     window.$3Dmol.download('pdb:4ZBE', viewer, { doAssembly: false }, function () {
