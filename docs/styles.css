@@ -94,8 +94,7 @@ main {
 /* =============================================
    NAVBAR
    ============================================= */
-.navbar,
-.navbar[data-bs-theme="dark"] {
+.navbar {
   background: rgba(255, 255, 255, 0.92) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -104,8 +103,7 @@ main {
   padding: 0.7rem 1.5rem;
 }
 
-.navbar-brand,
-.navbar[data-bs-theme="dark"] .navbar-brand {
+.navbar-brand {
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
   font-size: 1.1rem;
@@ -116,8 +114,7 @@ main {
   background-clip: text;
 }
 
-.navbar-nav .nav-link,
-.navbar[data-bs-theme="dark"] .navbar-nav .nav-link {
+.navbar-nav .nav-link {
   font-weight: 500;
   font-size: 0.9rem;
   color: var(--text-2) !important;
@@ -127,9 +124,7 @@ main {
 }
 
 .navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active,
-.navbar[data-bs-theme="dark"] .navbar-nav .nav-link:hover,
-.navbar[data-bs-theme="dark"] .navbar-nav .nav-link.active {
+.navbar-nav .nav-link.active {
   color: var(--primary) !important;
   background: var(--primary-glow);
 }
@@ -2693,5 +2688,164 @@ blockquote {
 
   .learning-intro {
     padding: 1.35rem 1.25rem;
+  }
+}
+
+/* =============================================
+   LIGHT / DARK THEME (Quarto toggle + system)
+   Hero protein stage stays navy in both modes.
+   ============================================= */
+html.quarto-dark,
+html[data-bs-theme="dark"],
+body.quarto-dark,
+[data-bs-theme="dark"] {
+  --bg: #0b1220;
+  --bg-alt: #111827;
+  --surface: #151d2e;
+
+  --primary: #2dd4bf;
+  --primary-light: #5eead4;
+  --primary-dark: #14b8a6;
+  --primary-glow: rgba(45, 212, 191, 0.14);
+
+  --accent: #fb923c;
+  --accent-dark: #fdba74;
+  --accent-glow: rgba(251, 146, 60, 0.14);
+
+  --text: #f1f5f9;
+  --text-2: #e2e8f0;
+  --muted: #94a3b8;
+  --muted-light: #64748b;
+
+  --border: #243044;
+  --border-dark: #334155;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 32px 48px -12px rgba(0, 0, 0, 0.6);
+}
+
+html.quarto-dark body,
+html[data-bs-theme="dark"] body,
+body.quarto-dark {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Dark navbar — do not force the light chrome */
+html.quarto-dark .navbar,
+html[data-bs-theme="dark"] .navbar,
+body.quarto-dark .navbar,
+.navbar[data-bs-theme="dark"] {
+  background: rgba(11, 18, 32, 0.92) !important;
+  border-bottom-color: var(--border) !important;
+  box-shadow: none;
+}
+
+html.quarto-dark .navbar-nav .nav-link,
+html[data-bs-theme="dark"] .navbar-nav .nav-link,
+body.quarto-dark .navbar-nav .nav-link,
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link {
+  color: var(--text-2) !important;
+}
+
+html.quarto-dark .navbar-nav .nav-link:hover,
+html.quarto-dark .navbar-nav .nav-link.active,
+html[data-bs-theme="dark"] .navbar-nav .nav-link:hover,
+html[data-bs-theme="dark"] .navbar-nav .nav-link.active,
+body.quarto-dark .navbar-nav .nav-link:hover,
+body.quarto-dark .navbar-nav .nav-link.active,
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link:hover,
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link.active {
+  color: var(--primary-light) !important;
+  background: var(--primary-glow);
+}
+
+html.quarto-dark .navbar-toggler-icon,
+html[data-bs-theme="dark"] .navbar-toggler-icon,
+body.quarto-dark .navbar-toggler-icon {
+  filter: none;
+}
+
+/* Hero + 3Dmol panel: same stage in light and dark; keep type white */
+html.quarto-dark .hero-panel,
+html[data-bs-theme="dark"] .hero-panel,
+body.quarto-dark .hero-panel,
+html.quarto-light .hero-panel,
+html[data-bs-theme="light"] .hero-panel {
+  background: linear-gradient(135deg, #0c1424 0%, #121c30 48%, #0e1a2e 100%);
+  color: #ffffff;
+}
+
+html.quarto-dark .hero-panel h1,
+html.quarto-dark .hero-panel h2,
+html.quarto-dark .hero-panel h3,
+html.quarto-dark .hero-panel p,
+html[data-bs-theme="dark"] .hero-panel h1,
+html[data-bs-theme="dark"] .hero-panel h2,
+html[data-bs-theme="dark"] .hero-panel h3,
+html[data-bs-theme="dark"] .hero-panel p,
+body.quarto-dark .hero-panel h1,
+body.quarto-dark .hero-panel h2,
+body.quarto-dark .hero-panel h3,
+body.quarto-dark .hero-panel p {
+  color: #ffffff !important;
+}
+
+html.quarto-dark .hero-structure-frame,
+html[data-bs-theme="dark"] .hero-structure-frame,
+body.quarto-dark .hero-structure-frame {
+  border-color: rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(circle at 48% 42%, rgba(255, 255, 255, 0.07), transparent 58%),
+    rgba(6, 10, 18, 0.72);
+}
+
+html.quarto-dark .home-metrics,
+html[data-bs-theme="dark"] .home-metrics,
+body.quarto-dark .home-metrics {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html.quarto-dark .feature-card,
+html[data-bs-theme="dark"] .feature-card,
+body.quarto-dark .feature-card,
+html.quarto-dark .signature-viz,
+html[data-bs-theme="dark"] .signature-viz,
+body.quarto-dark .signature-viz {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html.quarto-dark .mb-quiz-reset,
+html[data-bs-theme="dark"] .mb-quiz-reset,
+body.quarto-dark .mb-quiz-reset {
+  background: #1e293b;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Respect OS preference before Quarto boots / when no stored choice */
+@media (prefers-color-scheme: dark) {
+  html:not(.quarto-light):not([data-bs-theme="light"]) {
+    --bg: #0b1220;
+    --bg-alt: #111827;
+    --surface: #151d2e;
+    --primary: #2dd4bf;
+    --primary-light: #5eead4;
+    --primary-dark: #14b8a6;
+    --primary-glow: rgba(45, 212, 191, 0.14);
+    --accent: #fb923c;
+    --accent-dark: #fdba74;
+    --accent-glow: rgba(251, 146, 60, 0.14);
+    --text: #f1f5f9;
+    --text-2: #e2e8f0;
+    --muted: #94a3b8;
+    --muted-light: #64748b;
+    --border: #243044;
+    --border-dark: #334155;
   }
 }

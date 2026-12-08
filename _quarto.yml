@@ -48,7 +48,9 @@ execute:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      light: cosmo
+      dark: darkly
     css: styles.css
     filters:
       - cite-box.lua
