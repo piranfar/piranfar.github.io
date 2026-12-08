@@ -93,7 +93,8 @@ include-before-body: gtm-body.html
       });
       viewer.resize();
       viewer.zoomTo();
-      viewer.zoom(1.08);
+      // Fill the smaller supporting frame; cut empty black margin around the ribbon
+      viewer.zoom(1.72);
       if (!reduceMotion) {
         viewer.spin('y', 0.22);
       }
