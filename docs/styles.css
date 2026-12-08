@@ -165,16 +165,20 @@ main {
   display: none !important;
 }
 
-/* Homepage brand lives in the hero; suppress Quarto title chrome */
-body:has(.hero-panel) #quarto-document-content > header#title-block-header {
+/* Homepage brand lives in the hero; suppress Quarto title chrome / duplicate h1 */
+body:has(.hero-panel) #quarto-document-content > header#title-block-header,
+body:has(.hero-panel) header#title-block-header {
   display: none !important;
 }
 
-/* Homepage: wider first viewport; leave learning/articles alone */
+body:has(.hero-panel) {
+  --page-max: min(78rem, 94vw);
+  --page-pad: clamp(1.25rem, 3.5vw, 3rem);
+}
+
+/* Homepage: one shared centered column for hero → footer content */
 body:has(.hero-panel) #quarto-content.page-columns,
-body:has(.hero-panel) #quarto-content.page-columns.page-rows-contents,
-body:has(.hero-panel) main#quarto-document-content,
-body:has(.hero-panel) #quarto-document-content {
+body:has(.hero-panel) #quarto-content.page-columns.page-rows-contents {
   max-width: none;
   width: 100%;
 }
@@ -183,28 +187,56 @@ body:has(.hero-panel) #quarto-content > * {
   grid-column: 1 / -1;
 }
 
+body:has(.hero-panel) main#quarto-document-content,
 body:has(.hero-panel) #quarto-document-content {
-  max-width: min(112rem, 96vw);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: clamp(1.25rem, 3.5vw, 3rem);
-  padding-right: clamp(1.25rem, 3.5vw, 3rem);
+  max-width: var(--page-max);
+  width: 100%;
+  margin-inline: auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
+/* Align navbar / footer chrome to the same column as the hero card */
+body:has(.hero-panel) .navbar .navbar-container,
+body:has(.hero-panel) .navbar > .container-fluid {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-left: var(--page-pad) !important;
+  padding-right: var(--page-pad) !important;
+  width: 100%;
+}
+
+/* Quarto centers the brand with mx-auto; pin it left to match the hero */
+body:has(.hero-panel) .navbar .navbar-brand-container {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+body:has(.hero-panel) footer.quarto-footer,
+body:has(.hero-panel) .nav-footer {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+  width: 100%;
 }
 
 body:has(.hero-panel) .hero-structure-frame {
-  max-width: min(560px, 100%);
+  max-width: 100%;
+  width: 100%;
 }
 
 /* =============================================
    HERO SECTION — protein structure, not organism mesh
+   Text leads; protein is a supporting visual (~½ prior box).
    ============================================= */
 .hero-panel {
   position: relative;
   background: linear-gradient(135deg, #0c1424 0%, #121c30 48%, #0e1a2e 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
-  padding: clamp(2.75rem, 4.5vw, 3.75rem) clamp(2rem, 4vw, 3.25rem);
-  margin-bottom: 2.5rem;
+  padding: clamp(2.1rem, 3.5vw, 2.85rem) clamp(1.75rem, 3.5vw, 3rem);
+  margin-bottom: 2rem;
   overflow: hidden;
   box-shadow: var(--shadow-xl);
 }
@@ -235,8 +267,9 @@ body:has(.hero-panel) .hero-structure-frame {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(340px, 1.15fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  row-gap: 1.5rem;
   align-items: center;
   position: relative;
   z-index: 1;
@@ -246,12 +279,13 @@ body:has(.hero-panel) .hero-structure-frame {
 .hero-structure-col {
   margin: 0;
   width: 100%;
-  justify-self: stretch;
+  max-width: 400px;
+  justify-self: end;
 }
 
 .hero-copy {
   min-width: 0;
-  max-width: 40rem;
+  max-width: none;
 }
 
 .hero-eyebrow {
@@ -310,20 +344,19 @@ body:has(.hero-panel) .hero-structure-frame {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
 }
 
 .hero-structure-frame {
   width: 100%;
-  max-width: 520px;
+  max-width: 100%;
   aspect-ratio: 1 / 1;
-  min-height: 340px;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background:
-    radial-gradient(circle at 48% 42%, rgba(255, 255, 255, 0.06), transparent 58%),
-    rgba(6, 10, 18, 0.55);
-  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.55);
+  min-height: 0;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Match hero card surface so a transparent 3Dmol canvas blends in */
+  background: transparent;
+  box-shadow: none;
   overflow: hidden;
   position: relative;
 }
@@ -348,11 +381,12 @@ body:has(.hero-panel) .hero-structure-frame {
 .hero-structure-viewer {
   width: 100%;
   height: 100%;
-  min-height: 340px;
+  min-height: 0;
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
+  background: transparent !important;
 }
 
 .hero-structure-frame.is-ready .hero-structure-viewer {
@@ -361,17 +395,29 @@ body:has(.hero-panel) .hero-structure-frame {
 
 .hero-structure-viewer canvas {
   outline: none;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: transparent !important;
+  /* Avoid theme filters / color-scheme quirks blanking WebGL */
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  color-scheme: only light;
 }
 
 .hero-structure-caption {
   font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(255, 255, 255, 0.55);
   text-align: center;
   margin: 0;
+  max-width: 16rem;
+  line-height: 1.35;
 }
 
 .hero-structure-caption a {
@@ -1953,33 +1999,38 @@ blockquote {
 @media (max-width: 900px) {
   .hero-layout {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    column-gap: 0;
+    row-gap: 1.35rem;
+  }
+
+  .hero-copy {
+    order: 0;
   }
 
   .hero-structure-col {
-    order: -1;
-    max-width: 420px;
+    order: 1;
+    max-width: 320px;
     justify-self: center;
   }
 
   .hero-structure-frame {
-    max-width: 380px;
-    min-height: 280px;
+    max-width: 100%;
   }
 }
 
 @media (max-width: 768px) {
   .hero-panel {
-    padding: 1.75rem 1.25rem 2rem;
+    padding: 1.5rem 1.15rem 1.65rem;
   }
 
   .hero-layout {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    row-gap: 1.15rem;
     text-align: left;
   }
 
   .hero-copy {
+    order: 0;
     width: 100%;
     max-width: none;
     background: none;
@@ -1988,16 +2039,17 @@ blockquote {
   }
 
   .hero-structure-col {
+    order: 1;
     max-width: 280px;
+    justify-self: center;
   }
 
   .hero-structure-frame {
-    max-width: 260px;
-    min-height: 240px;
+    max-width: 100%;
   }
 
   .hero-structure-viewer {
-    min-height: 240px;
+    min-height: 0;
   }
 
   .hero-panel h1 {
@@ -2162,13 +2214,24 @@ blockquote {
   border-radius: var(--radius);
   padding: 1.1rem 1.25rem;
   box-shadow: var(--shadow-sm);
+  /* Keep decorative bacteria particles inside the chart card */
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .viz-figure svg {
   width: 100%;
   height: auto;
   display: block;
-  overflow: visible;
+  overflow: hidden;
+  /* Clip to the plot area (inside axes of the 640×340 viewBox) */
+  clip-path: inset(10% 5% 8% 8%);
+}
+
+.viz-figure .viz-bug,
+.viz-figure .viz-bug-clear {
+  /* Particles only live in the chart SVG; never escape as overlay */
+  pointer-events: none;
 }
 
 /* Entrance animations */
@@ -2227,8 +2290,16 @@ blockquote {
   .viz-curve { stroke-dashoffset: 0; animation: none; }
   .viz-area,
   .viz-cmax,
-  .viz-bug { opacity: 1; animation: none; }
-  .viz-bug-clear { opacity: 0.4; }
+  .viz-bug {
+    opacity: 1;
+    animation: none !important;
+    transition: none !important;
+  }
+  .viz-bug-clear {
+    opacity: 0.4;
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* =============================================
@@ -2797,10 +2868,19 @@ body.quarto-dark .hero-panel p {
 html.quarto-dark .hero-structure-frame,
 html[data-bs-theme="dark"] .hero-structure-frame,
 body.quarto-dark .hero-structure-frame {
-  border-color: rgba(255, 255, 255, 0.14);
-  background:
-    radial-gradient(circle at 48% 42%, rgba(255, 255, 255, 0.07), transparent 58%),
-    rgba(6, 10, 18, 0.72);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: transparent;
+}
+
+html.quarto-dark .hero-structure-viewer,
+html.quarto-dark .hero-structure-viewer canvas,
+html[data-bs-theme="dark"] .hero-structure-viewer,
+html[data-bs-theme="dark"] .hero-structure-viewer canvas,
+body.quarto-dark .hero-structure-viewer,
+body.quarto-dark .hero-structure-viewer canvas {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
 }
 
 html.quarto-dark .home-metrics,

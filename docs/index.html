@@ -395,7 +395,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Vahhab Piranfar</h1></header>
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 <!-- Google Tag Manager (noscript) -->
 
@@ -439,6 +439,8 @@ I turn clinical microbiology and antibiotic PK/PD evidence into reproducible sim
 <script>
 (function () {
   var started = false;
+  var viewer = null;
+  var loaded = false;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function supportsWebGL() {
@@ -466,15 +468,52 @@ I turn clinical microbiology and antibiotic PK/PD evidence into reproducible sim
     });
   }
 
+  function frameSizeOk(frame) {
+    var r = frame.getBoundingClientRect();
+    return r.width >= 80 && r.height >= 80;
+  }
+
+  function paintViewer() {
+    if (!viewer) return;
+    try {
+      viewer.resize();
+      viewer.render();
+    } catch (e) {}
+  }
+
+  function schedulePaint() {
+    paintViewer();
+    requestAnimationFrame(function () {
+      paintViewer();
+      setTimeout(paintViewer, 50);
+      setTimeout(paintViewer, 250);
+    });
+  }
+
   function startViewer() {
     var el = document.getElementById('hero-structure-viewer');
     var frame = document.getElementById('hero-structure-frame');
-    if (!el || !window.$3Dmol) return;
+    if (!el || !frame || !window.$3Dmol) return;
 
-    var viewer = window.$3Dmol.createViewer(el, {
-      backgroundColor: 'rgba(0,0,0,0)',
-      antialias: true
+    // Wait until Quarto theme CSS has given the frame real dimensions
+    // (dark stylesheet swap can leave a 0×0 WebGL canvas otherwise).
+    if (!frameSizeOk(frame)) {
+      setTimeout(startViewer, 80);
+      return;
+    }
+
+    // Match the hero card surface (#101b2f) so the ribbon is not in a pure-black square.
+    // True GL alpha is unreliable across Quarto light/dark; solid surface color blends.
+    // Theme toggle still triggers resize/paint (prior dark-mode blank-canvas bug).
+    var heroSurface = 0x101b2f;
+    viewer = window.$3Dmol.createViewer(el, {
+      backgroundColor: heroSurface,
+      antialias: true,
+      id: 'hero-structure-gl'
     });
+    if (typeof viewer.setBackgroundColor === 'function') {
+      viewer.setBackgroundColor(heroSurface);
+    }
 
     window.$3Dmol.download('pdb:4ZBE', viewer, { doAssembly: false }, function () {
       viewer.setStyle({}, {
@@ -485,16 +524,14 @@ I turn clinical microbiology and antibiotic PK/PD evidence into reproducible sim
       });
       viewer.resize();
       viewer.zoomTo();
-      viewer.zoom(1.08);
+      viewer.zoom(1.55);
       if (!reduceMotion) {
         viewer.spin('y', 0.22);
       }
       viewer.render();
-      if (frame) frame.classList.add('is-ready');
-      requestAnimationFrame(function () {
-        viewer.resize();
-        viewer.render();
-      });
+      loaded = true;
+      frame.classList.add('is-ready');
+      schedulePaint();
     });
   }
 
@@ -508,10 +545,48 @@ I turn clinical microbiology and antibiotic PK/PD evidence into reproducible sim
       });
   }
 
+  function watchTheme() {
+    // Quarto toggle + system preference changes need an explicit resize/render
+    var lastDark = document.documentElement.classList.contains('quarto-dark') ||
+      document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+      document.body.classList.contains('quarto-dark');
+
+    function maybeRepaint() {
+      var dark = document.documentElement.classList.contains('quarto-dark') ||
+        document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+        document.body.classList.contains('quarto-dark');
+      if (dark !== lastDark || loaded) {
+        lastDark = dark;
+        schedulePaint();
+      }
+    }
+
+    var mo = new MutationObserver(maybeRepaint);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-bs-theme'] });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+    document.querySelectorAll('.quarto-color-scheme-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setTimeout(schedulePaint, 0);
+        setTimeout(schedulePaint, 120);
+        setTimeout(schedulePaint, 400);
+      });
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+      setTimeout(schedulePaint, 100);
+    });
+
+    window.addEventListener('resize', function () {
+      schedulePaint();
+    });
+  }
+
   function init() {
     var frame = document.getElementById('hero-structure-frame');
     if (!frame) return;
     if (!supportsWebGL()) return;
+    watchTheme();
 
     function arm() {
       if ('requestIdleCallback' in window) {
