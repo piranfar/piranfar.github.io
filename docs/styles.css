@@ -25,6 +25,7 @@
 
   --border: #E2E8F0;
   --border-dark: #CBD5E1;
+  --exam-label: #1d4ed8;
 
   --gradient-primary: linear-gradient(135deg, var(--primary), var(--purple-light));
   --gradient-accent: linear-gradient(135deg, var(--accent), var(--primary));
@@ -95,7 +96,7 @@ main {
    NAVBAR
    ============================================= */
 .navbar {
-  background: rgba(255, 255, 255, 0.92) !important;
+  background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border) !important;
@@ -604,9 +605,9 @@ main > h2 {
    ============================================= */
 .info-card {
   background: linear-gradient(135deg,
-    rgba(13, 148, 136, 0.04) 0%,
-    rgba(249, 115, 22, 0.03) 100%);
-  border: 1px solid rgba(13, 148, 136, 0.15);
+    var(--primary-glow) 0%,
+    var(--accent-glow) 100%);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
   border-radius: var(--radius);
   padding: 1.75rem 1.75rem 1.75rem 2.25rem;
   position: relative;
@@ -728,9 +729,9 @@ main > h2 {
    ============================================= */
 #quarto-content:has(.quarto-listing-container-default) {
   background:
-    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(13, 148, 136, 0.07), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 90% 8%, rgba(249, 115, 22, 0.05), transparent 50%),
-    linear-gradient(180deg, #F1F5F9 0%, var(--bg) 28%, var(--bg) 100%);
+    radial-gradient(ellipse 80% 50% at 10% 0%, var(--primary-glow), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 8%, var(--accent-glow), transparent 50%),
+    linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 28%, var(--bg) 100%);
 }
 
 #quarto-content:has(.quarto-listing-container-default) #quarto-document-content > p:first-of-type {
@@ -1154,9 +1155,7 @@ main > h2 {
    PROJECT CARDS
    ============================================= */
 .project-card {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92), var(--surface)),
-    var(--surface);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem 1.55rem 1.4rem;
@@ -1168,6 +1167,7 @@ main > h2 {
   display: flex;
   flex-direction: column;
   animation: projectCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  color: var(--text-2);
 }
 
 .project-card::before {
@@ -1210,9 +1210,9 @@ main > h2 {
 .project-card--featured {
   padding: 1.85rem 1.9rem 1.6rem;
   background:
-    radial-gradient(ellipse 90% 80% at 100% 0%, rgba(13, 148, 136, 0.08), transparent 45%),
-    linear-gradient(180deg, #FFFFFF, #F8FAFC);
-  border-color: rgba(13, 148, 136, 0.16);
+    radial-gradient(ellipse 90% 80% at 100% 0%, var(--primary-glow), transparent 45%),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--border));
   box-shadow: var(--shadow);
 }
 
@@ -1513,11 +1513,12 @@ main > h2 {
   margin: 0.25rem 0 1rem;
   padding: 1.6rem 1.7rem;
   border-radius: var(--radius);
-  border: 1px solid rgba(13, 148, 136, 0.18);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
   background:
-    radial-gradient(ellipse 70% 100% at 0% 50%, rgba(13, 148, 136, 0.08), transparent 55%),
-    linear-gradient(135deg, #FFFFFF, #F0FDFA);
+    radial-gradient(ellipse 70% 100% at 0% 50%, var(--primary-glow), transparent 55%),
+    var(--surface);
   overflow: hidden;
+  color: var(--text-2);
 }
 
 #collaborate > h2 {
@@ -2370,7 +2371,7 @@ blockquote {
 }
 
 .learning-track--exam .learning-track-label {
-  color: #1d4ed8;
+  color: var(--exam-label, #1d4ed8);
 }
 
 .learning-track-exam-stack {
@@ -2410,7 +2411,7 @@ blockquote {
   font-family: Outfit, sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
-  color: #1d4ed8;
+  color: var(--exam-label);
 }
 
 .learning-track-latest {
@@ -2426,7 +2427,7 @@ blockquote {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1d4ed8;
+  color: var(--exam-label);
 }
 
 .learning-track-latest .quarto-listing,
@@ -2458,7 +2459,7 @@ blockquote {
 }
 
 .learning-track-latest .listing-title a:hover {
-  color: #1d4ed8;
+  color: var(--exam-label);
 }
 
 .learning-track-latest .listing-description,
@@ -2552,7 +2553,7 @@ blockquote {
   flex-wrap: wrap;
   gap: 0.35rem;
   padding: 0.75rem;
-  background: #F1F5F9;
+  background: var(--bg-alt);
   border-bottom: 1px solid var(--border);
 }
 
@@ -2572,7 +2573,7 @@ blockquote {
 
 .learn-toggle-tabs button:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.8);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
 }
 
 .learn-toggle-tabs button.is-active {
@@ -2631,7 +2632,7 @@ blockquote {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #1d4ed8;
+  color: var(--exam-label);
 }
 
 .mb-quiz {
@@ -2648,7 +2649,7 @@ blockquote {
   padding: 0.85rem 0.95rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--bg-alt);
 }
 
 .mb-q-stem {
@@ -2670,7 +2671,7 @@ blockquote {
 }
 
 .mb-q label:hover {
-  background: #f8fafc;
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg-alt));
 }
 
 .mb-q input {
@@ -2689,8 +2690,8 @@ blockquote {
 }
 
 .mb-q.is-blank {
-  border-color: #64748b;
-  background: #f8fafc;
+  border-color: var(--muted);
+  background: var(--bg-alt);
 }
 
 .mb-q label.is-key {
@@ -2735,7 +2736,7 @@ blockquote {
 
 .mb-quiz-reset {
   border: 1px solid var(--border);
-  background: #f1f5f9;
+  background: var(--bg-alt);
   color: var(--text);
 }
 
@@ -2790,6 +2791,7 @@ body.quarto-dark,
 
   --border: #243044;
   --border-dark: #334155;
+  --exam-label: #93c5fd;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
@@ -2885,27 +2887,170 @@ body.quarto-dark .hero-structure-viewer canvas {
 
 html.quarto-dark .home-metrics,
 html[data-bs-theme="dark"] .home-metrics,
-body.quarto-dark .home-metrics {
-  background: var(--surface);
-  border-color: var(--border);
-}
-
+body.quarto-dark .home-metrics,
 html.quarto-dark .feature-card,
 html[data-bs-theme="dark"] .feature-card,
 body.quarto-dark .feature-card,
 html.quarto-dark .signature-viz,
 html[data-bs-theme="dark"] .signature-viz,
-body.quarto-dark .signature-viz {
+body.quarto-dark .signature-viz,
+html.quarto-dark .stat-box,
+html[data-bs-theme="dark"] .stat-box,
+body.quarto-dark .stat-box,
+html.quarto-dark .info-card,
+html[data-bs-theme="dark"] .info-card,
+body.quarto-dark .info-card,
+html.quarto-dark .pub-card,
+html[data-bs-theme="dark"] .pub-card,
+body.quarto-dark .pub-card,
+html.quarto-dark .project-card,
+html[data-bs-theme="dark"] .project-card,
+body.quarto-dark .project-card,
+html.quarto-dark .project-card--featured,
+html[data-bs-theme="dark"] .project-card--featured,
+body.quarto-dark .project-card--featured,
+html.quarto-dark .projects-cta,
+html[data-bs-theme="dark"] .projects-cta,
+body.quarto-dark .projects-cta,
+html.quarto-dark .archive-row,
+html[data-bs-theme="dark"] .archive-row,
+body.quarto-dark .archive-row,
+html.quarto-dark .learning-track,
+html[data-bs-theme="dark"] .learning-track,
+body.quarto-dark .learning-track,
+html.quarto-dark .learning-track-exam-stack,
+html[data-bs-theme="dark"] .learning-track-exam-stack,
+body.quarto-dark .learning-track-exam-stack,
+html.quarto-dark .learn-figure,
+html[data-bs-theme="dark"] .learn-figure,
+body.quarto-dark .learn-figure,
+html.quarto-dark .learn-toggle,
+html[data-bs-theme="dark"] .learn-toggle,
+body.quarto-dark .learn-toggle,
+html.quarto-dark .mb-quiz,
+html[data-bs-theme="dark"] .mb-quiz,
+body.quarto-dark .mb-quiz,
+html.quarto-dark .mb-q,
+html[data-bs-theme="dark"] .mb-q,
+body.quarto-dark .mb-q,
+html.quarto-dark .viz-figure,
+html[data-bs-theme="dark"] .viz-figure,
+body.quarto-dark .viz-figure,
+html.quarto-dark .quarto-grid-item,
+html[data-bs-theme="dark"] .quarto-grid-item,
+body.quarto-dark .quarto-grid-item {
   background: var(--surface);
   border-color: var(--border);
+  color: var(--text-2);
+}
+
+html.quarto-dark .project-card--featured,
+html[data-bs-theme="dark"] .project-card--featured,
+body.quarto-dark .project-card--featured {
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, var(--primary-glow), transparent 45%),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+}
+
+html.quarto-dark .projects-cta,
+html[data-bs-theme="dark"] .projects-cta,
+body.quarto-dark .projects-cta {
+  background:
+    radial-gradient(ellipse 70% 100% at 0% 50%, var(--primary-glow), transparent 55%),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+}
+
+html.quarto-dark .project-card h3,
+html.quarto-dark .project-card h3 a,
+html.quarto-dark .projects-cta::before,
+html.quarto-dark .projects-cta h3,
+html.quarto-dark .pub-title,
+html.quarto-dark .archive-title,
+html.quarto-dark .learning-track h3,
+html[data-bs-theme="dark"] .project-card h3,
+html[data-bs-theme="dark"] .project-card h3 a,
+html[data-bs-theme="dark"] .projects-cta::before,
+html[data-bs-theme="dark"] .projects-cta h3,
+html[data-bs-theme="dark"] .pub-title,
+html[data-bs-theme="dark"] .archive-title,
+html[data-bs-theme="dark"] .learning-track h3,
+body.quarto-dark .project-card h3,
+body.quarto-dark .project-card h3 a,
+body.quarto-dark .projects-cta::before,
+body.quarto-dark .projects-cta h3,
+body.quarto-dark .pub-title,
+body.quarto-dark .archive-title,
+body.quarto-dark .learning-track h3 {
+  color: var(--text);
+}
+
+html.quarto-dark .project-card > p,
+html.quarto-dark .project-card section.level3 > p:first-of-type,
+html.quarto-dark .projects-cta p,
+html.quarto-dark .pub-authors,
+html.quarto-dark .archive-desc,
+html[data-bs-theme="dark"] .project-card > p,
+html[data-bs-theme="dark"] .project-card section.level3 > p:first-of-type,
+html[data-bs-theme="dark"] .projects-cta p,
+html[data-bs-theme="dark"] .pub-authors,
+html[data-bs-theme="dark"] .archive-desc,
+body.quarto-dark .project-card > p,
+body.quarto-dark .project-card section.level3 > p:first-of-type,
+body.quarto-dark .projects-cta p,
+body.quarto-dark .pub-authors,
+body.quarto-dark .archive-desc {
+  color: var(--text-2);
+}
+
+html.quarto-dark .learn-toggle-tabs,
+html[data-bs-theme="dark"] .learn-toggle-tabs,
+body.quarto-dark .learn-toggle-tabs {
+  background: var(--bg-alt);
+  border-bottom-color: var(--border);
 }
 
 html.quarto-dark .mb-quiz-reset,
 html[data-bs-theme="dark"] .mb-quiz-reset,
 body.quarto-dark .mb-quiz-reset {
-  background: #1e293b;
+  background: var(--bg-alt);
   color: var(--text);
   border-color: var(--border);
+}
+
+html.quarto-dark .skill-pill,
+html[data-bs-theme="dark"] .skill-pill,
+body.quarto-dark .skill-pill {
+  background: var(--bg-alt);
+  border-color: var(--border);
+  color: var(--text-2);
+}
+
+html.quarto-dark .panel-tabset .nav-tabs .nav-link.active,
+html[data-bs-theme="dark"] .panel-tabset .nav-tabs .nav-link.active,
+body.quarto-dark .panel-tabset .nav-tabs .nav-link.active {
+  color: var(--primary-light);
+  background: var(--primary-glow);
+  border-bottom-color: var(--primary);
+}
+
+html.quarto-dark .table thead th,
+html[data-bs-theme="dark"] .table thead th,
+body.quarto-dark .table thead th {
+  background: var(--primary-glow) !important;
+  color: var(--primary-light) !important;
+}
+
+html.quarto-dark .quarto-listing-container-default .quarto-listing-filter .form-control,
+html.quarto-dark .quarto-listing-container-default .quarto-listing-filter .input-group-text,
+html[data-bs-theme="dark"] .quarto-listing-container-default .quarto-listing-filter .form-control,
+html[data-bs-theme="dark"] .quarto-listing-container-default .quarto-listing-filter .input-group-text,
+body.quarto-dark .quarto-listing-container-default .quarto-listing-filter .form-control,
+body.quarto-dark .quarto-listing-container-default .quarto-listing-filter .input-group-text {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
 }
 
 /* Respect OS preference before Quarto boots / when no stored choice */
@@ -2927,5 +3072,6 @@ body.quarto-dark .mb-quiz-reset {
     --muted-light: #64748b;
     --border: #243044;
     --border-dark: #334155;
+    --exam-label: #93c5fd;
   }
 }
