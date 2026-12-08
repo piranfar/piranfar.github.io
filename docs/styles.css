@@ -363,6 +363,15 @@ body:has(.hero-panel) .hero-structure-frame {
 
 .hero-structure-viewer canvas {
   outline: none;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  /* Avoid theme filters / color-scheme quirks blanking WebGL */
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  color-scheme: only light;
 }
 
 .hero-structure-caption {
@@ -2802,7 +2811,18 @@ body.quarto-dark .hero-structure-frame {
   border-color: rgba(255, 255, 255, 0.14);
   background:
     radial-gradient(circle at 48% 42%, rgba(255, 255, 255, 0.07), transparent 58%),
-    rgba(6, 10, 18, 0.72);
+    #000000;
+}
+
+html.quarto-dark .hero-structure-viewer,
+html.quarto-dark .hero-structure-viewer canvas,
+html[data-bs-theme="dark"] .hero-structure-viewer,
+html[data-bs-theme="dark"] .hero-structure-viewer canvas,
+body.quarto-dark .hero-structure-viewer,
+body.quarto-dark .hero-structure-viewer canvas {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
 }
 
 html.quarto-dark .home-metrics,
