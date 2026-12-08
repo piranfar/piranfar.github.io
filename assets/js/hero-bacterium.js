@@ -1,11 +1,10 @@
 /**
  * Homepage hero: lazy-loaded Three.js orbit of Acinetobacter-like GLB.
+ * Requires an import map for `three` / `three/addons/` (see index.qmd).
  * Respects prefers-reduced-motion; pauses when off-screen or tab hidden.
  */
 (function () {
   var MODEL_URL = 'assets/models/acinetobacter-baumannii.glb';
-  var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.167.1/build/three.module.js';
-  var LOADER_URL = 'https://cdn.jsdelivr.net/npm/three@0.167.1/examples/jsm/loaders/GLTFLoader.js';
 
   var root = document.getElementById('hero-bacterium');
   var canvas = document.getElementById('hero-bacterium-canvas');
@@ -25,10 +24,6 @@
     }
   }
 
-  function loadModule(url) {
-    return import(url);
-  }
-
   function start() {
     if (started || disposed) return;
     if (!supportsWebGL()) {
@@ -37,14 +32,16 @@
     }
     started = true;
 
-    Promise.all([loadModule(THREE_URL), loadModule(LOADER_URL)])
+    Promise.all([
+      import('three'),
+      import('three/addons/loaders/GLTFLoader.js')
+    ])
       .then(function (mods) {
         if (disposed) return;
-        var THREE = mods[0];
-        var GLTFLoader = mods[1].GLTFLoader;
-        boot(THREE, GLTFLoader);
+        boot(mods[0], mods[1].GLTFLoader);
       })
-      .catch(function () {
+      .catch(function (err) {
+        console.warn('[hero-bacterium] failed to load Three.js', err);
         started = false;
         root.classList.add('is-fallback');
       });
@@ -55,32 +52,34 @@
       canvas: canvas,
       antialias: true,
       alpha: true,
-      powerPreference: 'low-power'
+      powerPreference: 'high-performance'
     });
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.35;
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-    camera.position.set(0.35, 0.2, 3.2);
+    camera.position.set(0.15, 0.15, 2.85);
 
-    // Soft key / fill / rim — no harsh specular punch
-    var ambient = new THREE.AmbientLight(0xb8c4d6, 0.55);
+    var ambient = new THREE.AmbientLight(0xd7e3f0, 0.85);
     scene.add(ambient);
 
-    var key = new THREE.DirectionalLight(0xffffff, 1.05);
+    var key = new THREE.DirectionalLight(0xffffff, 1.55);
     key.position.set(2.4, 1.8, 2.2);
     scene.add(key);
 
-    var fill = new THREE.DirectionalLight(0x14b8a6, 0.45);
+    var fill = new THREE.DirectionalLight(0x5eead4, 0.85);
     fill.position.set(-2.2, 0.4, 1.2);
     scene.add(fill);
 
-    var rim = new THREE.DirectionalLight(0xf97316, 0.28);
+    var rim = new THREE.DirectionalLight(0xfdba74, 0.55);
     rim.position.set(-0.6, 1.5, -2.4);
     scene.add(rim);
+
+    var hemi = new THREE.HemisphereLight(0xb6f3e8, 0x0b1628, 0.55);
+    scene.add(hemi);
 
     var bacterium = null;
     var visible = true;
@@ -92,9 +91,9 @@
     function layoutModel() {
       if (!bacterium) return;
       var narrow = root.getBoundingClientRect().width < 720;
-      bacterium.position.set(narrow ? 0.15 : 0.95, narrow ? 0.35 : -0.05, 0);
-      camera.position.set(narrow ? 0 : 0.35, narrow ? 0.05 : 0.2, narrow ? 3.6 : 3.2);
-      camera.lookAt(narrow ? 0.05 : 0.45, narrow ? 0.2 : 0, 0);
+      bacterium.position.set(narrow ? 0.1 : 0.7, narrow ? 0.25 : 0, 0);
+      camera.position.set(narrow ? 0 : 0.15, narrow ? 0.05 : 0.15, narrow ? 3.4 : 2.85);
+      camera.lookAt(narrow ? 0.05 : 0.55, narrow ? 0.15 : 0, 0);
     }
 
     function resize() {
@@ -145,10 +144,18 @@
             obj.castShadow = false;
             obj.receiveShadow = false;
             if (obj.material) {
-              obj.material.envMapIntensity = 0.6;
+              obj.material.envMapIntensity = 0.85;
+              if (obj.material.color) obj.material.color.set('#2dd4bf');
+              if ('emissive' in obj.material) {
+                obj.material.emissive.set('#115e59');
+                obj.material.emissiveIntensity = 0.45;
+              }
+              if ('roughness' in obj.material) obj.material.roughness = 0.35;
+              obj.material.needsUpdate = true;
             }
           }
         });
+        bacterium.scale.setScalar(1.35);
         bacterium.rotation.y = yaw;
         bacterium.rotation.z = 0.35;
         scene.add(bacterium);
@@ -158,7 +165,8 @@
         if (!reduceMotion) requestFrame();
       },
       undefined,
-      function () {
+      function (err) {
+        console.warn('[hero-bacterium] GLB load failed', err);
         root.classList.add('is-fallback');
       }
     );
@@ -196,26 +204,39 @@
     }, { once: true });
   }
 
+  function scheduleStart() {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(function () { start(); }, { timeout: 1200 });
+    } else {
+      setTimeout(start, 120);
+    }
+  }
+
   function init() {
+    // Always arm a timeout so headless / odd IO timing still boots the hero
+    var armed = false;
+    function arm() {
+      if (armed) return;
+      armed = true;
+      scheduleStart();
+    }
+
     if (!('IntersectionObserver' in window)) {
-      start();
+      arm();
       return;
     }
+
     var bootIO = new IntersectionObserver(
       function (entries) {
         if (entries.some(function (e) { return e.isIntersecting; })) {
           bootIO.disconnect();
-          // Defer past first paint
-          if ('requestIdleCallback' in window) {
-            requestIdleCallback(function () { start(); }, { timeout: 1200 });
-          } else {
-            setTimeout(start, 120);
-          }
+          arm();
         }
       },
       { rootMargin: '120px', threshold: 0.01 }
     );
     bootIO.observe(root);
+    setTimeout(arm, 800);
   }
 
   if (document.readyState === 'loading') {

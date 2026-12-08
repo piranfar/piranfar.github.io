@@ -13,6 +13,14 @@ include-before-body: gtm-body.html
 ::: {.hero-panel}
 
 ```{=html}
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/js/vendor/three/three.module.js",
+    "three/addons/": "./assets/js/vendor/three/addons/"
+  }
+}
+</script>
 <div class="hero-visual" id="hero-bacterium" aria-hidden="true">
   <canvas id="hero-bacterium-canvas" class="hero-visual-canvas"></canvas>
   <div class="hero-visual-fallback"></div>
