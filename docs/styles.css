@@ -42,6 +42,16 @@
   --radius-lg: 24px;
   --radius-full: 9999px;
 
+  --diagram-teal: #ccfbf1;
+  --diagram-teal-ink: #115e59;
+  --diagram-amber: #fef3c7;
+  --diagram-amber-ink: #92400e;
+  --diagram-indigo: #e0e7ff;
+  --diagram-indigo-ink: #312e81;
+  --diagram-red: #fee2e2;
+  --diagram-red-ink: #991b1b;
+  --diagram-line: #334155;
+
   --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -2371,7 +2381,7 @@ blockquote {
 }
 
 .learning-track--exam .learning-track-label {
-  color: var(--exam-label, #1d4ed8);
+  color: var(--exam-label);
 }
 
 .learning-track-exam-stack {
@@ -2792,6 +2802,15 @@ body.quarto-dark,
   --border: #243044;
   --border-dark: #334155;
   --exam-label: #93c5fd;
+  --diagram-teal: rgba(45, 212, 191, 0.18);
+  --diagram-teal-ink: #99f6e4;
+  --diagram-amber: rgba(251, 146, 60, 0.18);
+  --diagram-amber-ink: #fdba74;
+  --diagram-indigo: rgba(129, 140, 248, 0.2);
+  --diagram-indigo-ink: #c7d2fe;
+  --diagram-red: rgba(248, 113, 113, 0.18);
+  --diagram-red-ink: #fecaca;
+  --diagram-line: #cbd5e1;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
@@ -2807,7 +2826,7 @@ body.quarto-dark {
   color: var(--text);
 }
 
-/* Dark navbar — do not force the light chrome */
+/* Dark navbar - do not force the light chrome */
 html.quarto-dark .navbar,
 html[data-bs-theme="dark"] .navbar,
 body.quarto-dark .navbar,
@@ -3073,5 +3092,42 @@ body.quarto-dark .quarto-listing-container-default .quarto-listing-filter .input
     --border: #243044;
     --border-dark: #334155;
     --exam-label: #93c5fd;
+    --diagram-teal: rgba(45, 212, 191, 0.18);
+    --diagram-teal-ink: #99f6e4;
+    --diagram-amber: rgba(251, 146, 60, 0.18);
+    --diagram-amber-ink: #fdba74;
+    --diagram-indigo: rgba(129, 140, 248, 0.2);
+    --diagram-indigo-ink: #c7d2fe;
+    --diagram-red: rgba(248, 113, 113, 0.18);
+    --diagram-red-ink: #fecaca;
+    --diagram-line: #cbd5e1;
   }
+}
+
+html.quarto-dark div.callout.callout-style-default > .callout-header,
+html[data-bs-theme="dark"] div.callout.callout-style-default > .callout-header,
+body.quarto-dark div.callout.callout-style-default > .callout-header,
+html.quarto-dark div.callout-note.callout-style-default > .callout-header,
+html[data-bs-theme="dark"] div.callout-note.callout-style-default > .callout-header,
+body.quarto-dark div.callout-note.callout-style-default > .callout-header {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+html.quarto-dark .callout-title-container,
+html.quarto-dark .callout-body,
+html.quarto-dark .callout p,
+html[data-bs-theme="dark"] .callout-title-container,
+html[data-bs-theme="dark"] .callout-body,
+html[data-bs-theme="dark"] .callout p,
+body.quarto-dark .callout-title-container,
+body.quarto-dark .callout-body,
+body.quarto-dark .callout p {
+  color: var(--text);
+}
+
+html.quarto-dark .mb-kicker,
+html[data-bs-theme="dark"] .mb-kicker,
+body.quarto-dark .mb-kicker {
+  color: var(--exam-label);
 }
