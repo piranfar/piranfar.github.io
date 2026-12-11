@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="keywords" content="antimicrobial resistance, bacterial modeling, antibiotic PK/PD, antimicrobial pharmacometrics, Monte Carlo simulation, virtual populations, clinical microbiology, reproducible research">
+<meta name="keywords" content="antimicrobial resistance, bacterial modeling, antibiotic PK/PD, antimicrobial pharmacometrics, Monte Carlo simulation, virtual populations, clinical microbiology, reproducible research, KPC-2, beta-lactamase">
 <meta name="description" content="Vahhab Piranfar is a molecular microbiologist and computational researcher working on antimicrobial resistance, bacterial modeling, antibiotic PK/PD simulation, pharmacometrics, and reproducible evidence synthesis.">
 
 <title>Vahhab Piranfar | Antimicrobial Resistance and Antibiotic PK/PD Modeling – Vahhab Piranfar</title>
@@ -42,10 +42,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f7927a5bef7adc55b736fb39f340ff8b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f7927a5bef7adc55b736fb39f340ff8b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7c29f132edbcd49c273743e83e9b47ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f7927a5bef7adc55b736fb39f340ff8b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -164,17 +168,179 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Vahhab Piranfar | Antimicrobial Resistance and Antibiotic PK/PD Modeling">
 <meta property="og:description" content="Vahhab Piranfar is a molecular microbiologist and computational researcher working on antimicrobial resistance, bacterial modeling, antibiotic PK/PD simulation, pharmacometrics, and reproducible evidence synthesis.">
-<meta property="og:image" content="https://vahhabpiranfar.com/profile.jpg">
+<meta property="og:image" content="https://vahhabpiranfar.com/kpc2-4zbe.jpg">
 <meta property="og:site_name" content="Vahhab Piranfar">
-<meta property="og:image:alt" content="Portrait of Vahhab Piranfar">
+<meta property="og:image:alt" content="Crystal structure of KPC-2 beta-lactamase bound to avibactam (PDB 4ZBE)">
 <meta name="twitter:title" content="Vahhab Piranfar | Antimicrobial Resistance and Antibiotic PK/PD Modeling">
 <meta name="twitter:description" content="Vahhab Piranfar is a molecular microbiologist and computational researcher working on antimicrobial resistance, bacterial modeling, antibiotic PK/PD simulation, pharmacometrics, and reproducible evidence synthesis.">
-<meta name="twitter:image" content="https://vahhabpiranfar.com/profile.jpg">
-<meta name="twitter:image:alt" content="Portrait of Vahhab Piranfar">
+<meta name="twitter:image" content="https://vahhabpiranfar.com/kpc2-4zbe.jpg">
+<meta name="twitter:image:alt" content="Crystal structure of KPC-2 beta-lactamase bound to avibactam (PDB 4ZBE)">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -218,17 +384,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Vahhab Piranfar</h1></header>
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
 <!-- Google Tag Manager (noscript) -->
 
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MC4V9Q2Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -243,26 +411,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 <div class="hero-panel">
-<svg class="hero-science" viewbox="0 0 620 420" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<path d="M170,232 C210,160 232,132 252,130 C402,114 520,110 600,108 L600,232 Z" fill="rgba(20,184,166,0.16)"></path>
-<path d="M20,360 C120,352 150,142 252,130 C402,114 520,110 600,108" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"></path>
-<path d="M20,232 L600,232" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="6 8"></path>
-<g stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none">
-<polygon points="120,40 149,57 149,91 120,108 91,91 91,57"></polygon>
-<circle cx="120" cy="40" r="4.5" fill="rgba(255,255,255,0.5)" stroke="none"></circle>
-<circle cx="149" cy="91" r="4.5" fill="rgba(249,115,22,0.85)" stroke="none"></circle>
-<circle cx="91" cy="91" r="4.5" fill="rgba(255,255,255,0.5)" stroke="none"></circle>
-</g>
-<g fill="rgba(255,255,255,0.5)">
-<rect x="42" y="322" width="17" height="7" rx="3.5" transform="rotate(24 50 325)"></rect>
-<rect x="78" y="346" width="17" height="7" rx="3.5" transform="rotate(-18 86 349)"></rect>
-<rect x="30" y="360" width="17" height="7" rx="3.5" transform="rotate(52 38 363)"></rect>
-</g>
-</svg>
 <div class="hero-layout">
-<div class="hero-photo-col">
-<p><img src="profile.jpg" class="hero-photo img-fluid" alt="Portrait of Vahhab Piranfar"></p>
-</div>
 <div class="hero-copy">
 <p><span class="hero-eyebrow">Molecular Microbiologist · EB-1A Recipient</span></p>
 <section id="vahhab-piranfar" class="level1">
@@ -271,10 +420,213 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 Modeling bacterial pathogens, antibiotic exposure, and antimicrobial resistance
 </p>
 <p class="hero-body">
-I work at the intersection of clinical microbiology, antimicrobial resistance, and computational modeling — turning bacterial evidence and antibiotic PK/PD into reproducible simulations of treatment response and resistance.
+I turn clinical microbiology and antibiotic PK/PD evidence into reproducible simulations of treatment response and resistance.
 </p>
 <p><a href="./projects.html" class="btn btn-light">Explore my projects</a> <a href="./publications.html" class="btn btn-outline-light">Read my publications</a></p>
 </section>
+</div>
+<div class="hero-structure-col">
+<figure class="hero-structure figure">
+  <div class="hero-structure-frame" id="hero-structure-frame">
+    <img class="hero-structure-fallback figure-img" src="kpc2-4zbe.jpg" width="640" height="640" alt="Crystal structure of KPC-2 beta-lactamase bound to avibactam (PDB 4ZBE)" decoding="async">
+    <div id="hero-structure-viewer" class="hero-structure-viewer" aria-hidden="true"></div>
+  </div>
+  <figcaption class="hero-structure-caption">
+    PDB <a href="https://www.rcsb.org/structure/4ZBE" target="_blank" rel="noopener">4ZBE</a>
+    · KPC-2 β-lactamase + avibactam
+  </figcaption>
+</figure>
+<script>
+(function () {
+  var started = false;
+  var viewer = null;
+  var loaded = false;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function supportsWebGL() {
+    try {
+      var canvas = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext &&
+        (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      if (window.$3Dmol) {
+        resolve();
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function frameSizeOk(frame) {
+    var r = frame.getBoundingClientRect();
+    return r.width >= 80 && r.height >= 80;
+  }
+
+  function paintViewer() {
+    if (!viewer) return;
+    try {
+      viewer.resize();
+      viewer.render();
+    } catch (e) {}
+  }
+
+  function schedulePaint() {
+    paintViewer();
+    requestAnimationFrame(function () {
+      paintViewer();
+      setTimeout(paintViewer, 50);
+      setTimeout(paintViewer, 250);
+    });
+  }
+
+  function startViewer() {
+    var el = document.getElementById('hero-structure-viewer');
+    var frame = document.getElementById('hero-structure-frame');
+    if (!el || !frame || !window.$3Dmol) return;
+
+    // Wait until Quarto theme CSS has given the frame real dimensions
+    // (dark stylesheet swap can leave a 0×0 WebGL canvas otherwise).
+    if (!frameSizeOk(frame)) {
+      setTimeout(startViewer, 80);
+      return;
+    }
+
+    // Match the hero card surface (#101b2f) so the ribbon is not in a pure-black square.
+    // True GL alpha is unreliable across Quarto light/dark; solid surface color blends.
+    // Theme toggle still triggers resize/paint (prior dark-mode blank-canvas bug).
+    var heroSurface = 0x101b2f;
+    viewer = window.$3Dmol.createViewer(el, {
+      backgroundColor: heroSurface,
+      antialias: true,
+      id: 'hero-structure-gl'
+    });
+    if (typeof viewer.setBackgroundColor === 'function') {
+      viewer.setBackgroundColor(heroSurface);
+    }
+
+    window.$3Dmol.download('pdb:4ZBE', viewer, { doAssembly: false }, function () {
+      viewer.setStyle({}, {
+        cartoon: { color: 'spectrum', thickness: 0.45, arrows: true }
+      });
+      viewer.setStyle({ resn: 'NXL' }, {
+        stick: { colorscheme: 'orangeCarbon', radius: 0.22 }
+      });
+      viewer.resize();
+      viewer.zoomTo();
+      viewer.zoom(1.55);
+      if (!reduceMotion) {
+        viewer.spin('y', 0.22);
+      }
+      viewer.render();
+      loaded = true;
+      frame.classList.add('is-ready');
+      schedulePaint();
+    });
+  }
+
+  function onActivate() {
+    if (started) return;
+    started = true;
+    loadScript('https://3Dmol.org/build/3Dmol-min.js')
+      .then(startViewer)
+      .catch(function () {
+        started = false;
+      });
+  }
+
+  function watchTheme() {
+    // Quarto toggle + system preference changes need an explicit resize/render
+    var lastDark = document.documentElement.classList.contains('quarto-dark') ||
+      document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+      document.body.classList.contains('quarto-dark');
+
+    function maybeRepaint() {
+      var dark = document.documentElement.classList.contains('quarto-dark') ||
+        document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+        document.body.classList.contains('quarto-dark');
+      if (dark !== lastDark || loaded) {
+        lastDark = dark;
+        schedulePaint();
+      }
+    }
+
+    var mo = new MutationObserver(maybeRepaint);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-bs-theme'] });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+    document.querySelectorAll('.quarto-color-scheme-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setTimeout(schedulePaint, 0);
+        setTimeout(schedulePaint, 120);
+        setTimeout(schedulePaint, 400);
+      });
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+      setTimeout(schedulePaint, 100);
+    });
+
+    window.addEventListener('resize', function () {
+      schedulePaint();
+    });
+  }
+
+  function init() {
+    var frame = document.getElementById('hero-structure-frame');
+    if (!frame) return;
+    if (!supportsWebGL()) return;
+    watchTheme();
+
+    function arm() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function () { onActivate(); }, { timeout: 1500 });
+      } else {
+        setTimeout(onActivate, 200);
+      }
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      arm();
+      return;
+    }
+
+    var armed = false;
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        if (!armed) {
+          armed = true;
+          arm();
+        }
+      }
+    }, { rootMargin: '80px', threshold: 0.05 });
+    io.observe(frame);
+    setTimeout(function () {
+      if (!armed) {
+        armed = true;
+        arm();
+      }
+    }, 1200);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 </div>
 </div>
 </div>
@@ -380,6 +732,19 @@ My work turns fragmented pharmacokinetic/pharmacodynamic evidence into simulatio
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {

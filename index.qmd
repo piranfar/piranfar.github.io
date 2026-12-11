@@ -1,40 +1,18 @@
 ---
-title: "Vahhab Piranfar"
+title: ""
 pagetitle: "Vahhab Piranfar | Antimicrobial Resistance and Antibiotic PK/PD Modeling"
 description: "Vahhab Piranfar is a molecular microbiologist and computational researcher working on antimicrobial resistance, bacterial modeling, antibiotic PK/PD simulation, pharmacometrics, and reproducible evidence synthesis."
-keywords: "antimicrobial resistance, bacterial modeling, antibiotic PK/PD, antimicrobial pharmacometrics, Monte Carlo simulation, virtual populations, clinical microbiology, reproducible research"
+keywords: "antimicrobial resistance, bacterial modeling, antibiotic PK/PD, antimicrobial pharmacometrics, Monte Carlo simulation, virtual populations, clinical microbiology, reproducible research, KPC-2, beta-lactamase"
 toc: false
 title-block-style: none
+page-layout: full
 include-in-header: gtm-head.html
 include-before-body: gtm-body.html
 ---
 
 ::: {.hero-panel}
 
-```{=html}
-<svg class="hero-science" viewBox="0 0 620 420" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<path d="M170,232 C210,160 232,132 252,130 C402,114 520,110 600,108 L600,232 Z" fill="rgba(20,184,166,0.16)"/>
-<path d="M20,360 C120,352 150,142 252,130 C402,114 520,110 600,108" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M20,232 L600,232" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="6 8"/>
-<g stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none">
-<polygon points="120,40 149,57 149,91 120,108 91,91 91,57"/>
-<circle cx="120" cy="40" r="4.5" fill="rgba(255,255,255,0.5)" stroke="none"/>
-<circle cx="149" cy="91" r="4.5" fill="rgba(249,115,22,0.85)" stroke="none"/>
-<circle cx="91" cy="91" r="4.5" fill="rgba(255,255,255,0.5)" stroke="none"/>
-</g>
-<g fill="rgba(255,255,255,0.5)">
-<rect x="42" y="322" width="17" height="7" rx="3.5" transform="rotate(24 50 325)"/>
-<rect x="78" y="346" width="17" height="7" rx="3.5" transform="rotate(-18 86 349)"/>
-<rect x="30" y="360" width="17" height="7" rx="3.5" transform="rotate(52 38 363)"/>
-</g>
-</svg>
-```
-
 ::: {.hero-layout}
-::: {.hero-photo-col}
-![](profile.jpg){.hero-photo fig-alt="Portrait of Vahhab Piranfar"}
-:::
-
 ::: {.hero-copy}
 <span class="hero-eyebrow">Molecular Microbiologist · EB-1A Recipient</span>
 
@@ -42,9 +20,222 @@ include-before-body: gtm-body.html
 
 <p class="hero-headline">Modeling bacterial pathogens, antibiotic exposure, and antimicrobial resistance</p>
 
-<p class="hero-body">I work at the intersection of clinical microbiology, antimicrobial resistance, and computational modeling — turning bacterial evidence and antibiotic PK/PD into reproducible simulations of treatment response and resistance.</p>
+<p class="hero-body">I turn clinical microbiology and antibiotic PK/PD evidence into reproducible simulations of treatment response and resistance.</p>
 
 [Explore my projects](projects.qmd){.btn .btn-light} [Read my publications](publications.qmd){.btn .btn-outline-light}
+:::
+
+::: {.hero-structure-col}
+```{=html}
+<figure class="hero-structure">
+  <div class="hero-structure-frame" id="hero-structure-frame">
+    <img
+      class="hero-structure-fallback"
+      src="kpc2-4zbe.jpg"
+      width="640"
+      height="640"
+      alt="Crystal structure of KPC-2 beta-lactamase bound to avibactam (PDB 4ZBE)"
+      decoding="async"
+    />
+    <div id="hero-structure-viewer" class="hero-structure-viewer" aria-hidden="true"></div>
+  </div>
+  <figcaption class="hero-structure-caption">
+    PDB <a href="https://www.rcsb.org/structure/4ZBE" target="_blank" rel="noopener">4ZBE</a>
+    · KPC-2 β-lactamase + avibactam
+  </figcaption>
+</figure>
+<script>
+(function () {
+  var started = false;
+  var viewer = null;
+  var loaded = false;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function supportsWebGL() {
+    try {
+      var canvas = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext &&
+        (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      if (window.$3Dmol) {
+        resolve();
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function frameSizeOk(frame) {
+    var r = frame.getBoundingClientRect();
+    return r.width >= 80 && r.height >= 80;
+  }
+
+  function paintViewer() {
+    if (!viewer) return;
+    try {
+      viewer.resize();
+      viewer.render();
+    } catch (e) {}
+  }
+
+  function schedulePaint() {
+    paintViewer();
+    requestAnimationFrame(function () {
+      paintViewer();
+      setTimeout(paintViewer, 50);
+      setTimeout(paintViewer, 250);
+    });
+  }
+
+  function startViewer() {
+    var el = document.getElementById('hero-structure-viewer');
+    var frame = document.getElementById('hero-structure-frame');
+    if (!el || !frame || !window.$3Dmol) return;
+
+    // Wait until Quarto theme CSS has given the frame real dimensions
+    // (dark stylesheet swap can leave a 0×0 WebGL canvas otherwise).
+    if (!frameSizeOk(frame)) {
+      setTimeout(startViewer, 80);
+      return;
+    }
+
+    // Match the hero card surface (#101b2f) so the ribbon is not in a pure-black square.
+    // True GL alpha is unreliable across Quarto light/dark; solid surface color blends.
+    // Theme toggle still triggers resize/paint (prior dark-mode blank-canvas bug).
+    var heroSurface = 0x101b2f;
+    viewer = window.$3Dmol.createViewer(el, {
+      backgroundColor: heroSurface,
+      antialias: true,
+      id: 'hero-structure-gl'
+    });
+    if (typeof viewer.setBackgroundColor === 'function') {
+      viewer.setBackgroundColor(heroSurface);
+    }
+
+    window.$3Dmol.download('pdb:4ZBE', viewer, { doAssembly: false }, function () {
+      viewer.setStyle({}, {
+        cartoon: { color: 'spectrum', thickness: 0.45, arrows: true }
+      });
+      viewer.setStyle({ resn: 'NXL' }, {
+        stick: { colorscheme: 'orangeCarbon', radius: 0.22 }
+      });
+      viewer.resize();
+      viewer.zoomTo();
+      viewer.zoom(1.55);
+      if (!reduceMotion) {
+        viewer.spin('y', 0.22);
+      }
+      viewer.render();
+      loaded = true;
+      frame.classList.add('is-ready');
+      schedulePaint();
+    });
+  }
+
+  function onActivate() {
+    if (started) return;
+    started = true;
+    loadScript('https://3Dmol.org/build/3Dmol-min.js')
+      .then(startViewer)
+      .catch(function () {
+        started = false;
+      });
+  }
+
+  function watchTheme() {
+    // Quarto toggle + system preference changes need an explicit resize/render
+    var lastDark = document.documentElement.classList.contains('quarto-dark') ||
+      document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+      document.body.classList.contains('quarto-dark');
+
+    function maybeRepaint() {
+      var dark = document.documentElement.classList.contains('quarto-dark') ||
+        document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+        document.body.classList.contains('quarto-dark');
+      if (dark !== lastDark || loaded) {
+        lastDark = dark;
+        schedulePaint();
+      }
+    }
+
+    var mo = new MutationObserver(maybeRepaint);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-bs-theme'] });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+    document.querySelectorAll('.quarto-color-scheme-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setTimeout(schedulePaint, 0);
+        setTimeout(schedulePaint, 120);
+        setTimeout(schedulePaint, 400);
+      });
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+      setTimeout(schedulePaint, 100);
+    });
+
+    window.addEventListener('resize', function () {
+      schedulePaint();
+    });
+  }
+
+  function init() {
+    var frame = document.getElementById('hero-structure-frame');
+    if (!frame) return;
+    if (!supportsWebGL()) return;
+    watchTheme();
+
+    function arm() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function () { onActivate(); }, { timeout: 1500 });
+      } else {
+        setTimeout(onActivate, 200);
+      }
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      arm();
+      return;
+    }
+
+    var armed = false;
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        if (!armed) {
+          armed = true;
+          arm();
+        }
+      }
+    }, { rootMargin: '80px', threshold: 0.05 });
+    io.observe(frame);
+    setTimeout(function () {
+      if (!armed) {
+        armed = true;
+        arm();
+      }
+    }, 1200);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+```
 :::
 :::
 :::

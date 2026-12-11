@@ -5,6 +5,7 @@ project:
     - CNAME
     - llms.txt
     - profile.jpg
+    - kpc2-4zbe.jpg
     - mb-ascp/mb-quiz.js
 
 website:
@@ -47,7 +48,9 @@ execute:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      light: cosmo
+      dark: darkly
     css: styles.css
     filters:
       - cite-box.lua

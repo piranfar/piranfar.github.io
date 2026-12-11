@@ -25,6 +25,7 @@
 
   --border: #E2E8F0;
   --border-dark: #CBD5E1;
+  --exam-label: #1d4ed8;
 
   --gradient-primary: linear-gradient(135deg, var(--primary), var(--purple-light));
   --gradient-accent: linear-gradient(135deg, var(--accent), var(--primary));
@@ -41,7 +42,6 @@
   --radius-lg: 24px;
   --radius-full: 9999px;
 
-  --exam-label: #1d4ed8;
   --diagram-teal: #ccfbf1;
   --diagram-teal-ink: #115e59;
   --diagram-amber: #fef3c7;
@@ -105,9 +105,8 @@ main {
 /* =============================================
    NAVBAR
    ============================================= */
-.navbar,
-.navbar[data-bs-theme="dark"] {
-  background: rgba(255, 255, 255, 0.92) !important;
+.navbar {
+  background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border) !important;
@@ -115,8 +114,7 @@ main {
   padding: 0.7rem 1.5rem;
 }
 
-.navbar-brand,
-.navbar[data-bs-theme="dark"] .navbar-brand {
+.navbar-brand {
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
   font-size: 1.1rem;
@@ -127,8 +125,7 @@ main {
   background-clip: text;
 }
 
-.navbar-nav .nav-link,
-.navbar[data-bs-theme="dark"] .navbar-nav .nav-link {
+.navbar-nav .nav-link {
   font-weight: 500;
   font-size: 0.9rem;
   color: var(--text-2) !important;
@@ -138,9 +135,7 @@ main {
 }
 
 .navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active,
-.navbar[data-bs-theme="dark"] .navbar-nav .nav-link:hover,
-.navbar[data-bs-theme="dark"] .navbar-nav .nav-link.active {
+.navbar-nav .nav-link.active {
   color: var(--primary) !important;
   background: var(--primary-glow);
 }
@@ -181,21 +176,78 @@ main {
   display: none !important;
 }
 
-/* Homepage brand lives in the hero; suppress Quarto title chrome */
-body:has(.hero-panel) #quarto-document-content > header#title-block-header {
+/* Homepage brand lives in the hero; suppress Quarto title chrome / duplicate h1 */
+body:has(.hero-panel) #quarto-document-content > header#title-block-header,
+body:has(.hero-panel) header#title-block-header {
   display: none !important;
 }
 
+body:has(.hero-panel) {
+  --page-max: min(78rem, 94vw);
+  --page-pad: clamp(1.25rem, 3.5vw, 3rem);
+}
+
+/* Homepage: one shared centered column for hero → footer content */
+body:has(.hero-panel) #quarto-content.page-columns,
+body:has(.hero-panel) #quarto-content.page-columns.page-rows-contents {
+  max-width: none;
+  width: 100%;
+}
+
+body:has(.hero-panel) #quarto-content > * {
+  grid-column: 1 / -1;
+}
+
+body:has(.hero-panel) main#quarto-document-content,
+body:has(.hero-panel) #quarto-document-content {
+  max-width: var(--page-max);
+  width: 100%;
+  margin-inline: auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
+/* Align navbar / footer chrome to the same column as the hero card */
+body:has(.hero-panel) .navbar .navbar-container,
+body:has(.hero-panel) .navbar > .container-fluid {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-left: var(--page-pad) !important;
+  padding-right: var(--page-pad) !important;
+  width: 100%;
+}
+
+/* Quarto centers the brand with mx-auto; pin it left to match the hero */
+body:has(.hero-panel) .navbar .navbar-brand-container {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+body:has(.hero-panel) footer.quarto-footer,
+body:has(.hero-panel) .nav-footer {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+  width: 100%;
+}
+
+body:has(.hero-panel) .hero-structure-frame {
+  max-width: 100%;
+  width: 100%;
+}
+
 /* =============================================
-   HERO SECTION
+   HERO SECTION — protein structure, not organism mesh
+   Text leads; protein is a supporting visual (~½ prior box).
    ============================================= */
 .hero-panel {
   position: relative;
-  background: var(--gradient-hero);
+  background: linear-gradient(135deg, #0c1424 0%, #121c30 48%, #0e1a2e 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
-  padding: 3rem 2.5rem;
-  margin-bottom: 2.5rem;
+  padding: clamp(2.1rem, 3.5vw, 2.85rem) clamp(1.75rem, 3.5vw, 3rem);
+  margin-bottom: 2rem;
   overflow: hidden;
   box-shadow: var(--shadow-xl);
 }
@@ -203,63 +255,72 @@ body:has(.hero-panel) #quarto-document-content > header#title-block-header {
 .hero-panel::before {
   content: "";
   position: absolute;
-  top: -40%;
-  right: -15%;
-  width: 65%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(13, 148, 136, 0.28) 0%, transparent 65%);
-  animation: heroPulse 7s ease-in-out infinite alternate;
+  top: -30%;
+  right: -8%;
+  width: 48%;
+  height: 160%;
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.12) 0%, transparent 68%);
   pointer-events: none;
+  z-index: 0;
 }
 
 .hero-panel::after {
   content: "";
   position: absolute;
-  bottom: -35%;
-  left: -10%;
-  width: 55%;
-  height: 150%;
-  background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 65%);
-  animation: heroPulse 9s ease-in-out infinite alternate-reverse;
+  bottom: -40%;
+  left: -12%;
+  width: 42%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
   pointer-events: none;
-}
-
-@keyframes heroPulse {
-  from { transform: scale(0.85) rotate(-5deg); opacity: 0.6; }
-  to   { transform: scale(1.15) rotate(5deg);  opacity: 1; }
-}
-
-/* Dot-grid texture overlay */
-.hero-panel > * {
-  position: relative;
-  z-index: 1;
+  z-index: 0;
 }
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
-  gap: 2rem 2.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  row-gap: 1.5rem;
   align-items: center;
   position: relative;
   z-index: 1;
+  width: 100%;
 }
 
-.hero-photo-col {
+.hero-structure-col {
   margin: 0;
+  width: 100%;
+  max-width: 400px;
+  justify-self: end;
 }
 
 .hero-copy {
   min-width: 0;
+  max-width: none;
+}
+
+.hero-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.hero-copy > p:has(.hero-eyebrow) {
+  margin-bottom: 0.15rem;
 }
 
 .hero-panel h1 {
   font-family: 'Source Serif 4', 'Outfit', Georgia, serif;
-  font-size: clamp(2rem, 4.5vw, 2.85rem);
+  font-size: clamp(2.4rem, 4.8vw, 3.5rem);
   font-weight: 700;
   color: #fff !important;
-  margin: 0.15rem 0 0.75rem;
+  margin: 0.1rem 0 0.85rem;
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.1;
 }
 
 .hero-panel h2,
@@ -270,54 +331,115 @@ body:has(.hero-panel) #quarto-document-content > header#title-block-header {
 
 .hero-headline {
   font-family: 'Outfit', sans-serif;
-  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
   font-weight: 700;
   color: rgba(255, 255, 255, 0.94) !important;
   margin: 0 0 0.85rem;
   letter-spacing: -0.02em;
   line-height: 1.35;
-  max-width: 34rem;
-}
-
-.hero-photo {
-  width: 100%;
-  max-width: 240px;
-  aspect-ratio: 1 / 1;
-  border-radius: var(--radius-lg);
-  display: block;
-  margin: 0;
-  border: 3px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
-  object-fit: cover;
-  transition: var(--transition-slow);
-}
-
-.hero-photo:hover {
-  transform: scale(1.02) rotate(1deg);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 32px 70px -10px rgba(0, 0, 0, 0.6);
-}
-
-.hero-eyebrow {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 0.35rem;
-  display: block;
-}
-
-.hero-copy > p:has(.hero-eyebrow) {
-  margin-bottom: 0.15rem;
+  max-width: 38rem;
 }
 
 .hero-body {
-  color: rgba(255, 255, 255, 0.9) !important;
-  font-size: 1.02rem;
-  line-height: 1.75;
-  max-width: 34rem;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 36rem;
   margin-bottom: 1.5rem;
+}
+
+.hero-structure,
+.hero-structure.figure {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero-structure-frame {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Match hero card surface so a transparent 3Dmol canvas blends in */
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-structure-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.95;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+}
+
+.hero-structure-frame.is-ready .hero-structure-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-structure-viewer {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: transparent !important;
+}
+
+.hero-structure-frame.is-ready .hero-structure-viewer {
+  pointer-events: auto;
+}
+
+.hero-structure-viewer canvas {
+  outline: none;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: transparent !important;
+  /* Avoid theme filters / color-scheme quirks blanking WebGL */
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  color-scheme: only light;
+}
+
+.hero-structure-caption {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  margin: 0;
+  max-width: 16rem;
+  line-height: 1.35;
+}
+
+.hero-structure-caption a {
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.hero-structure-caption a:hover {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.55);
 }
 
 .home-metrics {
@@ -493,9 +615,9 @@ main > h2 {
    ============================================= */
 .info-card {
   background: linear-gradient(135deg,
-    rgba(13, 148, 136, 0.04) 0%,
-    rgba(249, 115, 22, 0.03) 100%);
-  border: 1px solid rgba(13, 148, 136, 0.15);
+    var(--primary-glow) 0%,
+    var(--accent-glow) 100%);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
   border-radius: var(--radius);
   padding: 1.75rem 1.75rem 1.75rem 2.25rem;
   position: relative;
@@ -617,9 +739,9 @@ main > h2 {
    ============================================= */
 #quarto-content:has(.quarto-listing-container-default) {
   background:
-    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(13, 148, 136, 0.07), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 90% 8%, rgba(249, 115, 22, 0.05), transparent 50%),
-    linear-gradient(180deg, #F1F5F9 0%, var(--bg) 28%, var(--bg) 100%);
+    radial-gradient(ellipse 80% 50% at 10% 0%, var(--primary-glow), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 8%, var(--accent-glow), transparent 50%),
+    linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 28%, var(--bg) 100%);
 }
 
 #quarto-content:has(.quarto-listing-container-default) #quarto-document-content > p:first-of-type {
@@ -1043,9 +1165,7 @@ main > h2 {
    PROJECT CARDS
    ============================================= */
 .project-card {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92), var(--surface)),
-    var(--surface);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem 1.55rem 1.4rem;
@@ -1057,6 +1177,7 @@ main > h2 {
   display: flex;
   flex-direction: column;
   animation: projectCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  color: var(--text-2);
 }
 
 .project-card::before {
@@ -1099,9 +1220,9 @@ main > h2 {
 .project-card--featured {
   padding: 1.85rem 1.9rem 1.6rem;
   background:
-    radial-gradient(ellipse 90% 80% at 100% 0%, rgba(13, 148, 136, 0.08), transparent 45%),
-    linear-gradient(180deg, #FFFFFF, #F8FAFC);
-  border-color: rgba(13, 148, 136, 0.16);
+    radial-gradient(ellipse 90% 80% at 100% 0%, var(--primary-glow), transparent 45%),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--border));
   box-shadow: var(--shadow);
 }
 
@@ -1402,11 +1523,12 @@ main > h2 {
   margin: 0.25rem 0 1rem;
   padding: 1.6rem 1.7rem;
   border-radius: var(--radius);
-  border: 1px solid rgba(13, 148, 136, 0.18);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
   background:
-    radial-gradient(ellipse 70% 100% at 0% 50%, rgba(13, 148, 136, 0.08), transparent 55%),
-    linear-gradient(135deg, #FFFFFF, #F0FDFA);
+    radial-gradient(ellipse 70% 100% at 0% 50%, var(--primary-glow), transparent 55%),
+    var(--surface);
   overflow: hidden;
+  color: var(--text-2);
 }
 
 #collaborate > h2 {
@@ -1885,37 +2007,68 @@ blockquote {
 /* =============================================
    RESPONSIVE
    ============================================= */
+@media (max-width: 900px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: 1.35rem;
+  }
+
+  .hero-copy {
+    order: 0;
+  }
+
+  .hero-structure-col {
+    order: 1;
+    max-width: 320px;
+    justify-self: center;
+  }
+
+  .hero-structure-frame {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
   .hero-panel {
-    padding: 1.75rem 1.25rem 2rem;
+    padding: 1.5rem 1.15rem 1.65rem;
   }
 
   .hero-layout {
     grid-template-columns: 1fr;
-    gap: 1.35rem;
+    row-gap: 1.15rem;
     text-align: left;
   }
 
-  .hero-photo-col {
-    display: flex;
-    justify-content: center;
-  }
-
-  .hero-photo {
-    max-width: 180px;
-    margin: 0 auto;
-  }
-
   .hero-copy {
+    order: 0;
     width: 100%;
+    max-width: none;
+    background: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-structure-col {
+    order: 1;
+    max-width: 280px;
+    justify-self: center;
+  }
+
+  .hero-structure-frame {
+    max-width: 100%;
+  }
+
+  .hero-structure-viewer {
+    min-height: 0;
   }
 
   .hero-panel h1 {
-    font-size: clamp(1.75rem, 8vw, 2.2rem);
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
   }
 
   .hero-headline {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
   }
 
   .hero-body {
@@ -1969,11 +2122,6 @@ blockquote {
   z-index: 0;
   opacity: 0.55;
   pointer-events: none;
-}
-
-.hero-photo {
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55),
-              0 0 0 6px rgba(20, 184, 166, 0.12);
 }
 
 @media (max-width: 768px) {
@@ -2077,13 +2225,24 @@ blockquote {
   border-radius: var(--radius);
   padding: 1.1rem 1.25rem;
   box-shadow: var(--shadow-sm);
+  /* Keep decorative bacteria particles inside the chart card */
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .viz-figure svg {
   width: 100%;
   height: auto;
   display: block;
-  overflow: visible;
+  overflow: hidden;
+  /* Clip to the plot area (inside axes of the 640×340 viewBox) */
+  clip-path: inset(10% 5% 8% 8%);
+}
+
+.viz-figure .viz-bug,
+.viz-figure .viz-bug-clear {
+  /* Particles only live in the chart SVG; never escape as overlay */
+  pointer-events: none;
 }
 
 /* Entrance animations */
@@ -2135,11 +2294,23 @@ blockquote {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-structure-fallback {
+    transition: none;
+  }
+
   .viz-curve { stroke-dashoffset: 0; animation: none; }
   .viz-area,
   .viz-cmax,
-  .viz-bug { opacity: 1; animation: none; }
-  .viz-bug-clear { opacity: 0.4; }
+  .viz-bug {
+    opacity: 1;
+    animation: none !important;
+    transition: none !important;
+  }
+  .viz-bug-clear {
+    opacity: 0.4;
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* =============================================
@@ -2392,7 +2563,7 @@ blockquote {
   flex-wrap: wrap;
   gap: 0.35rem;
   padding: 0.75rem;
-  background: #F1F5F9;
+  background: var(--bg-alt);
   border-bottom: 1px solid var(--border);
 }
 
@@ -2412,7 +2583,7 @@ blockquote {
 
 .learn-toggle-tabs button:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.8);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
 }
 
 .learn-toggle-tabs button.is-active {
@@ -2488,7 +2659,7 @@ blockquote {
   padding: 0.85rem 0.95rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--bg-alt);
 }
 
 .mb-q-stem {
@@ -2510,7 +2681,7 @@ blockquote {
 }
 
 .mb-q label:hover {
-  background: #f8fafc;
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg-alt));
 }
 
 .mb-q input {
@@ -2529,8 +2700,8 @@ blockquote {
 }
 
 .mb-q.is-blank {
-  border-color: #64748b;
-  background: #f8fafc;
+  border-color: var(--muted);
+  background: var(--bg-alt);
 }
 
 .mb-q label.is-key {
@@ -2575,7 +2746,7 @@ blockquote {
 
 .mb-quiz-reset {
   border: 1px solid var(--border);
-  background: #f1f5f9;
+  background: var(--bg-alt);
   color: var(--text);
 }
 
@@ -2602,25 +2773,34 @@ blockquote {
   }
 }
 
-/* Dark tokens. Light :root values stay the default.
-   Quarto adds .quarto-dark on body when a dark theme is active. */
-body.quarto-dark {
+/* =============================================
+   LIGHT / DARK THEME (Quarto toggle + system)
+   Hero protein stage stays navy in both modes.
+   ============================================= */
+html.quarto-dark,
+html[data-bs-theme="dark"],
+body.quarto-dark,
+[data-bs-theme="dark"] {
   --bg: #0b1220;
-  --bg-alt: #121a2b;
+  --bg-alt: #111827;
   --surface: #151d2e;
-  --text: #f8fafc;
-  --text-2: #e2e8f0;
-  --muted: #94a3b8;
-  --muted-light: #cbd5e1;
-  --border: #2a3a52;
-  --border-dark: #3d516e;
+
   --primary: #2dd4bf;
   --primary-light: #5eead4;
   --primary-dark: #14b8a6;
-  --primary-glow: rgba(45, 212, 191, 0.16);
+  --primary-glow: rgba(45, 212, 191, 0.14);
+
   --accent: #fb923c;
   --accent-dark: #fdba74;
-  --accent-glow: rgba(251, 146, 60, 0.16);
+  --accent-glow: rgba(251, 146, 60, 0.14);
+
+  --text: #f1f5f9;
+  --text-2: #e2e8f0;
+  --muted: #94a3b8;
+  --muted-light: #64748b;
+
+  --border: #243044;
+  --border-dark: #334155;
   --exam-label: #93c5fd;
   --diagram-teal: rgba(45, 212, 191, 0.18);
   --diagram-teal-ink: #99f6e4;
@@ -2631,97 +2811,323 @@ body.quarto-dark {
   --diagram-red: rgba(248, 113, 113, 0.18);
   --diagram-red-ink: #fecaca;
   --diagram-line: #cbd5e1;
+
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 32px 48px -12px rgba(0, 0, 0, 0.6);
+}
+
+html.quarto-dark body,
+html[data-bs-theme="dark"] body,
+body.quarto-dark {
   background: var(--bg);
   color: var(--text);
 }
 
-body.quarto-dark h1,
-body.quarto-dark h2,
-body.quarto-dark h3,
-body.quarto-dark h4,
-body.quarto-dark h5,
-body.quarto-dark h6 {
-  color: var(--text);
+/* Dark navbar - do not force the light chrome */
+html.quarto-dark .navbar,
+html[data-bs-theme="dark"] .navbar,
+body.quarto-dark .navbar,
+.navbar[data-bs-theme="dark"] {
+  background: rgba(11, 18, 32, 0.92) !important;
+  border-bottom-color: var(--border) !important;
+  box-shadow: none;
 }
 
-body.quarto-dark p,
-body.quarto-dark li,
-body.quarto-dark td,
-body.quarto-dark th {
-  color: var(--text-2);
+html.quarto-dark .navbar-nav .nav-link,
+html[data-bs-theme="dark"] .navbar-nav .nav-link,
+body.quarto-dark .navbar-nav .nav-link,
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link {
+  color: var(--text-2) !important;
 }
 
-body.quarto-dark .hero-panel h1,
-body.quarto-dark .hero-panel h2,
-body.quarto-dark .hero-panel h3,
-body.quarto-dark .hero-panel p,
-body.quarto-dark .learning-lead,
-body.quarto-dark .learning-eyebrow {
+html.quarto-dark .navbar-nav .nav-link:hover,
+html.quarto-dark .navbar-nav .nav-link.active,
+html[data-bs-theme="dark"] .navbar-nav .nav-link:hover,
+html[data-bs-theme="dark"] .navbar-nav .nav-link.active,
+body.quarto-dark .navbar-nav .nav-link:hover,
+body.quarto-dark .navbar-nav .nav-link.active,
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link:hover,
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link.active {
+  color: var(--primary-light) !important;
+  background: var(--primary-glow);
+}
+
+html.quarto-dark .navbar-toggler-icon,
+html[data-bs-theme="dark"] .navbar-toggler-icon,
+body.quarto-dark .navbar-toggler-icon {
+  filter: none;
+}
+
+/* Hero + 3Dmol panel: same stage in light and dark; keep type white */
+html.quarto-dark .hero-panel,
+html[data-bs-theme="dark"] .hero-panel,
+body.quarto-dark .hero-panel,
+html.quarto-light .hero-panel,
+html[data-bs-theme="light"] .hero-panel {
+  background: linear-gradient(135deg, #0c1424 0%, #121c30 48%, #0e1a2e 100%);
   color: #ffffff;
 }
 
-body.quarto-dark .learning-eyebrow {
-  color: var(--primary-light);
+html.quarto-dark .hero-panel h1,
+html.quarto-dark .hero-panel h2,
+html.quarto-dark .hero-panel h3,
+html.quarto-dark .hero-panel p,
+html[data-bs-theme="dark"] .hero-panel h1,
+html[data-bs-theme="dark"] .hero-panel h2,
+html[data-bs-theme="dark"] .hero-panel h3,
+html[data-bs-theme="dark"] .hero-panel p,
+body.quarto-dark .hero-panel h1,
+body.quarto-dark .hero-panel h2,
+body.quarto-dark .hero-panel h3,
+body.quarto-dark .hero-panel p {
+  color: #ffffff !important;
 }
 
-body.quarto-dark table,
-body.quarto-dark .table {
-  --bs-table-color: var(--text-2);
-  --bs-table-bg: transparent;
-  --bs-table-border-color: var(--border);
-  --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
-  --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
-  color: var(--text-2);
+html.quarto-dark .hero-structure-frame,
+html[data-bs-theme="dark"] .hero-structure-frame,
+body.quarto-dark .hero-structure-frame {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: transparent;
 }
 
+html.quarto-dark .hero-structure-viewer,
+html.quarto-dark .hero-structure-viewer canvas,
+html[data-bs-theme="dark"] .hero-structure-viewer,
+html[data-bs-theme="dark"] .hero-structure-viewer canvas,
+body.quarto-dark .hero-structure-viewer,
+body.quarto-dark .hero-structure-viewer canvas {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+}
+
+html.quarto-dark .home-metrics,
+html[data-bs-theme="dark"] .home-metrics,
+body.quarto-dark .home-metrics,
+html.quarto-dark .feature-card,
+html[data-bs-theme="dark"] .feature-card,
+body.quarto-dark .feature-card,
+html.quarto-dark .signature-viz,
+html[data-bs-theme="dark"] .signature-viz,
+body.quarto-dark .signature-viz,
+html.quarto-dark .stat-box,
+html[data-bs-theme="dark"] .stat-box,
+body.quarto-dark .stat-box,
+html.quarto-dark .info-card,
+html[data-bs-theme="dark"] .info-card,
+body.quarto-dark .info-card,
+html.quarto-dark .pub-card,
+html[data-bs-theme="dark"] .pub-card,
+body.quarto-dark .pub-card,
+html.quarto-dark .project-card,
+html[data-bs-theme="dark"] .project-card,
+body.quarto-dark .project-card,
+html.quarto-dark .project-card--featured,
+html[data-bs-theme="dark"] .project-card--featured,
+body.quarto-dark .project-card--featured,
+html.quarto-dark .projects-cta,
+html[data-bs-theme="dark"] .projects-cta,
+body.quarto-dark .projects-cta,
+html.quarto-dark .archive-row,
+html[data-bs-theme="dark"] .archive-row,
+body.quarto-dark .archive-row,
+html.quarto-dark .learning-track,
+html[data-bs-theme="dark"] .learning-track,
+body.quarto-dark .learning-track,
+html.quarto-dark .learning-track-exam-stack,
+html[data-bs-theme="dark"] .learning-track-exam-stack,
+body.quarto-dark .learning-track-exam-stack,
+html.quarto-dark .learn-figure,
+html[data-bs-theme="dark"] .learn-figure,
+body.quarto-dark .learn-figure,
+html.quarto-dark .learn-toggle,
+html[data-bs-theme="dark"] .learn-toggle,
+body.quarto-dark .learn-toggle,
+html.quarto-dark .mb-quiz,
+html[data-bs-theme="dark"] .mb-quiz,
+body.quarto-dark .mb-quiz,
+html.quarto-dark .mb-q,
+html[data-bs-theme="dark"] .mb-q,
 body.quarto-dark .mb-q,
-body.quarto-dark .mb-q.is-blank {
-  background: var(--bg-alt);
-  color: var(--text-2);
-}
-
-body.quarto-dark .mb-q label:hover {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-body.quarto-dark .mb-quiz-reset {
-  background: var(--bg-alt);
-  color: var(--text);
-}
-
-body.quarto-dark .learn-toggle-tabs {
-  background: var(--bg-alt);
-}
-
-body.quarto-dark .learn-toggle-tabs button:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-
-body.quarto-dark .mb-kicker {
-  color: var(--exam-label);
-}
-
-body.quarto-dark .callout {
+html.quarto-dark .viz-figure,
+html[data-bs-theme="dark"] .viz-figure,
+body.quarto-dark .viz-figure,
+html.quarto-dark .quarto-grid-item,
+html[data-bs-theme="dark"] .quarto-grid-item,
+body.quarto-dark .quarto-grid-item {
   background: var(--surface);
   border-color: var(--border);
   color: var(--text-2);
 }
 
+html.quarto-dark .project-card--featured,
+html[data-bs-theme="dark"] .project-card--featured,
+body.quarto-dark .project-card--featured {
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, var(--primary-glow), transparent 45%),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+}
+
+html.quarto-dark .projects-cta,
+html[data-bs-theme="dark"] .projects-cta,
+body.quarto-dark .projects-cta {
+  background:
+    radial-gradient(ellipse 70% 100% at 0% 50%, var(--primary-glow), transparent 55%),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+}
+
+html.quarto-dark .project-card h3,
+html.quarto-dark .project-card h3 a,
+html.quarto-dark .projects-cta::before,
+html.quarto-dark .projects-cta h3,
+html.quarto-dark .pub-title,
+html.quarto-dark .archive-title,
+html.quarto-dark .learning-track h3,
+html[data-bs-theme="dark"] .project-card h3,
+html[data-bs-theme="dark"] .project-card h3 a,
+html[data-bs-theme="dark"] .projects-cta::before,
+html[data-bs-theme="dark"] .projects-cta h3,
+html[data-bs-theme="dark"] .pub-title,
+html[data-bs-theme="dark"] .archive-title,
+html[data-bs-theme="dark"] .learning-track h3,
+body.quarto-dark .project-card h3,
+body.quarto-dark .project-card h3 a,
+body.quarto-dark .projects-cta::before,
+body.quarto-dark .projects-cta h3,
+body.quarto-dark .pub-title,
+body.quarto-dark .archive-title,
+body.quarto-dark .learning-track h3 {
+  color: var(--text);
+}
+
+html.quarto-dark .project-card > p,
+html.quarto-dark .project-card section.level3 > p:first-of-type,
+html.quarto-dark .projects-cta p,
+html.quarto-dark .pub-authors,
+html.quarto-dark .archive-desc,
+html[data-bs-theme="dark"] .project-card > p,
+html[data-bs-theme="dark"] .project-card section.level3 > p:first-of-type,
+html[data-bs-theme="dark"] .projects-cta p,
+html[data-bs-theme="dark"] .pub-authors,
+html[data-bs-theme="dark"] .archive-desc,
+body.quarto-dark .project-card > p,
+body.quarto-dark .project-card section.level3 > p:first-of-type,
+body.quarto-dark .projects-cta p,
+body.quarto-dark .pub-authors,
+body.quarto-dark .archive-desc {
+  color: var(--text-2);
+}
+
+html.quarto-dark .learn-toggle-tabs,
+html[data-bs-theme="dark"] .learn-toggle-tabs,
+body.quarto-dark .learn-toggle-tabs {
+  background: var(--bg-alt);
+  border-bottom-color: var(--border);
+}
+
+html.quarto-dark .mb-quiz-reset,
+html[data-bs-theme="dark"] .mb-quiz-reset,
+body.quarto-dark .mb-quiz-reset {
+  background: var(--bg-alt);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html.quarto-dark .skill-pill,
+html[data-bs-theme="dark"] .skill-pill,
+body.quarto-dark .skill-pill {
+  background: var(--bg-alt);
+  border-color: var(--border);
+  color: var(--text-2);
+}
+
+html.quarto-dark .panel-tabset .nav-tabs .nav-link.active,
+html[data-bs-theme="dark"] .panel-tabset .nav-tabs .nav-link.active,
+body.quarto-dark .panel-tabset .nav-tabs .nav-link.active {
+  color: var(--primary-light);
+  background: var(--primary-glow);
+  border-bottom-color: var(--primary);
+}
+
+html.quarto-dark .table thead th,
+html[data-bs-theme="dark"] .table thead th,
+body.quarto-dark .table thead th {
+  background: var(--primary-glow) !important;
+  color: var(--primary-light) !important;
+}
+
+html.quarto-dark .quarto-listing-container-default .quarto-listing-filter .form-control,
+html.quarto-dark .quarto-listing-container-default .quarto-listing-filter .input-group-text,
+html[data-bs-theme="dark"] .quarto-listing-container-default .quarto-listing-filter .form-control,
+html[data-bs-theme="dark"] .quarto-listing-container-default .quarto-listing-filter .input-group-text,
+body.quarto-dark .quarto-listing-container-default .quarto-listing-filter .form-control,
+body.quarto-dark .quarto-listing-container-default .quarto-listing-filter .input-group-text {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* Respect OS preference before Quarto boots / when no stored choice */
+@media (prefers-color-scheme: dark) {
+  html:not(.quarto-light):not([data-bs-theme="light"]) {
+    --bg: #0b1220;
+    --bg-alt: #111827;
+    --surface: #151d2e;
+    --primary: #2dd4bf;
+    --primary-light: #5eead4;
+    --primary-dark: #14b8a6;
+    --primary-glow: rgba(45, 212, 191, 0.14);
+    --accent: #fb923c;
+    --accent-dark: #fdba74;
+    --accent-glow: rgba(251, 146, 60, 0.14);
+    --text: #f1f5f9;
+    --text-2: #e2e8f0;
+    --muted: #94a3b8;
+    --muted-light: #64748b;
+    --border: #243044;
+    --border-dark: #334155;
+    --exam-label: #93c5fd;
+    --diagram-teal: rgba(45, 212, 191, 0.18);
+    --diagram-teal-ink: #99f6e4;
+    --diagram-amber: rgba(251, 146, 60, 0.18);
+    --diagram-amber-ink: #fdba74;
+    --diagram-indigo: rgba(129, 140, 248, 0.2);
+    --diagram-indigo-ink: #c7d2fe;
+    --diagram-red: rgba(248, 113, 113, 0.18);
+    --diagram-red-ink: #fecaca;
+    --diagram-line: #cbd5e1;
+  }
+}
+
+html.quarto-dark div.callout.callout-style-default > .callout-header,
+html[data-bs-theme="dark"] div.callout.callout-style-default > .callout-header,
 body.quarto-dark div.callout.callout-style-default > .callout-header,
-body.quarto-dark div.callout-note.callout-style-default > .callout-header,
-body.quarto-dark div.callout-important.callout-style-default > .callout-header,
-body.quarto-dark div.callout-warning.callout-style-default > .callout-header,
-body.quarto-dark div.callout-tip.callout-style-default > .callout-header,
-body.quarto-dark div.callout-caution.callout-style-default > .callout-header {
+html.quarto-dark div.callout-note.callout-style-default > .callout-header,
+html[data-bs-theme="dark"] div.callout-note.callout-style-default > .callout-header,
+body.quarto-dark div.callout-note.callout-style-default > .callout-header {
   background: var(--bg-alt);
   color: var(--text);
 }
 
+html.quarto-dark .callout-title-container,
+html.quarto-dark .callout-body,
+html.quarto-dark .callout p,
+html[data-bs-theme="dark"] .callout-title-container,
+html[data-bs-theme="dark"] .callout-body,
+html[data-bs-theme="dark"] .callout p,
 body.quarto-dark .callout-title-container,
-body.quarto-dark .callout-icon-container,
 body.quarto-dark .callout-body,
 body.quarto-dark .callout p {
   color: var(--text);
+}
+
+html.quarto-dark .mb-kicker,
+html[data-bs-theme="dark"] .mb-kicker,
+body.quarto-dark .mb-kicker {
+  color: var(--exam-label);
 }
