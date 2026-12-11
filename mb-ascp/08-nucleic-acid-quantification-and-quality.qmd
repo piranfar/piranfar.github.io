@@ -388,7 +388,7 @@ No single control proves the whole workflow. Record specimen ID, method, elution
 - A failed internal control makes a negative target result invalid.
 - Quantification names an amount. Qualification asks whether that specimen can support the validated result.
 
-Previous: [Human and microbial genetics](06-human-microbial-genetics.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
+Previous: [Nucleic acid extraction and isolation](07-nucleic-acid-extraction-and-isolation.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
 
 ## Check yourself
 
