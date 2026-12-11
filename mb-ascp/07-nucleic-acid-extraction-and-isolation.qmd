@@ -1,0 +1,312 @@
+---
+title: "MB 7. Nucleic acid extraction and isolation"
+description: "Specimen fractions, lysis, phase separation, precipitation, silica and magnetic capture, RNA strategies, and controls that separate loss, inhibition, and contamination."
+author: "Vahhab Piranfar"
+date: "2026-12-04"
+lesson: 7
+categories: [MB-ASCP]
+---
+
+```{=html}
+<p class="mb-kicker">MB(ASCP) study notes · Lesson 7</p>
+```
+
+The question in this lesson is not how much nucleic acid you have. It is how you move DNA or RNA out of a specimen into a form the next assay can use, and which fraction holds the target at each step.
+
+::: {.callout-note}
+## Scope
+Original study notes for MB(ASCP) and MB(ASCPi) preparation, reconstructed from the supplied Lesson 7 expanded chapter on nucleic acid extraction and isolation. Diagrams and quiz items are original. Cases are laboratory acceptance examples, not treatment instructions and not dosing guidance. This is not an official ASCP publication and does not reproduce examination questions. Confirm the current Board of Certification content guideline for your sitting.
+:::
+
+Lesson 6 is genetics. Lesson 8 measures and qualifies what this extraction recovered. These notes stop at the eluate and the controls that explain it.
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 780 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Extraction logic from choosing a fraction through release, separation, recovery, and a check">
+  <rect width="780" height="210" fill="var(--bg)"/>
+  <text x="28" y="32" fill="var(--text)" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Follow the target, then check it</text>
+  <rect x="28" y="56" width="132" height="88" rx="12" fill="var(--diagram-indigo)" stroke="var(--diagram-indigo-ink)" stroke-width="2"/>
+  <text x="94" y="96" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Choose</text>
+  <text x="94" y="116" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">target fraction</text>
+  <rect x="176" y="56" width="132" height="88" rx="12" fill="var(--diagram-teal)" stroke="var(--diagram-teal-ink)" stroke-width="2"/>
+  <text x="242" y="96" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Release</text>
+  <text x="242" y="116" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">lysis</text>
+  <rect x="324" y="56" width="132" height="88" rx="12" fill="var(--diagram-amber)" stroke="var(--diagram-amber-ink)" stroke-width="2"/>
+  <text x="390" y="96" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Separate</text>
+  <text x="390" y="116" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">phase or bind</text>
+  <rect x="472" y="56" width="132" height="88" rx="12" fill="var(--diagram-red)" stroke="var(--diagram-red-ink)" stroke-width="2"/>
+  <text x="538" y="96" text-anchor="middle" fill="var(--diagram-red-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Recover</text>
+  <text x="538" y="116" text-anchor="middle" fill="var(--diagram-red-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">eluate</text>
+  <rect x="620" y="56" width="132" height="88" rx="12" fill="var(--diagram-indigo)" stroke="var(--diagram-indigo-ink)" stroke-width="2"/>
+  <text x="686" y="96" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Check</text>
+  <text x="686" y="116" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">controls</text>
+  <text x="28" y="176" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. The same sequence applies to a manual protocol and to an automated instrument.</text>
+</svg>
+<p class="learn-caption">At every box, name the fraction that should contain the target and the mistake that would move the target somewhere else.</p>
+</div>
+```
+
+## Terms that tell you where to look
+
+| Term | Meaning |
+|---|---|
+| Lysate | Mixture released after the specimen is disrupted |
+| Pellet / supernatant | Material that sediments, and the liquid above it, after centrifugation |
+| Flow-through / wash | Liquid that passes the matrix during loading, and liquid collected during washing |
+| Eluate | Liquid collected after the bound target is released from a support |
+
+DNA and RNA have negatively charged phosphate backbones. Human nuclear DNA is packaged with histones. RNA’s 2′-hydroxyl makes the backbone more susceptible to cleavage under alkaline conditions. Nucleases hydrolyze those backbones. PCR needs an accessible DNA template and a working polymerase. Reverse transcription makes cDNA from RNA before amplification in RT-PCR.
+
+## Start with the target
+
+Select the specimen and the fraction from the molecule the assay is designed to detect.
+
+| Target or specimen | Where to look | Reasoning |
+|---|---|---|
+| Inherited nuclear variant in blood | Leukocyte-rich fraction or a validated whole-blood input | Leukocytes have nuclei. Mature erythrocytes lack nuclei. Platelets lack nuclear chromosomes. |
+| Cell-free DNA | Plasma separated from blood cells | cfDNA is extracellular fragments. Delayed separation lets lysed leukocytes add genomic DNA to the plasma. |
+| Fresh or frozen solid tissue | Representative tissue that contains the cells of interest | Sampling sets representation. Homogenization helps release nucleic acid. Harsh handling can shear long DNA. |
+| FFPE tissue | Pathologist-selected section when the test is somatic | Paraffin limits access. Formalin cross-links and fragments template. A low tumor fraction dilutes a somatic signal. |
+| Human RNA or a transcript | Appropriately preserved cells or tissue | Endogenous and environmental RNases degrade RNA. Collection, transport, and stabilization change the result. |
+
+**Blood.** Plasma is the liquid fraction of anticoagulated blood. A buffy coat is the leukocyte- and platelet-rich layer between plasma and packed red cells. EDTA binds divalent ions and acts as an anticoagulant. Heparin carryover can inhibit some PCR assays. Use the specimen and anticoagulant the assay accepts.
+
+**FFPE.** Deparaffinization permits access to the tissue. Proteolysis releases nucleic acid from protein-rich material. Method-specific treatment can reverse some cross-links. A broken strand still cannot span a longer PCR target.
+
+**Clinical connection.** Factor V Leiden is the *F5* c.1601G>A variant. In a validated blood-based DNA assay, leukocytes supply the nuclear template. An allele-discriminating assay identifies the base at that locus. Extraction and amplification controls decide whether the result is interpretable. The chapter cites GeneReviews Table 3 for this specimen-to-result logic. This note does not give a treatment or a dose.
+
+## What lysis reagents do
+
+Lysis releases the target. The same reagent decides what the purification step must remove.
+
+| Reagent or condition | Mechanism and laboratory consequence |
+|---|---|
+| Detergent, for example SDS | Sodium dodecyl sulfate disrupts lipid membranes and denatures proteins. Residual detergent can interfere with enzyme assays. |
+| Proteinase K | A broad serine protease. It digests structural proteins and many nucleases and releases protein-associated nucleic acid. |
+| EDTA | Chelates Mg²⁺ and other divalent ions. That can slow metal-dependent nucleases. Carryover can reduce the free Mg²⁺ a DNA polymerase needs. |
+| Guanidinium salts | Chaotropes that disrupt protein structure, inactivate many nucleases, and support capture in many silica workflows. Carryover can inhibit amplification. |
+| RNase / DNase | RNases digest RNA. DNases digest DNA. An RNase step can reduce RNA in a DNA preparation. RNase-free DNase can reduce genomic DNA in an RNA preparation. |
+| Salt and alcohol | Counterions shield backbone charge. Alcohol lowers solvent polarity and reduces nucleic-acid solubility, which enables precipitation. Alcohol can also keep nucleic acid bound during a solid-phase wash. |
+
+**Integrity** is molecular intactness. **Yield** is the total amount recovered. **Purity** is about contaminants. **Amplifiability** means the relevant target can serve as template. An extract can contain a large amount of DNA and still have few intact copies that span a long amplicon.
+
+Rapid heat or proteolytic lysis can supply template for some validated assays, with more co-extracted material than a selective cleanup. Chelex is a cation-chelating resin used in some crude DNA preparations. Its beads stay out of the PCR aliquot because they can bind metal cofactors. Some mitochondrial workflows first enrich organelles by fractionation. Whole-cell DNA preparations generally also contain mitochondrial DNA, and the assay may need to distinguish that DNA from nuclear mitochondrial sequence copies.
+
+## Where the DNA goes
+
+Follow the DNA at the exact step named in the question.
+
+| Method | Where the DNA goes | What can go wrong |
+|---|---|---|
+| Organic extraction, near-neutral or alkaline phenol | DNA is predominantly in the upper aqueous layer. Proteins concentrate at the interface or in the organic layer. | Interphase transfer adds protein. Residual phenol can inhibit PCR. |
+| Salting-out | After protein precipitation, keep the supernatant. After the later alcohol precipitation, recover DNA from the new pellet. | Treating the protein pellet as the DNA pellet loses the target. |
+| Silica spin column | DNA binds during loading under suitable conditions, stays on the matrix during washes, and moves into the eluate at release. | Failed binding sends DNA into the initial loading flow-through. Residual wash alcohol can inhibit amplification. |
+| Magnetic particles | Target binds the particle surface. The magnet holds the particles during liquid exchanges. Elution releases target into the liquid. | Aspirating particles before elution removes bound target. Bead movement and surface binding are different jobs. |
+| Anion exchange | Negatively charged DNA binds a positively charged matrix. Raising ionic strength can release it by charge competition. | Binding and elution depend on the resin and buffer. This chemistry is not silica adsorption. |
+
+Chaotropic salts and, in many workflows, alcohol change hydration and ionic conditions so that nucleic acid adsorbs to silica. A wash clears soluble impurities while capture continues. Water or a suitable low-salt buffer restores conditions that favor release.
+
+Automated systems coordinate mixing, separation, transfer, and elution. The operator still checks specimen identity, controls, reagents, and instrument flags. Visible bead loss before elution can explain low recovery.
+
+**Worked case.** The bind reagent was omitted and the eluate is weak. Test the initial loading flow-through with a compatible assay and appropriate controls. Target in that flow-through supports a binding failure. A pre-column debris pellet tests an earlier step, not the bind step.
+
+## RNA: which population you kept
+
+Protect RNA during collection and lysis. Endogenous and environmental RNases are the hazard. Stabilization and RNase-controlled handling protect transcripts. Conditions that denature proteins during lysis can limit nuclease activity. Tissue processing and storage before extraction matter, especially for FFPE.
+
+In classical acidic phenol–chloroform extraction, much of the RNA stays in the upper aqueous phase while much of the DNA and protein partition to the interphase or the organic phase. Lifting the upper liquid without disturbing the boundary reduces DNA carryover. In a solid-phase kit, the chemistry decides what binds and what the washes remove. A validated RNA purification may include RNase-free DNase and a cleanup.
+
+| RNA strategy | What the fraction contains | When it fits |
+|---|---|---|
+| Total RNA | Mostly rRNA in a typical mammalian cell extract, plus mRNA, tRNA, and other RNAs. Small-RNA recovery depends on the chemistry. | Broad recovery, including targets without a poly(A) tail |
+| Oligo(dT) capture | Immobilized deoxythymidine pairs with poly(A) tails and enriches polyadenylated RNA | Many mature eukaryotic mRNAs. Degraded or short-tailed transcripts can be underrepresented. |
+| rRNA depletion | Removes much of the abundant rRNA from a total-RNA preparation | Broader transcript profiling, including many non-polyadenylated RNAs |
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oligo(dT) capture keeps polyadenylated RNA and leaves non-polyadenylated RNA unbound">
+  <rect width="780" height="220" fill="var(--bg)"/>
+  <text x="28" y="32" fill="var(--text)" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Oligo(dT) selects a tail, not every transcript</text>
+  <rect x="48" y="64" width="200" height="100" rx="12" fill="var(--diagram-teal)" stroke="var(--diagram-teal-ink)" stroke-width="2"/>
+  <text x="148" y="108" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Bound</text>
+  <text x="148" y="130" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">poly(A) RNA</text>
+  <rect x="290" y="64" width="200" height="100" rx="12" fill="var(--diagram-amber)" stroke="var(--diagram-amber-ink)" stroke-width="2"/>
+  <text x="390" y="108" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Unbound</text>
+  <text x="390" y="130" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">rRNA, tRNA, no poly(A)</text>
+  <rect x="532" y="64" width="200" height="100" rx="12" fill="var(--diagram-indigo)" stroke="var(--diagram-indigo-ink)" stroke-width="2"/>
+  <text x="632" y="108" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Histone mRNA</text>
+  <text x="632" y="130" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">keep total RNA</text>
+  <text x="28" y="196" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. A row of T bases pairs with A bases in an accessible poly(A) tail. Washing removes unbound RNA.</text>
+</svg>
+<p class="learn-caption">Mature histone mRNA often lacks a poly(A) tail. Start from total RNA, or another method that retains non-polyadenylated transcripts, when that mRNA is the question.</p>
+</div>
+```
+
+A no-reverse-transcriptase control contains the RNA preparation and omits the enzyme that makes cDNA. A target-specific signal means amplifiable DNA may be present. Consider genomic DNA carryover, other DNA contamination, and assay design before reading the result as a transcript.
+
+## Controls tell you where to look
+
+Interpret the control by when it entered the workflow.
+
+| Control | What goes into it | What it helps assess |
+|---|---|---|
+| Pre-extraction process control | Known material added before extraction, or a separate known positive carried through the process | Recovery and downstream detection. A poor result alone has several possible failure points. |
+| Post-extraction spike | Known amplification target added to an aliquot of final eluate, compared with the same input in a clean reference | Whether the eluate suppresses amplification. The spike bypasses extraction. |
+| Extraction blank | Target-free input or a reagent blank processed with the specimens | Contamination introduced during extraction or later handling of that blank |
+| No-template control | Amplification mix with target-free input, assembled at PCR setup | Contamination or background introduced during amplification setup or from PCR reagents |
+| Endogenous specimen control | An expected target that comes from the sample itself | Specimen content and assay performance for that target. Its abundance and integrity may differ from the diagnostic target. |
+
+**Early spike fails, late spike works.** The assay can amplify the control in the final eluate. Investigate loss, degradation, or a missed early addition. A naked spike can behave differently from a native target inside a cell. A valid late spike does not measure how much native target survived the earlier steps.
+
+**Both spikes fail in the eluate, and a clean reference passes.** Inhibition is supported for that control and matrix. Residual alcohol, salts, or other specimen components can contribute. The pattern does not name the inhibitor.
+
+**Blank positive, NTC clear.** Look at extraction reagents, transfer, and handling that touched the blank. A clean NTC narrows the search. It does not identify the source by itself.
+
+## Worked amounts
+
+These quantities are teaching examples.
+
+**Recovery.** A control starts at 8,000 copies. The final 40 µL eluate contains 110 copies/µL after any dilution correction. Recovered amount = 110 × 40 = 4,400 copies. Percent recovery = 4,400 / 8,000 × 100 = 55%. A concentration becomes an amount only after you multiply by volume.
+
+**Concentration versus yield.** Extract A is 25 ng/µL in 40 µL, so 1,000 ng. Extract B is 40 ng/µL in 20 µL, so 800 ng. B is more concentrated. A holds more DNA in the full tube. Percent recovery also needs the starting amount.
+
+**FFPE length.** A 95 bp target amplifies and a 420 bp target at the same locus fails. Both assays work on intact comparator DNA. Every template for the long test must span both primer sites and the sequence between them. Shorter pieces are more likely to cover 95 bp. Fragmentation is a strong explanation. Formalin-related chemical damage and assay sensitivity can contribute too.
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 780 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Short amplicon fits on one fragment; the long amplicon is interrupted">
+  <rect width="780" height="200" fill="var(--bg)"/>
+  <text x="28" y="32" fill="var(--text)" font-family="Outfit, sans-serif" font-size="16" font-weight="700">A broken strand cannot span a long target</text>
+  <line x1="48" y1="78" x2="250" y2="78" stroke="var(--diagram-line)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="70" y1="66" x2="70" y2="90" stroke="var(--diagram-teal-ink)" stroke-width="3"/>
+  <line x1="210" y1="66" x2="210" y2="90" stroke="var(--diagram-teal-ink)" stroke-width="3"/>
+  <text x="270" y="84" fill="var(--diagram-teal-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">95 bp spanned</text>
+  <line x1="48" y1="132" x2="160" y2="132" stroke="var(--diagram-line)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="210" y1="132" x2="360" y2="132" stroke="var(--diagram-line)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="70" y1="120" x2="70" y2="144" stroke="var(--diagram-red-ink)" stroke-width="3"/>
+  <line x1="320" y1="120" x2="320" y2="144" stroke="var(--diagram-red-ink)" stroke-width="3"/>
+  <text x="380" y="138" fill="var(--diagram-red-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">420 bp interrupted</text>
+  <text x="28" y="180" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. Lines are fragments. Vertical marks are primer sites. Drawing is not to scale.</text>
+</svg>
+<p class="learn-caption">Read the stem in three passes: which molecule, which step, and which fraction or control would distinguish the causes.</p>
+</div>
+```
+
+**Formulas.** Yield = concentration × volume. Recovery = recovered amount / initial amount × 100%.
+
+## Say these without looking
+
+- Nuclear DNA follows nucleated cells. Cell-free DNA follows separated plasma. Delayed plasma separation adds leukocyte genomic DNA.
+- EDTA chelates divalent ions. Heparin carryover can inhibit PCR. Use the anticoagulant the assay accepts.
+- Salting-out: discard the protein pellet, then keep the DNA pellet after alcohol.
+- Silica: bind on load, stay through the wash, leave in the eluate. Missed binding shows up in the loading flow-through.
+- The magnet moves beads. It does not bind DNA. Aspirating beads before elution removes bound target.
+- Anion exchange is charge and ionic strength. It is not silica adsorption.
+- Acidic phenol–chloroform: much of the RNA stays aqueous; much of the DNA and protein go to the interphase or organic phase.
+- Oligo(dT) enriches poly(A) RNA. Histone mRNA often lacks that tail, so total RNA is the broader start.
+- No-RT signal means amplifiable DNA may be present.
+- Early spike fails and late spike works: look at loss, degradation, or the early addition. Both fail in eluate and a clean reference passes: inhibition, without naming the chemical.
+- Blank positive and NTC clear: extraction reagents, transfer, or carryover, not the NTC.
+- Chelex beads stay out of the PCR aliquot. Whole-cell DNA includes mitochondrial DNA.
+- 110 copies/µL × 40 µL = 4,400 copies, and 4,400 / 8,000 = 55% in the teaching recovery.
+
+Previous: [Human and microbial genetics](06-human-microbial-genetics.qmd). Next: [Nucleic acid quantification and quality](08-nucleic-acid-quantification-and-quality.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
+
+## Check yourself
+
+Ten original questions drawn from this lesson’s contrasts and the teaching recovery. Answer all of them before checking.
+
+```{=html}
+<div class="mb-quiz" data-mb-quiz>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">1. EDTA blood sits long enough for many leukocytes to rupture before plasma is separated for a cell-free DNA assay. Which problem is most likely?</p>
+    <label><input type="radio" name="d7q1" value="a"> Poly(A) RNA becomes the main DNA template</label>
+    <label><input type="radio" name="d7q1" value="b"> More background genomic DNA enters the plasma</label>
+    <label><input type="radio" name="d7q1" value="c"> Leukocyte DNA moves entirely into the red-cell pellet</label>
+    <label><input type="radio" name="d7q1" value="d"> Plasma DNA becomes enriched for intact nuclei</label>
+    <p class="mb-q-why" hidden>Cell-free DNA is the extracellular fraction in separated plasma. Leukocyte lysis releases genomic DNA into that liquid and raises background. It does not turn the analyte into poly(A) RNA or into intact nuclei.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">2. Assays for 110 bp and 540 bp regions of the same gene both work on high-quality DNA. An archived FFPE specimen repeatedly yields only the 110 bp product. Which property best explains that?</p>
+    <label><input type="radio" name="d7q2" value="a"> Many molecules are too short to span both primers of the longer amplicon</label>
+    <label><input type="radio" name="d7q2" value="b"> Fragmentation removes short targets before long targets</label>
+    <label><input type="radio" name="d7q2" value="c"> The specimen has more intact copies spanning the longer amplicon</label>
+    <label><input type="radio" name="d7q2" value="d"> The shorter amplicon requires a more intact template</label>
+    <p class="mb-q-why" hidden>A template for the long product must be continuous across both primer sites. Broken FFPE strands can still cover a short interval. The intact comparator shows both assays can work when the template spans them.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">3. During salting-out, high salt precipitates proteins. The technologist keeps the liquid, adds alcohol, and centrifuges again. Where is the precipitated DNA?</p>
+    <label><input type="radio" name="d7q3" value="a"> In the first protein pellet</label>
+    <label><input type="radio" name="d7q3" value="b"> Dissolved in the alcohol-rich supernatant</label>
+    <label><input type="radio" name="d7q3" value="c"> In the new pellet</label>
+    <label><input type="radio" name="d7q3" value="d"> At a phenol–water interface</label>
+    <p class="mb-q-why" hidden>After protein precipitation, DNA is still in the supernatant. Alcohol then precipitates that DNA, so the next pellet is the one to keep. The first pellet is protein. This step is not a phenol interface.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">4. A spin-column eluate is low after a binding-buffer mix-up, and each column fraction was saved. Which fraction most directly tests failed binding during loading?</p>
+    <label><input type="radio" name="d7q4" value="a"> The liquid that passed through during loading</label>
+    <label><input type="radio" name="d7q4" value="b"> The final eluate alone</label>
+    <label><input type="radio" name="d7q4" value="c"> Liquid collected before lysate was added to the column</label>
+    <label><input type="radio" name="d7q4" value="d"> The second wash</label>
+    <p class="mb-q-why" hidden>If DNA never adsorbed, it leaves in the initial loading flow-through. The eluate and a later wash do not test that first capture. Liquid taken before the lysate was loaded never saw the target.</p>
+  </div>
+  <div class="mb-q" data-answer="d">
+    <p class="mb-q-stem">5. In a magnetic-particle method the magnet is withdrawn before a wash is aspirated, and the wash tube contains particles. Why might recovery fall?</p>
+    <label><input type="radio" name="d7q5" value="a"> A magnetic field is required for DNA polymerase activity</label>
+    <label><input type="radio" name="d7q5" value="b"> The eluate already held all of the target before the wash</label>
+    <label><input type="radio" name="d7q5" value="c"> The particles hold only contaminants, so losing them improves binding later</label>
+    <label><input type="radio" name="d7q5" value="d"> The aspirated particles carried bound target away</label>
+    <p class="mb-q-why" hidden>The magnet holds the particles while liquid is exchanged. Surface binding holds the target. If particles leave with the wash, bound target leaves with them. The field is not a polymerase cofactor.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">6. An RNA expression assay gives the same specific product with and without reverse transcriptase. What should be investigated?</p>
+    <label><input type="radio" name="d7q6" value="a"> The preparation contains nothing that can generate signal</label>
+    <label><input type="radio" name="d7q6" value="b"> The omitted enzyme still converted RNA to cDNA in the no-RT control</label>
+    <label><input type="radio" name="d7q6" value="c"> Amplifiable DNA is present in the RNA preparation or the reaction</label>
+    <label><input type="radio" name="d7q6" value="d"> The polymerase used the poly(A) tail as its only template</label>
+    <p class="mb-q-why" hidden>The no-RT control omits the enzyme that makes cDNA. Signal in that well means a DNA template can already be amplified. It is not evidence that the omitted enzyme still worked.</p>
+  </div>
+  <div class="mb-q" data-answer="d">
+    <p class="mb-q-stem">7. A mature histone mRNA lacks a poly(A) tail. Which strategy best preserves access to it?</p>
+    <label><input type="radio" name="d7q7" value="a"> Discard total RNA and analyze only polyadenylated transcripts</label>
+    <label><input type="radio" name="d7q7" value="b"> Use a capture reagent selective for long poly(A) tails</label>
+    <label><input type="radio" name="d7q7" value="c"> Collect only the oligo(dT)-bound fraction</label>
+    <label><input type="radio" name="d7q7" value="d"> Start with total RNA and use a method that retains non-polyadenylated transcripts</label>
+    <p class="mb-q-why" hidden>Oligo(dT) pairs with poly(A). A transcript without that tail is depleted from the bound fraction. Total RNA, or another method that keeps non-polyadenylated RNA, still contains it.</p>
+  </div>
+  <div class="mb-q" data-answer="d">
+    <p class="mb-q-stem">8. Equal copies of an amplification control are added to final eluate and to clean buffer. The control is delayed only in the eluate. Which explanation is supported?</p>
+    <label><input type="radio" name="d7q8" value="a"> The clean comparator received more copies</label>
+    <label><input type="radio" name="d7q8" value="b"> The spike was lost before lysis</label>
+    <label><input type="radio" name="d7q8" value="c"> The specimen target was definitely absent before extraction</label>
+    <label><input type="radio" name="d7q8" value="d"> A component of the eluate interferes with amplification</label>
+    <p class="mb-q-why" hidden>The late spike bypasses extraction. Equal input that works in clean buffer and fails in eluate points to something in the eluate, such as residual alcohol or salt. It does not prove the native target was absent, and it does not name the inhibitor.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">9. An extraction starts with 12,000 control copies. The final 60 µL eluate contains 90 copies/µL. What percentage of the input was recovered?</p>
+    <label><input type="radio" name="d7q9" value="a"> 30%</label>
+    <label><input type="radio" name="d7q9" value="b"> 45%</label>
+    <label><input type="radio" name="d7q9" value="c"> 15%</label>
+    <label><input type="radio" name="d7q9" value="d"> 54%</label>
+    <p class="mb-q-why" hidden>90 × 60 = 5,400 copies recovered. 5,400 / 12,000 × 100 = 45%. Dividing the concentration by the volume, or stopping before the percent step, produces the other choices.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">10. DNA yield looks adequate, a PCR control is delayed, and tests show substantial EDTA carryover. Which mechanism could account for the delay?</p>
+    <label><input type="radio" name="d7q10" value="a"> EDTA hydrolyzes the templates at the primer sites</label>
+    <label><input type="radio" name="d7q10" value="b"> EDTA is incorporated as a DNA base</label>
+    <label><input type="radio" name="d7q10" value="c"> EDTA lowers the free Mg²⁺ available to the polymerase</label>
+    <label><input type="radio" name="d7q10" value="d"> EDTA adds Mg²⁺ to the polymerase reaction</label>
+    <p class="mb-q-why" hidden>EDTA chelates divalent ions. Carryover can reduce free Mg²⁺ that the polymerase needs. It is not a nucleotide, and it does not donate magnesium.</p>
+  </div>
+  <div class="mb-quiz-actions">
+    <button type="button" class="mb-quiz-check">Check answers</button>
+    <button type="button" class="mb-quiz-reset">Try again</button>
+  </div>
+  <p class="mb-quiz-score" aria-live="polite"></p>
+</div>
+<script src="mb-quiz.js"></script>
+```
+
+## Sources and figure note
+
+All figures on this page are original SVG study schematics. No third-party images are embedded. The primary lesson source is the supplied *MB(ASCP) Lesson 7* expanded chapter, Nucleic Acid Extraction and Isolation. That chapter identifies Lela Buckingham, *Molecular Diagnostics: Fundamentals, Methods, and Clinical Applications*, 3rd ed., F.A. Davis, 2019, Chapter 3, printed pp. 78–90, through RNA isolation, as the textbook basis, and it leaves measurement methods to Lesson 8. It also names the ASCP Board of Certification examination content guideline revised December 5, 2025, sections II.A.1–2 and II.C.4; QIAGEN’s DNA extraction technologies guide; Campos and Gilbert, DNA extraction from formalin-fixed material, 2012, PMID 22237525; Pastori and colleagues, Factor V Leiden Thrombophilia, GeneReviews, updated 2024, Table 3; and Chomczynski and Sacchi, acid guanidinium thiocyanate–phenol–chloroform RNA isolation, 1987, PMID 2440339. Use the current ASCP Board of Certification content guideline to confirm scope for your examination date.

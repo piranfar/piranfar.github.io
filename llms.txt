@@ -60,6 +60,7 @@ MB(ASCP) exam track:
 - Genetic code and translation — https://vahhabpiranfar.com/mb-ascp/04-genetic-code-and-translation.html
 - Biochemical reagents and assay design — https://vahhabpiranfar.com/mb-ascp/05-biochemical-reagents-assay-design.html
 - Human and microbial genetics — https://vahhabpiranfar.com/mb-ascp/06-human-microbial-genetics.html
+- Nucleic acid extraction and isolation — https://vahhabpiranfar.com/mb-ascp/07-nucleic-acid-extraction-and-isolation.html
 - Nucleic acid quantification and quality — https://vahhabpiranfar.com/mb-ascp/08-nucleic-acid-quantification-and-quality.html
 
 ## Selected research (sole author unless noted)
