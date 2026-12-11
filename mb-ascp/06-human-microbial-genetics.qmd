@@ -235,7 +235,7 @@ A variant found in tumor DNA but absent from an appropriate non-tumor specimen s
 - Germline is constitutional; somatic is acquired—compare tumor with non-tumor when relevant.
 - VUS ≠ pathogenic.
 
-Previous: [Biochemical reagents and assay design](05-biochemical-reagents-assay-design.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
+Previous: [Biochemical reagents and assay design](05-biochemical-reagents-assay-design.qmd). Next: [Nucleic acid quantification and quality](08-nucleic-acid-quantification-and-quality.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
 
 ## Check yourself
 

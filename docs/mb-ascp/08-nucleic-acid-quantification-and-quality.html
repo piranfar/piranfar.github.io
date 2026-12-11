@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Vahhab Piranfar">
+<meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="UV and fluorescence quantification, Beer–Lambert and dilution math, purity ratios, dye choice, electrophoresis, RIN, DIN, DV200, and when mass is not the same as amplifiable template.">
+
+<title>MB 8. Nucleic acid quantification and quality – Vahhab Piranfar</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../profile.jpg" rel="icon" type="image/jpeg">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e129801d9c101e069b00c6e0cce4b65f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Vahhab Piranfar",
+  "url": "https://vahhabpiranfar.com/",
+  "image": "https://vahhabpiranfar.com/profile.jpg",
+  "jobTitle": "Molecular Microbiologist and Computational Researcher",
+  "description": "Molecular microbiologist and computational researcher working on antimicrobial resistance, antibiotic PK/PD modeling, bacterial modeling, and reproducible evidence synthesis.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Jersey City",
+    "addressRegion": "NJ",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://orcid.org/0000-0003-3653-5739",
+    "https://scholar.google.com/citations?user=o2GdH2oAAAAJ&hl=en",
+    "https://www.linkedin.com/in/vahhab-piranfar/",
+    "https://www.researchgate.net/profile/Vahhab-Piranfar",
+    "https://github.com/piranfar",
+    "https://ssrn.com/abstract=7533152"
+  ],
+  "knowsAbout": [
+    "Antimicrobial resistance",
+    "Antibiotic PK/PD",
+    "Pharmacometrics",
+    "Bacterial modeling",
+    "Clinical microbiology",
+    "Monte Carlo simulation",
+    "Reproducible research"
+  ]
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;family=Outfit:wght@400;600;700;800;900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="MB 8. Nucleic acid quantification and quality – Vahhab Piranfar">
+<meta property="og:description" content="UV and fluorescence quantification, Beer–Lambert and dilution math, purity ratios, dye choice, electrophoresis, RIN, DIN, DV200, and when mass is not the same as amplifiable template.">
+<meta property="og:image" content="https://vahhabpiranfar.com/mb-ascp/profile.jpg">
+<meta property="og:site_name" content="Vahhab Piranfar">
+<meta name="twitter:title" content="MB 8. Nucleic acid quantification and quality – Vahhab Piranfar">
+<meta name="twitter:description" content="UV and fluorescence quantification, Beer–Lambert and dilution math, purity ratios, dye choice, electrophoresis, RIN, DIN, DV200, and when mass is not the same as amplifiable template.">
+<meta name="twitter:image" content="https://vahhabpiranfar.com/mb-ascp/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Vahhab Piranfar</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../learning.html"> 
+<span class="menu-text">Learning</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../blog.html"> 
+<span class="menu-text">Discuss &amp; Review</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#quality-is-not-one-number" id="toc-quality-is-not-one-number" class="nav-link active" data-scroll-target="#quality-is-not-one-number">Quality is not one number</a></li>
+  <li><a href="#what-the-specimen-and-the-extraction-do" id="toc-what-the-specimen-and-the-extraction-do" class="nav-link" data-scroll-target="#what-the-specimen-and-the-extraction-do">What the specimen and the extraction do</a></li>
+  <li><a href="#why-a260-exists" id="toc-why-a260-exists" class="nav-link" data-scroll-target="#why-a260-exists">Why A260 exists</a></li>
+  <li><a href="#convert-absorbance-to-concentration" id="toc-convert-absorbance-to-concentration" class="nav-link" data-scroll-target="#convert-absorbance-to-concentration">Convert absorbance to concentration</a></li>
+  <li><a href="#yield-dilution-and-copy-number" id="toc-yield-dilution-and-copy-number" class="nav-link" data-scroll-target="#yield-dilution-and-copy-number">Yield, dilution, and copy number</a></li>
+  <li><a href="#read-the-spectrum-not-only-the-ratio" id="toc-read-the-spectrum-not-only-the-ratio" class="nav-link" data-scroll-target="#read-the-spectrum-not-only-the-ratio">Read the spectrum, not only the ratio</a></li>
+  <li><a href="#a260a280-and-a260a230" id="toc-a260a280-and-a260a230" class="nav-link" data-scroll-target="#a260a280-and-a260a230">A260/A280 and A260/A230</a></li>
+  <li><a href="#fluorescence-is-not-absorbance" id="toc-fluorescence-is-not-absorbance" class="nav-link" data-scroll-target="#fluorescence-is-not-absorbance">Fluorescence is not absorbance</a></li>
+  <li><a href="#a-calibration-you-can-finish-on-paper" id="toc-a-calibration-you-can-finish-on-paper" class="nav-link" data-scroll-target="#a-calibration-you-can-finish-on-paper">A calibration you can finish on paper</a></li>
+  <li><a href="#gels-topology-and-rna-traces" id="toc-gels-topology-and-rna-traces" class="nav-link" data-scroll-target="#gels-topology-and-rna-traces">Gels, topology, and RNA traces</a></li>
+  <li><a href="#ffpe-cfdna-din-and-dv200" id="toc-ffpe-cfdna-din-and-dv200" class="nav-link" data-scroll-target="#ffpe-cfdna-din-and-dv200">FFPE, cfDNA, DIN, and DV200</a></li>
+  <li><a href="#from-mass-to-amplifiable-template" id="toc-from-mass-to-amplifiable-template" class="nav-link" data-scroll-target="#from-mass-to-amplifiable-template">From mass to amplifiable template</a></li>
+  <li><a href="#four-laboratory-decisions" id="toc-four-laboratory-decisions" class="nav-link" data-scroll-target="#four-laboratory-decisions">Four laboratory decisions</a></li>
+  <li><a href="#troubleshooting-and-which-control-does-what" id="toc-troubleshooting-and-which-control-does-what" class="nav-link" data-scroll-target="#troubleshooting-and-which-control-does-what">Troubleshooting and which control does what</a></li>
+  <li><a href="#pick-the-method-that-answers-the-question" id="toc-pick-the-method-that-answers-the-question" class="nav-link" data-scroll-target="#pick-the-method-that-answers-the-question">Pick the method that answers the question</a></li>
+  <li><a href="#contrasts-worth-drilling" id="toc-contrasts-worth-drilling" class="nav-link" data-scroll-target="#contrasts-worth-drilling">Contrasts worth drilling</a></li>
+  <li><a href="#say-these-without-looking" id="toc-say-these-without-looking" class="nav-link" data-scroll-target="#say-these-without-looking">Say these without looking</a></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
+  <li><a href="#sources-and-figure-note" id="toc-sources-and-figure-note" class="nav-link" data-scroll-target="#sources-and-figure-note">Sources and figure note</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">MB 8. Nucleic acid quantification and quality</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">MB-ASCP</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    UV and fluorescence quantification, Beer–Lambert and dilution math, purity ratios, dye choice, electrophoresis, RIN, DIN, DV200, and when mass is not the same as amplifiable template.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Vahhab Piranfar </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 11, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p class="mb-kicker">MB(ASCP) study notes · Lesson 8</p>
+<p>Extraction recovers nucleic acid. This lesson asks a different question: is that material the right amount, the right kind, and intact enough for the assay you are about to run? A concentration is only one part of specimen suitability.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Original study notes for MB(ASCP) and MB(ASCPi) preparation, reconstructed from the supplied Lesson 8 expanded chapter on nucleic acid quantification and quality assessment. Diagrams and quiz items are original. Numbers in the cases are teaching examples, not universal cutoffs and not treatment instructions. This is not an official ASCP publication and does not reproduce examination questions. Confirm the current Board of Certification content guideline for your sitting.</p>
+</div>
+</div>
+<p>Course lesson 7 is extraction. These notes start at lesson 8: measure, then qualify, before the downstream test.</p>
+<div class="learn-figure">
+<svg viewbox="0 0 780 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Analytical bridge from extraction to measurement, qualification, and testing">
+  <rect width="780" height="200" fill="var(--bg)"></rect>
+  <text x="28" y="32" fill="var(--text)" font-family="Outfit, sans-serif" font-size="16" font-weight="700">What the number is for</text>
+  <rect x="28" y="52" width="160" height="88" rx="12" fill="var(--diagram-indigo)" stroke="var(--diagram-indigo-ink)" stroke-width="2"></rect>
+  <text x="108" y="90" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Extract</text>
+  <text x="108" y="112" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">separate from matrix</text>
+  <rect x="216" y="52" width="160" height="88" rx="12" fill="var(--diagram-teal)" stroke="var(--diagram-teal-ink)" stroke-width="2"></rect>
+  <text x="296" y="90" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Measure</text>
+  <text x="296" y="112" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">how much, of what</text>
+  <rect x="404" y="52" width="160" height="88" rx="12" fill="var(--diagram-amber)" stroke="var(--diagram-amber-ink)" stroke-width="2"></rect>
+  <text x="484" y="90" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Qualify</text>
+  <text x="484" y="112" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">purity and integrity</text>
+  <rect x="592" y="52" width="160" height="88" rx="12" fill="var(--diagram-red)" stroke="var(--diagram-red-ink)" stroke-width="2"></rect>
+  <text x="672" y="90" text-anchor="middle" fill="var(--diagram-red-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Test</text>
+  <text x="672" y="112" text-anchor="middle" fill="var(--diagram-red-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">assay-specific input</text>
+  <text x="28" y="172" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. Total mass does not establish pathogen load, tumor fraction, or amplifiable copies.</text>
+</svg>
+<p class="learn-caption">Name the measurand first: total nucleic acid, dsDNA, RNA, intact fragments, or amplifiable copies. Then ask whether that measurand is what the assay actually requires.</p>
+</div>
+<section id="quality-is-not-one-number" class="level2">
+<h2 class="anchored" data-anchor-id="quality-is-not-one-number">Quality is not one number</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Meaning</th>
+<th>How it is assessed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Concentration</td>
+<td>Mass per volume (ng/µL); sometimes molar or copy concentration</td>
+<td>UV, fluorometric assay, calibrated qPCR</td>
+</tr>
+<tr class="even">
+<td>Yield</td>
+<td>Total recovered mass: concentration × elution volume</td>
+<td>Calculated from the measured concentration</td>
+</tr>
+<tr class="odd">
+<td>Purity</td>
+<td>Unwanted protein, RNA, salt, phenol, or other carryover</td>
+<td>UV spectrum and ratios; specific contaminant tests</td>
+</tr>
+<tr class="even">
+<td>Integrity</td>
+<td>Fragment-length distribution and preservation of structure</td>
+<td>Gel or automated electrophoresis</td>
+</tr>
+<tr class="odd">
+<td>Functional quality</td>
+<td>Ability of a target to take part in a specified reaction</td>
+<td>Amplification controls, target-specific qPCR, library QC</td>
+</tr>
+<tr class="even">
+<td>Representativeness</td>
+<td>Target content relative to other nucleic acids</td>
+<td>Histology, target assays, specimen assessment</td>
+</tr>
+</tbody>
+</table>
+<p>DNA and RNA bases absorb UV light. The phosphate backbone is negatively charged, so nucleic acids migrate in an electric field. DNA is generally more chemically stable than RNA. The RNA 2′-OH can participate in backbone cleavage, especially at alkaline pH, and RNases destroy RNA quickly. DNA can still be sheared, hydrolyzed, oxidized, crosslinked, or digested.</p>
+<p>A high yield can still be the wrong analyte. A pathogen assay can be flooded with host DNA. A tumor extract can be mostly normal-cell DNA. Formalin-fixed tissue can contain abundant short double-stranded fragments and few molecules that span a long amplicon.</p>
+</section>
+<section id="what-the-specimen-and-the-extraction-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-specimen-and-the-extraction-do">What the specimen and the extraction do</h2>
+<p>Quality assessment is feedback on handling and extraction, not a second concentration.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Specimen or process</th>
+<th>Molecular problem</th>
+<th>What to remember</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EDTA blood</td>
+<td>Leukocyte count sets genomic DNA yield; excess EDTA chelates divalent cations</td>
+<td>Low cell count lowers yield; carryover can inhibit Mg²⁺-dependent enzymes</td>
+</tr>
+<tr class="even">
+<td>Heparinized blood</td>
+<td>Heparin can inhibit PCR and reverse transcription</td>
+<td>Use a validated specimen type; ratios do not prove suitability</td>
+</tr>
+<tr class="odd">
+<td>FFPE tissue</td>
+<td>Crosslinks, fragmentation, base damage; fixation history matters</td>
+<td>Short targets may still amplify; check functional input and fragment size</td>
+</tr>
+<tr class="even">
+<td>Plasma cfDNA</td>
+<td>Low concentration; physiologic short fragments; leukocyte lysis adds genomic DNA</td>
+<td>Sensitive dsDNA assay plus size analysis; native short fragments are not automatic failure</td>
+</tr>
+<tr class="odd">
+<td>RNA specimens</td>
+<td>RNases and delays; transcript-specific degradation</td>
+<td>Validated stabilization; integrity metrics and RT controls</td>
+</tr>
+<tr class="even">
+<td>Silica or magnetic beads</td>
+<td>Guanidinium salts, alcohol, or beads can carry into the eluate</td>
+<td>Cleanup or re-extraction when the method allows it; watch inhibition</td>
+</tr>
+<tr class="odd">
+<td>Phenol extraction</td>
+<td>Phenol absorbs UV and can inhibit enzymes</td>
+<td>Read the spectrum; consider a validated cleanup and a repeat measurement</td>
+</tr>
+</tbody>
+</table>
+<p>A smaller elution volume raises concentration without improving recovery. A larger elution volume can recover more mass and still look dilute. Compare yields on equivalent input, and use a recovery control when the input amount is known.</p>
+<p><strong>Example.</strong> Extraction A: 40 ng/µL in 50 µL = 2,000 ng. Extraction B: 25 ng/µL in 100 µL = 2,500 ng. A is more concentrated. B recovered more mass. Neither result, by itself, says which extract is purer or more amplifiable.</p>
+</section>
+<section id="why-a260-exists" class="level2">
+<h2 class="anchored" data-anchor-id="why-a260-exists">Why A260 exists</h2>
+<p>A spectrophotometer measures how a solution attenuates light. The aromatic bases absorb ultraviolet light. The nucleic-acid spectrum peaks near <strong>260 nm</strong>. All four canonical bases contribute. Base composition and stacking change the spectrum. Adenine is not the only absorber.</p>
+<p><strong>Absorbance</strong> is A = log₁₀(I₀/I) = −log₁₀(T), where T = I/I₀ is transmittance. Absorbance is dimensionless. If T = 10%, A = 1. If T = 1%, A = 2. An absorbance of 2 is not “twice as much transmitted light” as an absorbance of 1. The scale is logarithmic.</p>
+<p><strong>Beer–Lambert law:</strong> A = εbc. ε is molar absorptivity, b is path length in cm, and c is molar concentration. Mass concentration uses a mass absorptivity or an empirical factor. Within the linear range, absorbance is proportional to concentration and to path length.</p>
+<p><strong>Hyperchromic effect.</strong> Base stacking in double-stranded DNA lowers UV absorbance relative to free bases or separated strands. Heat or chemical denaturation raises A260. Reannealing can reverse it. Form, degradation, and denaturation can bias a UV mass estimate even when no nucleic acid was added.</p>
+</section>
+<section id="convert-absorbance-to-concentration" class="level2">
+<h2 class="anchored" data-anchor-id="convert-absorbance-to-concentration">Convert absorbance to concentration</h2>
+<p>These factors are average teaching values for an A260 of 1 at a <strong>1 cm</strong> path. They are not sequence-specific extinction coefficients. Oligonucleotides often need their own coefficients.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Nucleic acid</th>
+<th>A260 = 1 at 1 cm</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>dsDNA</td>
+<td>50 µg/mL = 50 ng/µL</td>
+<td>Genomic or plasmid dsDNA</td>
+</tr>
+<tr class="even">
+<td>RNA</td>
+<td>40 µg/mL = 40 ng/µL</td>
+<td>Total RNA, as an approximation</td>
+</tr>
+<tr class="odd">
+<td>ssDNA</td>
+<td>33 µg/mL = 33 ng/µL</td>
+<td>Single-stranded DNA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Master equation</strong></p>
+<p>C (original, ng/µL) = (A260 raw / b in cm) × factor × dilution factor</p>
+<p>If the instrument already reports A260 normalized to 1 cm, do not correct the path length again. If it already corrected for a dilution you entered, do not multiply by that dilution again.</p>
+<div class="learn-figure">
+<svg viewbox="0 0 780 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Same dsDNA concentration measured on a 0.20 cm path and a 1 cm path">
+  <rect width="780" height="230" fill="var(--bg)"></rect>
+  <text x="28" y="32" fill="var(--text)" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Path length: divide, do not multiply</text>
+  <rect x="48" y="70" width="70" height="90" rx="8" fill="var(--diagram-teal)" stroke="var(--diagram-teal-ink)" stroke-width="2"></rect>
+  <text x="83" y="118" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="Outfit, sans-serif" font-size="13" font-weight="700">0.20 cm</text>
+  <text x="160" y="108" fill="var(--text)" font-family="IBM Plex Sans, sans-serif" font-size="14">Raw A260 = 0.120</text>
+  <text x="360" y="118" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="Outfit, sans-serif" font-size="18" font-weight="700">÷ 0.20</text>
+  <rect x="470" y="58" width="90" height="114" rx="8" fill="var(--diagram-indigo)" stroke="var(--diagram-indigo-ink)" stroke-width="2"></rect>
+  <text x="515" y="118" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="Outfit, sans-serif" font-size="13" font-weight="700">1.00 cm</text>
+  <text x="580" y="108" fill="var(--text)" font-family="IBM Plex Sans, sans-serif" font-size="14">A = 0.600</text>
+  <text x="28" y="196" fill="var(--text-2)" font-family="IBM Plex Sans, sans-serif" font-size="14">Undiluted dsDNA: 0.600 × 50 = 30 ng/µL. Multiplying by 0.20 underestimates badly.</text>
+  <text x="28" y="218" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. Drawing is not to scale.</text>
+</svg>
+<p class="learn-caption">A shorter path absorbs less light from the same solution. The 1 cm equivalent is raw absorbance divided by path length in centimeters.</p>
+</div>
+<p><strong>Worked example — dilution and RNA.</strong> Mix 5 µL RNA with 45 µL buffer. Total volume is 50 µL, so the dilution factor is 50/5 = 10. If A260 normalized to 1 cm is 0.235, original RNA concentration = 0.235 × 40 × 10 = <strong>94 ng/µL</strong>.</p>
+<p><strong>Worked example — already normalized.</strong> An instrument reports a 1 cm-equivalent A260 of 0.80 for undiluted dsDNA. Concentration = 0.80 × 50 = <strong>40 ng/µL</strong>, even if the cuvette or microvolume path was shorter. Do not divide by that physical path a second time.</p>
+</section>
+<section id="yield-dilution-and-copy-number" class="level2">
+<h2 class="anchored" data-anchor-id="yield-dilution-and-copy-number">Yield, dilution, and copy number</h2>
+<p>Total recovered mass = concentration × elution volume. Remember 1 ng/µL = 1 µg/mL, and 1,000 ng = 1 µg. For a dilution with no analyte loss, C₁V₁ = C₂V₂. The original concentration is the measured (diluted) concentration times the dilution factor.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Worked solution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Total yield</td>
+<td>72 ng/µL × 60 µL = 4,320 ng = 4.32 µg</td>
+</tr>
+<tr class="even">
+<td>10 ng/µL working solution, 40 µL, from 80 ng/µL</td>
+<td>V₁ = (10 × 40) / 80 = 5 µL stock + 35 µL buffer</td>
+</tr>
+<tr class="odd">
+<td>Load 150 ng from 25 ng/µL</td>
+<td>Volume = 150/25 = 6 µL, if the reaction can hold that volume</td>
+</tr>
+<tr class="even">
+<td>Apparent recovery</td>
+<td>Known input 1,000 ng, recovered 650 ng by a comparable assay: 65%</td>
+</tr>
+<tr class="odd">
+<td>Sequential dilution</td>
+<td>1:5 followed by 1:4 is 1:20 overall. Multiply the final measured concentration by 20</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Copies from mass.</strong> For a dsDNA fragment of length L bp, approximate molecular mass is 660 × L g/mol. Avogadro’s number is about 6.022 × 10²³ molecules/mol.</p>
+<p>Copies = (mass in ng × 10⁻⁹ × 6.022 × 10²³) / (length in bp × 660)</p>
+<p>A 1,000 bp dsDNA molecule: 1 ng is about 9.12 × 10⁸ molecules. At 10 ng/µL, copy concentration is about 9.12 × 10⁹ molecules/µL.</p>
+<p>A 3.2 Gbp haploid human nuclear genome is about 3.5 pg (often rounded near 3.3 pg with other size conventions). A diploid G1 cell holds about 6–7 pg of nuclear DNA. Using 6.6 pg per cell, 33 ng is roughly 5,000 diploid genome equivalents. Ploidy, genome size, fragmentation, and copy-number change move that estimate.</p>
+<p>A 300 bp library at 10 ng/µL has approximate molarity = 10 × 10⁶ / (660 × 300) = <strong>50.5 nM</strong>. Use the full molecule length, including adapters when they are part of the molecule. Size distributions and nonfunctional molecules make this an approximation.</p>
+<p>Genome equivalents, cells, amplifiable target copies, and total DNA molecules are different counts. A fragmented genome is not one intact molecule. Target copy number depends on ploidy and copy-number variation.</p>
+</section>
+<section id="read-the-spectrum-not-only-the-ratio" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-spectrum-not-only-the-ratio">Read the spectrum, not only the ratio</h2>
+<p>A clean preparation has a nucleic-acid-shaped UV spectrum. Contaminants add absorbance or scatter elsewhere. The shape is a clue. No single ratio chemically identifies one contaminant with certainty.</p>
+<div class="learn-figure">
+<svg viewbox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic UV spectra for nucleic acid, protein-rich material, and 230 nm carryover">
+  <rect width="780" height="250" fill="var(--bg)"></rect>
+  <text x="28" y="30" fill="var(--text)" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Illustrative spectra, not measurements</text>
+  <line x1="70" y1="200" x2="730" y2="200" stroke="var(--diagram-line)" stroke-width="2"></line>
+  <text x="90" y="220" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="12">220</text>
+  <text x="200" y="220" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="12">230</text>
+  <text x="360" y="220" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="12">260</text>
+  <text x="500" y="220" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="12">280</text>
+  <text x="660" y="220" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="12">320</text>
+  <path d="M90 170 C160 168, 250 150, 360 70 C430 40, 480 90, 560 150 C620 180, 700 175, 730 172" fill="none" stroke="var(--diagram-teal-ink)" stroke-width="3"></path>
+  <path d="M90 160 C180 150, 280 80, 400 78 C500 76, 560 110, 730 150" fill="none" stroke="var(--diagram-amber-ink)" stroke-width="3"></path>
+  <path d="M90 60 C150 55, 200 70, 280 140 C360 175, 500 180, 730 178" fill="none" stroke="var(--diagram-red-ink)" stroke-width="3"></path>
+  <text x="430" y="58" fill="var(--diagram-teal-ink)" font-family="Outfit, sans-serif" font-size="13" font-weight="700">Nucleic acid</text>
+  <text x="300" y="64" fill="var(--diagram-amber-ink)" font-family="Outfit, sans-serif" font-size="13" font-weight="700">Protein-rich</text>
+  <text x="100" y="50" fill="var(--diagram-red-ink)" font-family="Outfit, sans-serif" font-size="13" font-weight="700">230 nm carryover</text>
+</svg>
+<p class="learn-caption">Curves are schematic. Real shapes depend on the matrix, the blank, and what the contaminant actually is.</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Wavelength</th>
+<th>Why it is on the exam</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>230 nm</td>
+<td>Guanidinium salts, phenol, some organics, buffer components, other carryover</td>
+</tr>
+<tr class="even">
+<td>260 nm</td>
+<td>Nucleic-acid bases; DNA, RNA, free nucleotides, and some contaminants all contribute</td>
+</tr>
+<tr class="odd">
+<td>270–275 nm</td>
+<td>Phenol absorbs strongly here and can distort a DNA estimate</td>
+</tr>
+<tr class="even">
+<td>280 nm</td>
+<td>Aromatic amino acids, especially tryptophan and tyrosine; nucleic acids absorb here too</td>
+</tr>
+<tr class="odd">
+<td>320–340 nm</td>
+<td>Baseline from particles, turbidity, scatter, or a blanking problem</td>
+</tr>
+</tbody>
+</table>
+<p>Blank with the same solvent or elution buffer as the sample. A dirty window, bubble, evaporated bridge, or unstable column distorts the trace. At very low concentration, a small baseline error dominates the ratio. Read the spectrum and the instrument flags before you interpret a ratio.</p>
+</section>
+<section id="a260a280-and-a260a230" class="level2">
+<h2 class="anchored" data-anchor-id="a260a280-and-a260a230">A260/A280 and A260/A230</h2>
+<p>The ratios are dimensionless screens. For purified dsDNA, about <strong>1.8</strong> is a widely used A260/A280 benchmark. For RNA, about <strong>2.0</strong>. A260/A230 is often about <strong>2.0–2.2</strong> for relatively clean preparations. These are conventions, not universal rejection rules.</p>
+<p>Buckingham describes a broad DNA range of about 1.6–2.0 and RNA around 2.0–2.3. The 1.8 and 2.0 benchmarks, and A260/A230 guidance, are contemporary instrument conventions. Neither set, alone, decides clinical suitability.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Possible explanation</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Low A260/A280</td>
+<td>Protein or phenol, acidic pH, blank error</td>
+<td>Inspect the spectrum, check buffer and blank, consider cleanup, read downstream controls</td>
+</tr>
+<tr class="even">
+<td>High DNA A260/A280</td>
+<td>RNA contribution, pH, or a measurement artifact</td>
+<td>Compare with dsDNA-specific fluorometry; RNase only when the method allows it</td>
+</tr>
+<tr class="odd">
+<td>Low A260/A230</td>
+<td>Guanidinium, phenol, carbohydrate, or other carryover</td>
+<td>Check wash history, inspect the spectrum, read the inhibitor control</td>
+</tr>
+<tr class="even">
+<td>Both ratios near the benchmark</td>
+<td>UV purity may be acceptable</td>
+<td>Integrity and amplifiability are still separate questions</td>
+</tr>
+<tr class="odd">
+<td>Negative or unstable ratio</td>
+<td>Low signal, baseline error, poor measurement</td>
+<td>Do not report a meaningful ratio; reblank, remeasure, or use sensitive fluorometry</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two samples, same A260.</strong> Sample A: A260 = 0.360, A280 = 0.200, A230 = 0.180. Ratios are 1.80 and 2.00. If this is dsDNA on a 1 cm equivalent path, UV concentration = 0.360 × 50 = <strong>18 ng/µL</strong>. The ratios match usual benchmarks. The DNA can still be degraded.</p>
+<p>Sample B: A260 = 0.360, A280 = 0.200, A230 = 0.400. Ratios are 1.80 and <strong>0.90</strong>. Same apparent concentration and the same A260/A280. The 230 nm ratio raises a carryover concern. Fluorometry and an amplification control add evidence. A ratio of 0.90 does not name the contaminant.</p>
+<p>pH and ionic composition change base absorbance even when contaminant mass does not. Compare measurements under matched conditions and the instrument’s method.</p>
+</section>
+<section id="fluorescence-is-not-absorbance" class="level2">
+<h2 class="anchored" data-anchor-id="fluorescence-is-not-absorbance">Fluorescence is not absorbance</h2>
+<p>A fluorophore absorbs excitation light, loses some energy without emitting, then emits at a longer wavelength. Filters keep excitation light out of the detector. Many nucleic-acid dyes are much brighter when bound, because binding restricts motions that otherwise waste the energy as heat.</p>
+<p>DNA offers a minor groove, a major groove, and space between stacked base pairs. Intercalators insert between base pairs. Groove binders associate without inserting between every pair. Salt, pH, dye chemistry, structure, and concentration all change the signal.</p>
+<p><strong>Hoechst 33258</strong> is a bisbenzimidazole that prefers <strong>AT-rich DNA in the minor groove</strong>. It is brighter when bound. Equal masses of two DNAs with different base composition need not give equal signal. A GC-rich sample can read low against an AT-rich standard. Hoechst does not prefer GC-rich major grooves.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dye or assay</th>
+<th>What it prefers</th>
+<th>Limit to remember</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hoechst 33258</td>
+<td>AT-rich minor groove of dsDNA</td>
+<td>Sequence-dependent; historical dsDNA mass assay</td>
+</tr>
+<tr class="even">
+<td>PicoGreen</td>
+<td>Strong enhancement with dsDNA</td>
+<td>Sensitive dsDNA mass; selectivity is relative, not absolute</td>
+</tr>
+<tr class="odd">
+<td>OliGreen</td>
+<td>ssDNA and oligonucleotides</td>
+<td>Needs the right standards; interference is assay-dependent</td>
+</tr>
+<tr class="even">
+<td>SYBR Green I</td>
+<td>Preferential fluorescence with dsDNA</td>
+<td>Gel stain and dye-based PCR; also sees unwanted dsDNA products</td>
+</tr>
+<tr class="odd">
+<td>SYBR Green II</td>
+<td>RNA and other nucleic acids</td>
+<td>DNA can still contribute</td>
+</tr>
+<tr class="even">
+<td>Ethidium bromide</td>
+<td>Intercalation</td>
+<td>Gel visualization; hazardous handling and waste</td>
+</tr>
+<tr class="odd">
+<td>Qubit dsDNA HS / BR</td>
+<td>Proprietary dsDNA-selective chemistry</td>
+<td>Kit range only; does not measure purity</td>
+</tr>
+<tr class="even">
+<td>Qubit RNA assays</td>
+<td>RNA-selective chemistry</td>
+<td>Mass under kit conditions; not an integrity score</td>
+</tr>
+</tbody>
+</table>
+<p>Fluorometers compare the sample with standards of known concentration, at a fixed dye system, volume, and incubation. The fit may be linear only over a stated interval, and the software may use a nonlinear curve. Do not memorize an old universal detection limit. A result is uncertain if the signal is outside the calibrated range, the wrong assay was selected, the standards are wrong, or the matrix interferes. If the software already reports the original sample concentration, do not multiply by the assay dilution again.</p>
+<p>For low-concentration plasma cfDNA going into a sequencing library, a validated high-sensitivity dsDNA fluorometric assay is generally more informative for mass than a noisy UV estimate. Size profile and library function are still separate questions.</p>
+</section>
+<section id="a-calibration-you-can-finish-on-paper" class="level2">
+<h2 class="anchored" data-anchor-id="a-calibration-you-can-finish-on-paper">A calibration you can finish on paper</h2>
+<p>Background comes from the reagent, the vessel, and the optics. Subtract it, or use the fitted intercept, according to the method.</p>
+<p>Suppose an illustrative linear assay is RFU = 100 + 10 × mass (ng). An unknown reads 220 RFU. Mass = (220 − 100) / 10 = <strong>12 ng</strong>. If 2 µL of undiluted extract went into the tube, concentration = 12/2 = <strong>6 ng/µL</strong>. If that aliquot had already been diluted 1:5, the original extract is <strong>30 ng/µL</strong>. The result counts only if the signal is inside the method’s range. Real kit curves may be nonlinear.</p>
+<p><strong>UV versus fluorescence.</strong> UV says 90 ng/µL and a dsDNA dye says 30 ng/µL. RNA, free nucleotides, UV-absorbing contaminants, or fluorescence interference can all do that. A low A260/A230 makes carryover more plausible. Repeat with the correct blank and standards. Do not assign the 60 ng/µL gap to RNA as if it were a direct measurement.</p>
+<p>If the protocol asks for dsDNA mass and the fluorescent assay is validated and in range, use the dsDNA-specific number for library input. FFPE DNA can still need qPCR or a fragment profile before you trust function.</p>
+</section>
+<section id="gels-topology-and-rna-traces" class="level2">
+<h2 class="anchored" data-anchor-id="gels-topology-and-rna-traces">Gels, topology, and RNA traces</h2>
+<p>Nucleic acids move toward the positive electrode. In agarose, smaller linear fragments generally travel farther than larger ones. Mobility also depends on topology, gel percentage, field strength, and buffer.</p>
+<p>Genomic DNA that is still high molecular weight stays near the wells as a tight band or a short smear. A broad low-molecular-weight smear suggests fragmentation. Very large intact DNA is poorly resolved on a conventional gel.</p>
+<p>Plasmid forms of the same mass can migrate differently. Covalently closed <strong>supercoiled</strong> DNA is compact. A single-strand nick relaxes it to an <strong>open circle</strong>. A double-strand break makes it <strong>linear</strong>. A linear ladder does not reliably size supercoiled or open-circular DNA. A verified single-cut restriction digest produces a linear plasmid you can size. Linearizing does not, by itself, prove the plasmid’s identity.</p>
+<p>Band brightness is not automatically concentration. Compare with known-mass standards inside the linear range of the image. Saturated bands and dye or topology differences mislead.</p>
+<p>Mammalian total RNA uses 28S and 18S ribosomal RNA as convenient integrity markers. An intact preparation shows distinct bands or peaks, often with a strong 28S signal. A historical 28S:18S intensity near 2:1 is only a rough clue. It depends on the sample, the organism, the gel, and how the image was quantified.</p>
+<div class="learn-figure">
+<svg viewbox="0 0 780 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic electropherograms of intact and degraded total RNA">
+  <rect width="780" height="240" fill="var(--bg)"></rect>
+  <text x="28" y="30" fill="var(--text)" font-family="Outfit, sans-serif" font-size="16" font-weight="700">Intact total RNA versus a degraded profile</text>
+  <text x="70" y="58" fill="var(--diagram-teal-ink)" font-family="Outfit, sans-serif" font-size="13" font-weight="700">Intact</text>
+  <path d="M40 180 C90 180, 120 178, 150 150 C170 130, 185 70, 210 60 C235 70, 250 140, 280 165 C310 150, 330 90, 360 78 C385 95, 400 170, 430 180" fill="none" stroke="var(--diagram-teal-ink)" stroke-width="3"></path>
+  <text x="200" y="48" fill="var(--diagram-teal-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">28S</text>
+  <text x="345" y="68" fill="var(--diagram-teal-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">18S</text>
+  <text x="470" y="58" fill="var(--diagram-amber-ink)" font-family="Outfit, sans-serif" font-size="13" font-weight="700">Degraded</text>
+  <path d="M450 150 C490 80, 520 55, 545 70 C570 90, 590 160, 640 175 C680 180, 720 178, 750 180" fill="none" stroke="var(--diagram-amber-ink)" stroke-width="3"></path>
+  <text x="520" y="48" fill="var(--diagram-amber-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">short fragments</text>
+  <text x="28" y="214" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif" font-size="13">Original schematic. Larger fragments are drawn toward the right. Peak shape is illustrative.</text>
+</svg>
+<p class="learn-caption">Concentration is how much RNA is present. RIN describes the shape of a total-RNA profile. High concentration and low RIN can occur together.</p>
+</div>
+<p>Automated systems (lab-on-a-chip or capillary-style channels) separate a small volume, detect labeled nucleic acid, and draw an electropherogram plus a virtual gel. Markers align the size scale. Unlike UV, the trace is a size distribution.</p>
+<p><strong>RIN</strong> (RNA integrity number) uses features across the trace, not a single rRNA ratio. The usual scale runs from <strong>1</strong> (degraded) to <strong>10</strong> (high integrity). RINe and RQN are related scores and are not automatically interchangeable across instruments. A high RIN helps many total-RNA workflows. It does not prove every transcript is intact.</p>
+</section>
+<section id="ffpe-cfdna-din-and-dv200" class="level2">
+<h2 class="anchored" data-anchor-id="ffpe-cfdna-din-and-dv200">FFPE, cfDNA, DIN, and DV200</h2>
+<p>Not every diagnostic specimen should look like intact genomic DNA or intact total RNA. A low integrity score can be the specimen’s biology or its fixation, not a failed extraction.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>What it describes</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DIN</td>
+<td>DNA integrity number from the DNA size profile</td>
+<td>Instrument-specific; low DIN means fragmentation, not automatic failure of a short PCR</td>
+</tr>
+<tr class="even">
+<td>RIN / RINe</td>
+<td>RNA integrity from a total-RNA profile</td>
+<td>Right specimen type; not interchangeable across platforms</td>
+</tr>
+<tr class="odd">
+<td>DV200</td>
+<td>Percent of RNA signal from fragments above 200 nt, as the method defines it</td>
+<td>Useful for fragmented FFPE RNA when rRNA peaks are gone; not a direct amplification measurement</td>
+</tr>
+<tr class="even">
+<td>Fragment distribution</td>
+<td>Relative signal across sizes</td>
+<td>Interpretation depends on whether you expected cfDNA, gDNA, FFPE, or a library</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DV200 example.</strong> Total RNA signal is 2,000 area units. The region above 200 nt is 1,100 units. DV200 ≈ 1,100/2,000 × 100 = <strong>55%</strong>, if the software uses those regions and area is proportional to signal. That is a fraction of signal in longer fragments, not a count of molecules.</p>
+<p>There is no single RIN, DIN, or DV200 cutoff for every assay. The metric describes the sample. Only the assay’s validated requirement decides acceptance.</p>
+<p><strong>FFPE RNA.</strong> An RNA fusion panel can still be appropriate when UV or fluorescence yield is high and RIN is low, because fixation fragments RNA. The laboratory uses DV200, target or library QC, and the validated input rule. Failing that rule means another specimen or another validated method, not a guessed cutoff.</p>
+<p><strong>cfDNA.</strong> Plasma cell-free DNA often shows a nucleosomal population around <strong>160–170 bp</strong>, sometimes with multiples. A large high-molecular-weight component can mean cellular DNA contamination. Short fragments may be the analyte you wanted, not genomic DNA that should be rejected.</p>
+</section>
+<section id="from-mass-to-amplifiable-template" class="level2">
+<h2 class="anchored" data-anchor-id="from-mass-to-amplifiable-template">From mass to amplifiable template</h2>
+<p>qPCR measures amplification of a defined sequence, not total nucleic-acid mass. A quantification cycle (Cq or Ct) is where fluorescence crosses a threshold. With comparable efficiency, more amplifiable template crosses earlier.</p>
+<p>Standards of known copy number let you interpolate Cq against log₁₀ starting copies. A short target can amplify from fragments that a long target cannot. Matched short and long amplicons are one way to see functional degradation in FFPE DNA.</p>
+<p><strong>Idealized efficiency.</strong> Short-target Cq = 24 and long-target Cq = 28, with efficiencies near 100%, matched calibration, and the same locus. Four cycles is about 2⁴ = <strong>16-fold</strong> fewer amplifiable long-target equivalents. Real assays need their own standards and method-specific reading of that gap.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measurement</th>
+<th>Hypothetical finding</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UV</td>
+<td>80 ng/µL</td>
+<td>Can include non-target absorbance</td>
+</tr>
+<tr class="even">
+<td>Fluorescent dsDNA</td>
+<td>25 ng/µL</td>
+<td>Better dsDNA mass if the assay is valid and in range</td>
+</tr>
+<tr class="odd">
+<td>qPCR equivalents</td>
+<td>5 ng/µL of amplifiable standard</td>
+<td>Functional template for this target is reduced</td>
+</tr>
+<tr class="even">
+<td>Assay rule in the example</td>
+<td>At least 40 ng functional input; at most 8 µL</td>
+<td>8 × 5 = 40 ng meets this illustrative threshold if other QC passes</td>
+</tr>
+</tbody>
+</table>
+<p>Functional qPCR does not replace fluorometry for every question. Inhibitors, primer-site variants, and the standard curve all affect it. Match the metric to the validated requirement.</p>
+<p>Published FFPE work has made the same point the exam wants: bulk UV or dye mass is not the same as amplifiable input for sequencing, and pre-PCR handling of FFPE can move mutation-detection results between laboratories. The table above is an original simulation, not those datasets.</p>
+</section>
+<section id="four-laboratory-decisions" class="level2">
+<h2 class="anchored" data-anchor-id="four-laboratory-decisions">Four laboratory decisions</h2>
+<p>These are specimen-acceptance drills. They are not drug regimens and not universal release rules.</p>
+<p><strong>Case A — FFPE DNA for a mutation assay.</strong> dsDNA fluorescence is 12 ng/µL, UV ratios look acceptable, and fragments are short. The assay wants 60 ng of dsDNA in at most 6 µL, plus a passing functional control. Volume = 60/12 = <strong>5 µL</strong>. Mass can fit. Release still depends on functional QC and tumor content. A negative result from a low-tumor sample may not exclude the variant. Histology-guided enrichment or another validated approach may be required.</p>
+<p><strong>Case B — BCR::ABL1 RNA monitoring.</strong> RNA mass looks adequate, the reference-transcript control fails, and the target is not detected. You cannot treat that as an adequate negative. Degradation, reverse-transcriptase inhibition, extraction failure, and pipetting error are all still possible. Follow the assay’s repeat or re-extraction rule, document the failure, and report under the validated policy. Do not infer a molecular response from an invalid run.</p>
+<p><strong>Case C — pathogen PCR.</strong> A respiratory swab has a high total nucleic-acid concentration. The pathogen target is negative and the internal control is delayed past its accepted range. Host nucleic acid can dominate the bulk number. Inhibition or process failure can delay the control. Review extraction and amplification controls, then follow the validated repeat or dilution algorithm. A260 does not measure pathogen burden.</p>
+<p><strong>Case D — inherited-variant genotyping.</strong> Blood DNA is 18 ng/µL by dsDNA fluorescence. The assay wants 90 ng in at most 4 µL. Required volume = 90/18 = <strong>5 µL</strong>, which exceeds the limit. Do not add extra sample and change the reaction chemistry without validation. Options that stay inside a validated method include concentrating the eluate, re-extracting into a smaller volume, or using another approved protocol.</p>
+<p>The shared sequence: define the diagnostic target, choose the measurement that matches it, calculate whether input fits, check integrity and controls, apply the assay’s validated criteria, and document the decision.</p>
+</section>
+<section id="troubleshooting-and-which-control-does-what" class="level2">
+<h2 class="anchored" data-anchor-id="troubleshooting-and-which-control-does-what">Troubleshooting and which control does what</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Likely explanations</th>
+<th>Next action under the SOP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>High UV, low dsDNA fluorescence</td>
+<td>RNA, free nucleotides, UV contaminants, or a fluorescence-assay problem</td>
+<td>Check blank, spectrum, range, and standards; cleanup if the method allows</td>
+</tr>
+<tr class="even">
+<td>Acceptable ratios, no amplification</td>
+<td>Fragmentation, inhibitors, target mismatch, assay failure</td>
+<td>Functional QC, the right controls, specimen history</td>
+</tr>
+<tr class="odd">
+<td>Very low concentration, erratic ratios</td>
+<td>Signal near the floor; dirty optics or blank</td>
+<td>Reblank, repeat, or use sensitive fluorometry</td>
+</tr>
+<tr class="even">
+<td>Unexpectedly low fluorescence</td>
+<td>Wrong kit, calibration, volume, matrix, or dye bias</td>
+<td>Verify standards, pipetting, assay, and matrix; repeat in range</td>
+</tr>
+<tr class="odd">
+<td>Low RIN, high RNA mass</td>
+<td>Degradation, or expected FFPE fragmentation</td>
+<td>Read the trace; use DV200 or a functional measure the assay recognizes</td>
+</tr>
+<tr class="even">
+<td>Unexpected smear</td>
+<td>Degradation, shearing, overload, or a gel artifact</td>
+<td>Handling, gel conditions, marker; repeat QC</td>
+</tr>
+<tr class="odd">
+<td>Positive extraction blank</td>
+<td>Contamination before, during, or after extraction</td>
+<td>Do not release affected results until the SOP says the event is resolved</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>What it actually watches</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Extraction blank</td>
+<td>Contamination through processing</td>
+</tr>
+<tr class="even">
+<td>Pre-extraction process control</td>
+<td>Recovery and downstream performance, to the extent it resembles the target</td>
+</tr>
+<tr class="odd">
+<td>Post-extraction spike or amplification control</td>
+<td>The downstream reaction or inhibition, not extraction recovery</td>
+</tr>
+<tr class="even">
+<td>No-template control</td>
+<td>Contamination of amplification reagents or the workflow</td>
+</tr>
+<tr class="odd">
+<td>No-RT control</td>
+<td>DNA contribution in an RNA assay</td>
+</tr>
+</tbody>
+</table>
+<p>No single control proves the whole workflow. Record specimen ID, method, elution volume, instrument and assay, dilution, units, ratios or integrity metrics, required lot numbers, deviations, control results, and corrective action. Use the laboratory’s validated thresholds. Do not invent a purity cutoff.</p>
+</section>
+<section id="pick-the-method-that-answers-the-question" class="level2">
+<h2 class="anchored" data-anchor-id="pick-the-method-that-answers-the-question">Pick the method that answers the question</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Best information</th>
+<th>Does not, by itself, establish</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How much UV-absorbing nucleic acid?</td>
+<td>UV spectrophotometry</td>
+<td>Specific dsDNA mass, intactness, or amplifiability</td>
+</tr>
+<tr class="even">
+<td>How much dsDNA or RNA?</td>
+<td>Validated analyte-selective fluorometry</td>
+<td>Purity ratios, size, or function</td>
+</tr>
+<tr class="odd">
+<td>How long are the fragments?</td>
+<td>Gel or microfluidic electrophoresis</td>
+<td>Identity of the target, or full assay performance</td>
+</tr>
+<tr class="even">
+<td>How intact is total RNA?</td>
+<td>RIN or a related profile metric</td>
+<td>Every transcript, or assay-specific suitability</td>
+</tr>
+<tr class="odd">
+<td>How fragmented is FFPE RNA?</td>
+<td>DV200 and the size distribution</td>
+<td>Absolute target copy number</td>
+</tr>
+<tr class="even">
+<td>How much target can amplify?</td>
+<td>Calibrated target-specific qPCR</td>
+<td>Every genomic region, total mass, or specimen adequacy</td>
+</tr>
+<tr class="odd">
+<td>Can the result be released?</td>
+<td>Validated acceptance criteria, controls, and specimen review</td>
+<td>Any single QC number</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="contrasts-worth-drilling" class="level2">
+<h2 class="anchored" data-anchor-id="contrasts-worth-drilling">Contrasts worth drilling</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Do not confuse</th>
+<th>Correct distinction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Concentration vs yield</td>
+<td>ng/µL versus concentration × volume</td>
+</tr>
+<tr class="even">
+<td>Path correction vs a second correction</td>
+<td>Divide raw A by b once, unless A is already per 1 cm</td>
+</tr>
+<tr class="odd">
+<td>A260/A280 vs A260/A230</td>
+<td>Protein/phenol screen versus carryover nearer 230 nm</td>
+</tr>
+<tr class="even">
+<td>UV mass vs dye mass</td>
+<td>Anything that absorbs at 260 nm versus the dye’s analyte</td>
+</tr>
+<tr class="odd">
+<td>Hoechst vs a GC story</td>
+<td>AT-rich minor groove, not GC-rich major groove</td>
+</tr>
+<tr class="even">
+<td>RIN vs concentration</td>
+<td>Profile quality versus how much RNA</td>
+</tr>
+<tr class="odd">
+<td>DIN or low RIN vs assay failure</td>
+<td>Fragmentation may be expected; the validated rule decides</td>
+</tr>
+<tr class="even">
+<td>Genome equivalents vs amplifiable copies</td>
+<td>Mass math versus a defined target that can still amplify</td>
+</tr>
+<tr class="odd">
+<td>Process control vs NTC</td>
+<td>Through extraction versus reagent contamination</td>
+</tr>
+<tr class="even">
+<td>No-RT vs extraction blank</td>
+<td>DNA in an RNA assay versus contamination of the process</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="say-these-without-looking" class="level2">
+<h2 class="anchored" data-anchor-id="say-these-without-looking">Say these without looking</h2>
+<ul>
+<li>dsDNA 50, RNA 40, ssDNA 33 ng/µL per A260 unit at 1 cm.</li>
+<li>C = (A260 / b) × factor × dilution factor. Skip a correction the instrument already applied.</li>
+<li>A = log₁₀(I₀/I). A of 2 is not twice the transmitted light of A of 1.</li>
+<li>Hyperchromicity: unstacking raises A260 without adding nucleic acid.</li>
+<li>Yield = concentration × volume. 1 ng/µL = 1 µg/mL. C₁V₁ = C₂V₂.</li>
+<li>DNA A260/A280 benchmark ~1.8; RNA ~2.0; A260/A230 often ~2.0–2.2. Benchmarks are not release rules.</li>
+<li>Hoechst 33258: AT-rich minor groove. Qubit does not report A260/A280.</li>
+<li>RIN scale 1 to 10. DV200 is the RNA signal fraction above 200 nt.</li>
+<li>cfDNA often peaks near 160–170 bp. Short can be the analyte.</li>
+<li>Four cycles at ~100% efficiency is about a 16-fold template difference.</li>
+<li>A failed internal control makes a negative target result invalid.</li>
+<li>Quantification names an amount. Qualification asks whether that specimen can support the validated result.</li>
+</ul>
+<p>Previous: <a href="../mb-ascp/06-human-microbial-genetics.html">Human and microbial genetics</a>. All lessons: <a href="../mb-ascp.html">MB(ASCP) study notes</a>.</p>
+</section>
+<section id="check-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="check-yourself">Check yourself</h2>
+<p>Ten original questions drawn from this lesson’s calculations and contrasts. Answer all of them before checking.</p>
+<div class="mb-quiz" data-mb-quiz="">
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">1. A dsDNA sample is diluted 1:4. Raw A260 is 0.180 at a 0.30 cm path. What is the original concentration?</p>
+    <label><input type="radio" name="d8q1" value="a"> 30 ng/µL</label>
+    <label><input type="radio" name="d8q1" value="b"> 120 ng/µL</label>
+    <label><input type="radio" name="d8q1" value="c"> 12 ng/µL</label>
+    <label><input type="radio" name="d8q1" value="d"> 36 ng/µL</label>
+    <p class="mb-q-why" hidden="">0.180 / 0.30 = 0.600 at 1 cm. Diluted dsDNA = 0.600 × 50 = 30 ng/µL. Multiply by the dilution factor 4 to get 120 ng/µL. Multiplying by the path length, or forgetting the dilution, produces the other choices.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">2. An undiluted RNA sample has a reported 1 cm-normalized A260 of 0.45. The instrument’s physical path was 0.2 cm. What is the concentration?</p>
+    <label><input type="radio" name="d8q2" value="a"> 90 ng/µL</label>
+    <label><input type="radio" name="d8q2" value="b"> 3.6 ng/µL</label>
+    <label><input type="radio" name="d8q2" value="c"> 18 ng/µL</label>
+    <label><input type="radio" name="d8q2" value="d"> 22.5 ng/µL</label>
+    <p class="mb-q-why" hidden="">The 0.45 value is already normalized to 1 cm, so do not divide or multiply by 0.2 again. RNA uses 40, not the dsDNA factor 50. 0.45 × 40 = 18 ng/µL.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">3. A DNA extract is 32 ng/µL in 75 µL. What is the total yield?</p>
+    <label><input type="radio" name="d8q3" value="a"> 0.24 µg</label>
+    <label><input type="radio" name="d8q3" value="b"> 2.4 µg</label>
+    <label><input type="radio" name="d8q3" value="c"> 24 µg</label>
+    <label><input type="radio" name="d8q3" value="d"> 240 µg</label>
+    <p class="mb-q-why" hidden="">32 × 75 = 2,400 ng. 1,000 ng = 1 µg, so the yield is 2.4 µg.</p>
+  </div>
+  <div class="mb-q" data-answer="d">
+    <p class="mb-q-stem">4. Prepare 60 µL of DNA at 15 ng/µL from an extract at 90 ng/µL. What volume of stock is required?</p>
+    <label><input type="radio" name="d8q4" value="a"> 6 µL</label>
+    <label><input type="radio" name="d8q4" value="b"> 15 µL</label>
+    <label><input type="radio" name="d8q4" value="c"> 45 µL</label>
+    <label><input type="radio" name="d8q4" value="d"> 10 µL</label>
+    <p class="mb-q-why" hidden="">C₁V₁ = C₂V₂. V₁ = (15 × 60) / 90 = 10 µL of stock. Buffer brings the mixture to 60 µL.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">5. A DNA extract has A260 = 0.40, A280 = 0.22, and A230 = 0.50. Which reading is the most appropriate?</p>
+    <label><input type="radio" name="d8q5" value="a"> A260/A230 suggests possible carryover even though A260/A280 is near the usual DNA benchmark</label>
+    <label><input type="radio" name="d8q5" value="b"> Both ratios establish complete purity and intactness</label>
+    <label><input type="radio" name="d8q5" value="c"> The sample contains only RNA</label>
+    <label><input type="radio" name="d8q5" value="d"> The result proves a specific guanidinium concentration</label>
+    <p class="mb-q-why" hidden="">A260/A280 = 0.40/0.22 ≈ 1.82. A260/A230 = 0.40/0.50 = 0.80. The low 230 nm ratio is a carryover screen. It does not identify one chemical or prove the DNA is intact.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">6. Why can heating duplex DNA increase A260 without adding nucleic acid?</p>
+    <label><input type="radio" name="d8q6" value="a"> The phosphate backbone becomes positively charged</label>
+    <label><input type="radio" name="d8q6" value="b"> Bases are converted into proteins</label>
+    <label><input type="radio" name="d8q6" value="c"> Disruption of base stacking increases UV absorbance</label>
+    <label><input type="radio" name="d8q6" value="d"> The sample acquires additional nucleotides</label>
+    <p class="mb-q-why" hidden="">This is the hyperchromic effect. Stacked bases in a duplex absorb less at 260 nm than unstacked bases. Denaturation raises A260.</p>
+  </div>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">7. A GC-rich DNA is quantified with Hoechst 33258 against an AT-rich standard. Which systematic error is plausible?</p>
+    <label><input type="radio" name="d8q7" value="a"> Higher signal from GC-specific major-groove binding</label>
+    <label><input type="radio" name="d8q7" value="b"> Lower fluorescence per equal mass, so the GC-rich sample is underestimated</label>
+    <label><input type="radio" name="d8q7" value="c"> Identical response regardless of sequence</label>
+    <label><input type="radio" name="d8q7" value="d"> Selective measurement of RNA</label>
+    <p class="mb-q-why" hidden="">Hoechst 33258 prefers AT-rich minor-groove DNA. It is not a GC major-groove dye, and it is not an RNA assay.</p>
+  </div>
+  <div class="mb-q" data-answer="d">
+    <p class="mb-q-stem">8. A 10 ng/µL dsDNA extract is below the sensitivity of a routine UV method. Which measurement best estimates dsDNA mass when its range is appropriate?</p>
+    <label><input type="radio" name="d8q8" value="a"> A260/A280 alone</label>
+    <label><input type="radio" name="d8q8" value="b"> RIN</label>
+    <label><input type="radio" name="d8q8" value="c"> A no-template PCR control</label>
+    <label><input type="radio" name="d8q8" value="d"> A high-sensitivity dsDNA fluorometric assay</label>
+    <p class="mb-q-why" hidden="">The ratio is not a concentration. RIN describes an RNA profile. A no-template control watches contamination. A validated high-sensitivity dsDNA dye assay is the mass method in range.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">9. A validated RNA trace has 720 area units above 200 nt and 1,200 total units. What is the illustrative DV200?</p>
+    <label><input type="radio" name="d8q9" value="a"> 60%</label>
+    <label><input type="radio" name="d8q9" value="b"> 40%</label>
+    <label><input type="radio" name="d8q9" value="c"> 72%</label>
+    <label><input type="radio" name="d8q9" value="d"> 166.7%</label>
+    <p class="mb-q-why" hidden="">DV200 ≈ 720/1,200 × 100 = 60% when those regions define the metric. It is a signal fraction, not a universal accept/reject cutoff.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">10. A pathogen PCR target is negative and the required internal amplification control fails. What is the appropriate action?</p>
+    <label><input type="radio" name="d8q10" value="a"> Treat the result as invalid and follow the validated troubleshooting algorithm</label>
+    <label><input type="radio" name="d8q10" value="b"> Report a definitive negative because total nucleic acid is abundant</label>
+    <label><input type="radio" name="d8q10" value="c"> Accept the negative if A260/A280 is 1.8</label>
+    <label><input type="radio" name="d8q10" value="d"> Assume a high pathogen load</label>
+    <p class="mb-q-why" hidden="">A failed internal control means the negative target result is not adequate. Bulk concentration and a tidy purity ratio do not replace that control.</p>
+  </div>
+  <div class="mb-quiz-actions">
+    <button type="button" class="mb-quiz-check">Check answers</button>
+    <button type="button" class="mb-quiz-reset">Try again</button>
+  </div>
+  <p class="mb-quiz-score" aria-live="polite"></p>
+</div>
+<script src="mb-quiz.js"></script>
+</section>
+<section id="sources-and-figure-note" class="level2">
+<h2 class="anchored" data-anchor-id="sources-and-figure-note">Sources and figure note</h2>
+<p>All figures on this page are original SVG study schematics. No third-party images are embedded. The primary lesson source is the supplied <em>MB(ASCP) Lesson 8</em> expanded chapter, Nucleic Acid Quantification and Quality Assessment (December 2026). That chapter identifies Lela Buckingham, <em>Molecular Diagnostics: Fundamentals, Methods, and Clinical Applications</em>, 3rd ed., F.A. Davis, 2019, Chapter 3, printed pp.&nbsp;90–94, including Figures 3.9–3.10 and Table 3.4, as the textbook basis, and it uses original prose, calculations, and diagrams rather than textbook pages. Supplementary points named in the chapter include Thermo Fisher spectrophotometry and purity-ratio guidance, Qubit and Molecular Probes nucleic-acid quantitation chemistry, Schroeder and colleagues on the RNA integrity number (<em>BMC Molecular Biology</em>, 2006;7:3), Agilent fragment-quality metrics including DV200, QIAGEN quantification notes, and published FFPE pre-analytical studies on mutation detection. The December 5, 2025 MB(ASCP)/MB(ASCPi) content guideline is the scope check cited by the chapter, especially quality and quantity of nucleic acid. Use the current ASCP Board of Certification content guideline to confirm scope for your examination date.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/vahhabpiranfar\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Vahhab Piranfar — Molecular Microbiologist · Antimicrobial Resistance &amp; Computational Modeling</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/vahhab-piranfar/">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=o2GdH2oAAAAJ&amp;hl=en">
+      <i class="bi bi-google" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/piranfar">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
