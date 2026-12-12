@@ -2763,6 +2763,100 @@ blockquote {
   font-weight: 700;
 }
 
+.mb-lab {
+  margin: 1.15rem 0 1.4rem;
+  padding: 1rem 1.1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.mb-lab-lead {
+  margin: 0 0 0.75rem;
+  color: var(--text-2);
+}
+
+.mb-lab-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mb-lab-choices button {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-family: Outfit, sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.mb-lab-choices button[aria-pressed="true"] {
+  background: var(--diagram-teal);
+  color: var(--diagram-teal-ink);
+  border-color: var(--diagram-teal-ink);
+}
+
+.mb-lab-choices button:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}
+
+.mb-lab-stage {
+  margin-top: 0.9rem;
+}
+
+.mb-lab-kicker {
+  margin: 0;
+  font-family: Outfit, sans-serif;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mb-lab-note {
+  margin: 0.45rem 0 0;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.mb-base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  margin: 0.55rem 0 0.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.mb-base li {
+  min-width: 1.7rem;
+  text-align: center;
+  padding: 0.28rem 0.35rem;
+  border-radius: 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.mb-base li.is-mark {
+  background: var(--diagram-amber);
+  color: var(--diagram-amber-ink);
+  border-color: var(--diagram-amber-ink);
+}
+
+.mb-base li.is-changed {
+  background: var(--diagram-teal);
+  color: var(--diagram-teal-ink);
+  border-color: var(--diagram-teal-ink);
+}
+
 @media (max-width: 768px) {
   .learning-tracks {
     grid-template-columns: 1fr;

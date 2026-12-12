@@ -1,0 +1,547 @@
+---
+title: "MB 9. Manipulation of DNA and RNA"
+description: "Restriction ends and maps, ligation and labeling, RFLP genotyping, bisulfite readout, and RNA controls that separate the substrate from the signal."
+author: "Vahhab Piranfar"
+date: "2026-12-18"
+lesson: 9
+categories: [MB-ASCP]
+---
+
+```{=html}
+<p class="mb-kicker">MB(ASCP) study notes · Lesson 9</p>
+```
+
+A purified nucleic acid still has to be made measurable. A single-base difference is usually invisible by mass or ordinary electrophoresis. Restriction can turn it into a length difference, a label can turn recognition into light, bisulfite can turn methylation into a sequence difference, and reverse transcriptase can turn RNA into a DNA template.
+
+::: {.callout-note}
+## Scope
+Original study notes for MB(ASCP) and MB(ASCPi) preparation, reconstructed from the supplied Lesson 9 expanded chapter on manipulation of DNA and RNA. Diagrams, the three practice panels, and the quiz are original. Fragment lengths marked as hypothetical stay hypothetical. Cases are laboratory interpretation examples, not treatment instructions and not dosing guidance. This is not an official ASCP publication and does not reproduce examination questions. Confirm the current Board of Certification content guideline for your sitting.
+:::
+
+Lesson 7 extracts. Lesson 8 qualifies. This lesson manipulates. Detection methods that follow are later lessons. The December 5, 2025 content guideline, section II.B, names nucleic acid labeling, RFLP, and bisulfite conversion. Cloning and reverse transcription are supporting instruction in the chapter, not separately stated II.B requirements.
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 780 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lesson 9 sits between qualified nucleic acid and a detectable result">
+  <rect width="780" height="168" fill="var(--bg)"/>
+  <text x="28" y="30" fill="var(--text)" font-family="Outfit, sans-serif" font-size="16" font-weight="700">From a molecule to a signal</text>
+  <rect x="28" y="48" width="168" height="72" rx="12" fill="var(--diagram-indigo)" stroke="var(--diagram-indigo-ink)" stroke-width="2"/>
+  <text x="112" y="80" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Extract</text>
+  <text x="112" y="100" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">Lesson 7</text>
+  <rect x="214" y="48" width="168" height="72" rx="12" fill="var(--diagram-teal)" stroke="var(--diagram-teal-ink)" stroke-width="2"/>
+  <text x="298" y="80" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Qualify</text>
+  <text x="298" y="100" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">Lesson 8</text>
+  <rect x="400" y="48" width="168" height="72" rx="12" fill="var(--diagram-amber)" stroke="var(--diagram-amber-ink)" stroke-width="2"/>
+  <text x="484" y="80" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Manipulate</text>
+  <text x="484" y="100" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">Lesson 9</text>
+  <rect x="586" y="48" width="168" height="72" rx="12" fill="var(--diagram-red)" stroke="var(--diagram-red-ink)" stroke-width="2"/>
+  <text x="670" y="80" text-anchor="middle" fill="var(--diagram-red-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Detect</text>
+  <text x="670" y="100" text-anchor="middle" fill="var(--diagram-red-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">Later lessons</text>
+</svg>
+<p class="learn-caption">Follow substrate, mechanism, product, signal, then the control that must pass. A tidy concentration does not prove the enzyme reaction worked.</p>
+</div>
+```
+
+## What each manipulation changes
+
+| Manipulation | Property changed | Observable output |
+|---|---|---|
+| Restriction digestion | Backbone continuity | Fragment size or number |
+| Ligation | Covalent connection of ends | Joined DNA or a library molecule |
+| Labeling | Detectability | Light, color, or a radioactive signal |
+| Bisulfite conversion | Base identity at a susceptible cytosine | A C/T sequence readout |
+| Reverse transcription | Molecular form of the information | cDNA for amplification |
+
+```{=html}
+<div class="mb-lab" data-mb-chain>
+  <p class="mb-lab-lead">Select a manipulation. The panel states only the property that changes and the signal the laboratory can read.</p>
+  <div class="mb-lab-choices">
+    <button type="button" data-chain="restriction" aria-pressed="true">Restriction</button>
+    <button type="button" data-chain="ligation" aria-pressed="false">Ligation</button>
+    <button type="button" data-chain="labeling" aria-pressed="false">Labeling</button>
+    <button type="button" data-chain="bisulfite" aria-pressed="false">Bisulfite</button>
+    <button type="button" data-chain="rt" aria-pressed="false">Reverse transcription</button>
+  </div>
+  <div class="mb-lab-stage">
+    <p class="mb-lab-kicker" data-chain-title>Restriction digestion</p>
+    <p class="mb-lab-note" data-chain-change>Property changed: backbone continuity.</p>
+    <p class="mb-lab-note" data-chain-signal>Observable output: fragment size or number.</p>
+  </div>
+</div>
+```
+
+DNA and RNA are polar polymers. Complementary strands are antiparallel. Polymerases add a nucleotide to an existing 3′-OH. Nucleases hydrolyze backbone bonds. Ligases seal adjacent ends. Residual EDTA can bind Mg²⁺. Residual salts or solvents can reduce enzyme activity. A digest can fail when the concentration and the purity ratio still look acceptable.
+
+## Restriction is not one class
+
+Bacteria and archaea may use restriction–modification systems. A restriction endonuclease cuts the phosphodiester backbone at a recognition sequence. A cognate methyltransferase uses S-adenosylmethionine to modify bases in host sites. In a classical system that modification blocks the matching enzyme. It is not a universal rule: some enzymes specifically recognize modified DNA.
+
+A phosphodiester bond joins the 3′ oxygen of one sugar to the phosphate on the 5′ oxygen of the next. Many restriction enzymes use Mg²⁺ for nucleophilic hydrolysis and leave a 3′-OH and a 5′ phosphate. The enzyme cuts covalent bonds. Hydrogen bonds between bases may remain.
+
+EcoRI was identified from *Escherichia coli* strain RY13. Eco is genus and species, R is the strain, and I distinguishes that enzyme from others from the same source. HindIII is a *Haemophilus influenzae* enzyme and a Type II endonuclease. The Roman numeral in the name is not the mechanistic class.
+
+| Class | Recognition and cleavage | What to remember |
+|---|---|---|
+| I | Specific recognition; cuts at variable, often distant positions | ATP-dependent; poor choice when fragment sizes must be reproducible |
+| II | Defined cleavage at or near the site | Many need Mg²⁺ alone; the usual class for predictable products |
+| III | Typically a short defined distance from an asymmetric site | ATP-dependent; site arrangement matters |
+| IV | Recognizes modified DNA | Methylation-dependent restriction |
+
+| Subclass | Examples | Why it matters |
+|---|---|---|
+| IIP | EcoRI, HindIII, BamHI, SmaI | Classical site-defined cuts; many sites are palindromes |
+| IIS | BsaI, FokI, MnlI | Asymmetric recognition; cleavage outside the site |
+| IIM | DpnI | Recognizes methylated DNA, including Dam-methylated GATC |
+
+Type IIS overhangs can be set by nearby DNA rather than by the recognition sequence itself. DpnI is why “methylation blocks restriction” needs a qualifier. If the question wants reproducible fragment sizes, classical Type II is the general answer. If it wants methylated GATC, think DpnI, not HpaII. The named enzyme’s specification wins over the class slogan.
+
+## Ends are named by the overhang
+
+A DNA palindrome equals its reverse complement, not necessarily the same letters read backward. EcoRI recognizes GAATTC. Both strands read GAATTC when each is read 5′ to 3′. Cleavage is staggered. An overhang is named for the terminus of the protruding strand, not for the side of the page.
+
+| Enzyme | Recognition, 5′→3′ | Product |
+|---|---|---|
+| EcoRI | G/AATTC | 5′ AATT |
+| BamHI | G/GATCC | 5′ GATC |
+| BglII | A/GATCT | 5′ GATC; compatible with BamHI |
+| HindIII | A/AGCTT | 5′ AGCT |
+| PstI | CTGCA/G | 3′ TGCA |
+| SmaI | CCC/GGG | Blunt |
+| EcoRV | GAT/ATC | Blunt |
+| HaeIII | GG/CC | Blunt; four-base cutter |
+| MstII | CCTNAGG | Historical HBB sickle-variant analysis |
+| MnlI | CCTC, then defined offsets | Historical F5 Leiden genotyping |
+| HpaII | C/CGG | Blocked by internal CpG methylation |
+| MspI | C/CGG | Cuts internal 5-methylcytosine in the usual comparison |
+| DpnI | Methylated GATC | Removes Dam-methylated parental plasmid |
+| BsaI | GGTCTC, then defined offsets | Cleavage downstream of the site |
+
+The slash is cleavage on the displayed strand. N is any base. Parentheses in supplier tables are offsets outside the recognition site. Learn EcoRI, HindIII, BamHI, PstI, and SmaI for end geometry; MstII and MnlI for the clinical maps below; HpaII, MspI, and DpnI for methylation.
+
+For an exact k-base motif in independent, equally frequent bases, the probability per start is 4⁻ᵏ and the mean spacing is 4ᵏ bp. CCTNAGG has six specified bases, not seven, so that model gives 1/4096 for the forward motif. Count both orientations for an asymmetric motif. Do not double-count a palindrome. Real base composition and methylation change the count.
+
+```{=html}
+<div class="mb-lab" data-mb-ends>
+  <p class="mb-lab-lead">Pick an enzyme. Compatibility depends on the overhang sequence and its polarity. A 5′ overhang and a 3′ overhang are not interchangeable.</p>
+  <div class="mb-lab-choices">
+    <button type="button" data-end="ecori" aria-pressed="true">EcoRI</button>
+    <button type="button" data-end="psti" aria-pressed="false">PstI</button>
+    <button type="button" data-end="smai" aria-pressed="false">SmaI</button>
+    <button type="button" data-end="bamhi" aria-pressed="false">BamHI</button>
+  </div>
+  <div class="mb-lab-stage">
+    <p class="mb-lab-kicker" data-end-title>EcoRI · G/AATTC</p>
+    <p class="mb-lab-note" data-end-kind>5′ cohesive end, AATT.</p>
+    <p class="mb-lab-note" data-end-note>The overhang is named for the protruding strand’s terminus.</p>
+  </div>
+</div>
+```
+
+Cohesive ends can anneal, which helps place a 3′-OH next to a 5′ phosphate. Blunt ends have no annealing region. They can join other blunt ends regardless of the original site, usually less efficiently, and orientation is not inherent. BamHI and BglII both leave 5′ GATC, so different names do not guarantee directional insertion.
+
+## Ligation, nicks, and cloning
+
+T4 DNA ligase uses ATP. *E. coli* DNA ligase uses NAD⁺. In the ATP path, ligase is adenylated, transfers AMP to the DNA 5′ phosphate, and the adjacent 3′-OH attacks that activated phosphate. The new phosphodiester bond releases AMP. A nick has adjacent ends and no missing nucleotides. A gap must be filled by a polymerase before ligase can seal the remaining nick.
+
+| Enzyme | Action | Why it is used |
+|---|---|---|
+| T4 polynucleotide kinase | Transfers the γ phosphate from ATP to a 5′-OH | Prepare an end for ligation or for 5′ labeling |
+| Alkaline phosphatase | Removes a terminal phosphate | Reduce vector recircularization |
+| DNA polymerase I | 5′→3′ synthesis, plus 3′→5′ and 5′→3′ exonuclease | Nick translation |
+| Klenow | Polymerase and proofreading; no 5′→3′ exonuclease | Fill a recessed 3′ end; random priming |
+| T4 DNA polymerase | Synthesis and a strong 3′→5′ exonuclease | End repair under the right conditions |
+| TdT | Adds nucleotides at a 3′-OH without a template | End labeling or tailing |
+| DNA ligase | Joins an adjacent 3′-OH and 5′ phosphate | Adapters or nick sealing |
+
+End repair can fill a recessed 3′ end opposite a 5′ overhang, or remove a protruding 3′ end, depending on the activities present. A-tailing adds a 3′ A for a T-overhang adapter. Standard Taq often leaves A-tailed PCR products. Many proofreading polymerases leave blunt products. Check the enzyme. A dephosphorylated vector cannot simply join two ends that both lack phosphate. An insert that still carries phosphates can form a recombinant with residual nicks, which a compatible host may repair. Dephosphorylation is not demethylation.
+
+A plasmid used as a cloning vector typically has an origin, a selectable marker, and an insertion region. Expression also needs a suitable promoter. A clone can be a reference construct. It does not automatically behave like a clinical specimen during extraction.
+
+If both vector ends are EcoRI-compatible, the insert can enter in either orientation. EcoRI at one end and HindIII at the other gives incompatible overhangs, AATT versus AGCT, so complete digestion and the matching ends constrain the insert to one orientation.
+
+Cut the vector and the insert, join them with ligase, select for the vector phenotype, then verify insert identity. Colonies that survive selection can still carry an empty vector, the wrong insert, the wrong orientation, or a sequence error. Selection is the phenotype. It does not prove the target.
+
+Ligation-based sequencing libraries need the ends the chemistry expects. Failed end repair, missing phosphates, or failed ligation can lower usable library yield even when the extracted DNA mass is adequate. A-tailing is platform-dependent.
+
+## Maps and the band-count trap
+
+A fully digested linear molecule with n distinct internal double-strand cuts yields n + 1 fragments. Circular DNA with n ≥ 1 yields n fragments. An uncut circle is still one molecule and can show more than one topological form on a gel. Equal lengths comigrate, so the band count need not equal the fragment count.
+
+Teaching map, linear 6 kb: EcoRI at 2 kb gives 2 + 4. BamHI at 4.5 kb gives 4.5 + 1.5. Both give 2 + 2.5 + 1.5. The double digest reports the distance between adjacent cuts and the ends.
+
+Reverse problem, circular 5 kb: enzyme A yields one 5 kb fragment, so one site. B yields 2 and 3 kb. A+B yields 1, 1, and 3 kb. A cuts inside the 2 kb B interval and splits it into two 1 kb pieces. One map places B at 0, A at 1, and the next B at 2, then 3 kb back to the origin. Origin and direction stay arbitrary until another landmark exists. Three molecules, two sizes. The 1 kb band can look stronger, but intensity also depends on mass and detection.
+
+## RFLP is a length readout of sequence
+
+Restriction fragment length polymorphism is a difference in fragment size caused by sequence. A substitution can create or abolish a site. An insertion or deletion can change the distance between sites. Classical Southern RFLP digests genomic DNA, separates fragments, transfers them, and detects only what a labeled probe recognizes. PCR-RFLP amplifies a chosen region, then digests and sizes the amplicon.
+
+```{=html}
+<div class="learn-figure">
+<svg viewBox="0 0 780 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PCR-RFLP turns a sequence difference into fragment sizes">
+  <rect width="780" height="150" fill="var(--bg)"/>
+  <rect x="28" y="36" width="160" height="70" rx="12" fill="var(--diagram-indigo)" stroke="var(--diagram-indigo-ink)" stroke-width="2"/>
+  <text x="108" y="68" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">PCR</text>
+  <text x="108" y="88" text-anchor="middle" fill="var(--diagram-indigo-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">target region</text>
+  <rect x="214" y="36" width="160" height="70" rx="12" fill="var(--diagram-teal)" stroke="var(--diagram-teal-ink)" stroke-width="2"/>
+  <text x="294" y="68" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Digest</text>
+  <text x="294" y="88" text-anchor="middle" fill="var(--diagram-teal-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">allele-dependent</text>
+  <rect x="400" y="36" width="160" height="70" rx="12" fill="var(--diagram-amber)" stroke="var(--diagram-amber-ink)" stroke-width="2"/>
+  <text x="480" y="68" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Separate</text>
+  <text x="480" y="88" text-anchor="middle" fill="var(--diagram-amber-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">gel or capillary</text>
+  <rect x="586" y="36" width="160" height="70" rx="12" fill="var(--diagram-red)" stroke="var(--diagram-red-ink)" stroke-width="2"/>
+  <text x="666" y="68" text-anchor="middle" fill="var(--diagram-red-ink)" font-family="Outfit, sans-serif" font-size="14" font-weight="700">Interpret</text>
+  <text x="666" y="88" text-anchor="middle" fill="var(--diagram-red-ink)" font-family="IBM Plex Sans, sans-serif" font-size="12">genotype plus QC</text>
+</svg>
+<p class="learn-caption">The enzyme makes a sequence difference observable as size. No amplicon means there is nothing to genotype. Check the pre-digest product and the amplification controls before blaming the restriction enzyme.</p>
+</div>
+```
+
+An illustrative 900 bp amplicon with one site that the variant abolishes: reference/reference is cut, variant/variant stays 900 bp, and a heterozygote shows both. A partially digested reference homozygote can show the same three bands. Use a digestion-positive control, genotype controls, and an amplification negative control. An invariant internal site supports enzyme activity. It does not prove every polymorphic site was cut to completion.
+
+**HBB and MstII.** *HBB* encodes beta-globin. HbS is c.20A>T, p.Glu7Val in HGVS numbering (historical mature residue 6). The codon change replaces glutamate with valine. The chapter notes that deoxygenated HbS can polymerize. The same nucleotide change abolishes an MstII site. MstII recognizes CCTNAGG. The reference local motif is 5′-CCTGAGG-3′. HbS is 5′-CCTGTGG-3′. The substituted base is the A in the fixed AGG portion, not the degenerate N. A targeted assay does not see the protein. It sees cleavage. In an illustrative 500 bp amplicon with one site 200 bp from an end, the reference allele yields 300 + 200 bp and the variant allele stays 500 bp. Those lengths are hypothetical. A targeted HbS genotype does not exclude other *HBB* variants, including compound heterozygosity. Hemoglobin studies and further molecular testing may be required. A validated method is chosen by the laboratory. It is not necessarily RFLP. This note does not give a treatment or a dose.
+
+**F5 and MnlI.** Factor V Leiden is *F5* c.1601G>A (historical G1691A), p.Arg534Gln (historical Arg506Gln). The chapter states that the variant impairs a normal cleavage of factor Va and is associated with activated protein C resistance and higher thrombotic susceptibility. Genotype alone does not establish an active thrombosis. MnlI is Type IIS. It recognizes CCTC and cleaves at defined downstream offsets. A historical 267 bp PCR-RFLP design has these fragments: G/G is 163 + 67 + 37; G/A is 200 + 163 + 67 + 37; A/A is 200 + 67. The 200 bp piece is 163 + 37 that stayed joined. The 67 bp band is shared. The 37 bp piece can be hard to see. If a sample shows 200, 163, 67, and 37, and the known reference digest control also shows 200 bp, do not report heterozygosity. The control shows a digestion problem. Repeat under the validated conditions or confirm with an independent method. This note does not give a treatment or a dose.
+
+| Finding | Mechanism to consider | Response |
+|---|---|---|
+| Uncut and cut products together | Partial digestion, true site loss, or both alleles | Inspect controls; repeat or confirm |
+| Unexpected smaller products | Star activity, extra sites, or degradation | Review specificity, buffer, and integrity |
+| No cut in the positive control | Inactive enzyme, inhibitor, or wrong conditions | Invalidate that digest |
+| Fewer bands than expected | Comigration, poor resolution, or a tiny fragment lost | Match the separation to the expected sizes |
+| No PCR product before digestion | Amplification or specimen failure | Do not genotype |
+
+Star activity is relaxed specificity at related sites. High glycerol, the wrong ionic conditions, a long incubation, or excess enzyme can contribute. Incomplete digestion is failure to cut the intended sites. Both can happen in one tube. The pattern alone does not name which one.
+
+Design checks: the informative variant is in the amplicon, both alleles are checked in silico, other variants in primers and sites are considered, fragments will resolve, and controls match the claims. An apparently reference genotype does not rule out variants outside the target.
+
+## Labels: where the phosphate goes
+
+A target is the nucleic acid under study. A probe recognizes it, usually by base pairing. A label is the tag on the probe, primer, or product. A reporter produces the measured signal. Sometimes the label is the reporter. In indirect detection, another binder carries the reporter.
+
+| Label | Example | What it is |
+|---|---|---|
+| Radioisotope | ³²P, ³³P | Decay, historically read by phosphor imaging |
+| Fluorophore | FAM, Cy3, Cy5 | Excitation and emission |
+| Affinity tag | Biotin | Streptavidin binding; capture or indirect detection |
+| Hapten | Digoxigenin | Anti-DIG antibody binding |
+
+Biotin is not inherently fluorescent. DIG is not inherently fluorescent. A linker can keep the tag from crowding the nucleotide. Labels can be added during oligonucleotide synthesis or by an enzyme.
+
+A nucleoside triphosphate has three phosphates. Alpha is nearest the sugar, beta is in the middle, and gamma is terminal. Polymerases keep the incoming nucleotide’s alpha phosphate in the backbone and release beta plus gamma as pyrophosphate. A kinase transfers the terminal gamma phosphate to a 5′-OH. A polymerase reaction that receives only gamma-labeled dATP loses that label with the pyrophosphate. An alpha-labeled nucleotide is the one that stays in the chain.
+
+| Method | Mechanism |
+|---|---|
+| 5′ end labeling | T4 polynucleotide kinase transfers a γ phosphate to a 5′-OH |
+| 3′ end labeling | TdT adds nucleotides without a template |
+| Nick translation | DNase I nicks DNA; polymerase I extends from the 3′-OH and removes ahead with its 5′→3′ exonuclease |
+| Random priming | Short primers on denatured template; Klenow extends |
+| PCR labeling | Labeled primers or modified dNTPs |
+| In vitro transcription | T7 or SP6 RNA polymerase incorporates labeled NTPs |
+
+Classical nick translation uses *E. coli* DNA polymerase I. The chapter flags a misleading polymerase III attribution in Buckingham’s nick-translation discussion. Standard Klenow lacks the 5′→3′ exonuclease, so it does not replace nick translation.
+
+A fluorophore absorbs light, loses some energy, and typically emits at a longer wavelength. That is the Stokes shift. Photobleaching is irreversible loss of fluorescence. Spectral overlap can leak into another channel. FRET transfers energy nonradiatively from a donor to a nearby acceptor. Efficiency depends strongly on distance, spectral overlap, and orientation. A dark quencher can dissipate energy without useful fluorescence. Hydrolysis probes and molecular beacons are detection chemistries; their full design belongs to later lessons. Chemiluminescence and chromogenic detection use an enzyme such as horseradish peroxidase or alkaline phosphatase to make light or color.
+
+**FISH.** In a dual-color dual-fusion BCR::ABL1 assay, probes for the two regions carry different reporters. After hybridization, the validated pattern can show a rearrangement. A fluorescence signal reports probe location, not transcript quantity. Interpretation uses the probe design, the specimen, the counting rules, and the controls. Atypical patterns occur.
+
+**Biotin capture.** A biotinylated PCR primer lets streptavidin beads hold one strand. Biotin here is for capture, not the optical reporter. Pyrosequencing then measures light from nucleotide incorporation.
+
+**Sanger.** A dideoxynucleotide lacks a 3′-OH and stops extension. The dye on that terminator encodes the base. Capillary length and the optical channel answer different questions. An end label and an internal probe label are not the same tool.
+
+If amplification is confirmed and signal is absent, check incorporation, reporter binding, washes, instrument channels, and a positive detection control before calling the target absent.
+
+## Methylation is not a sequence change
+
+5-methylcytosine is a methyl group on cytosine carbon 5. In mammalian DNA, CpG dinucleotides are common targets. DNMT3A and DNMT3B establish patterns. DNMT1 preferentially maintains them after replication. SAM supplies the methyl group. TET enzymes can oxidize 5-methylcytosine to 5-hydroxymethylcytosine and further products. Promoter CpG methylation is often associated with repression, depending on genomic context. The underlying base pair in the original DNA is unchanged. Two identical sequences can differ in methylation.
+
+HpaII and MspI both recognize CCGG. HpaII is inhibited by methylation of the internal cytosine. MspI can cut CCGG that carries that internal 5-methylcytosine. External cytosine modification needs the enzyme’s own rules. In a paired digest, MspI is a comparator. Incomplete digestion and a noninformative site limit the inference. RFLP is sequence-dependent cleavage. Methylation-sensitive restriction is modification-dependent cleavage. Bisulfite instead creates a sequence difference chemically.
+
+Denature the DNA. Bisulfite adds to a susceptible cytosine. Hydrolytic deamination and desulfonation produce uracil. 5-methylcytosine reacts much more slowly and is typically retained as C. PCR copies U as A on the new strand, so the next strand shows T. The chapter’s example: 5′-ACGTCG-3′ with the first C methylated becomes 5′-ACGTUG-3′ after chemistry and 5′-ACGTTG-3′ on the corresponding PCR strand.
+
+```{=html}
+<div class="mb-lab" data-mb-bisulfite>
+  <p class="mb-lab-lead">Step through the chapter’s strand. The marked base is the methylated cytosine. Unmarked cytosine is the one that changes.</p>
+  <div class="mb-lab-choices">
+    <button type="button" data-step="0" aria-pressed="true">Original DNA</button>
+    <button type="button" data-step="1" aria-pressed="false">After bisulfite</button>
+    <button type="button" data-step="2" aria-pressed="false">After PCR</button>
+  </div>
+  <div class="mb-lab-stage">
+    <p class="mb-lab-kicker" data-bisulfite-title>Original DNA</p>
+    <ol class="mb-base" data-bisulfite-bases></ol>
+    <p class="mb-lab-note" data-bisulfite-note></p>
+  </div>
+</div>
+```
+
+Conversion happens on each denatured strand. A C-to-U change does not chemically alter the G on the original partner strand, so the converted strands need not stay perfect complements. Primer design and alignment have to follow the chosen strand. After amplification, the copied duplex is complementary again.
+
+Conventional bisulfite sequencing does not separate 5-methylcytosine from 5-hydroxymethylcytosine. Both can be read as C. Incomplete conversion also leaves C and can be mistaken for methylation. Harsh treatment fragments DNA. Converted DNA has lower sequence complexity. A retained C is an observation. Biological attribution needs the controls and the method.
+
+| Readout | What it does | Limit |
+|---|---|---|
+| Methylation-specific PCR | Primers recognize converted methylated or unmethylated patterns | Usually qualitative unless the assay is quantitative |
+| Quantitative MSP | Real-time amplification with normalization | Efficiency and calibration matter |
+| Pyrosequencing | C versus T incorporation at selected CpG sites | A site percentage; cutoffs are assay-specific |
+| Bisulfite sequencing | Reads converted molecules at the target | Coverage, conversion, mapping, and bias |
+
+Worked fraction: 48 of 80 informative reads are C and 32 are T. Protected-C fraction = 48 / (48 + 32) × 100 = 60%. An unmethylated control that retains C in 2 of 100 reads shows 98% conversion at that position. That control does not automatically validate the sample. An apparent 60% result is not “60% of tumor cells.” Cell mixture, allele-specific methylation, copy number, PCR bias, and 5-hydroxymethylcytosine can all contribute. Methylation-independent primers try not to favor one state, often by avoiding CpG in the binding site when that is feasible. Methylation-specific primers deliberately use the difference. Those are different goals.
+
+**MGMT.** The gene encodes a repair protein that transfers an alkyl group from guanine O6 onto itself. The chapter states that reduced expression associated with promoter methylation can reduce repair of temozolomide-induced lesions, and that testing is used as a biomarker in IDH-wildtype glioblastoma. Validated assays may use bisulfite followed by pyrosequencing or methylation-specific PCR. The result does not guarantee how one person will respond. No dose is stated here. If an FFPE sample gives a percentage but the unmethylated conversion control still retains substantial C, and amplification of converted DNA is weak, the result is analytically unreliable. Review conversion and specimen quality before reporting.
+
+**MLH1.** Tumor promoter hypermethylation can silence this mismatch-repair gene. When immunohistochemistry shows MLH1/PMS2 loss, tumor methylation testing can help separate a common sporadic mechanism from cases that need further Lynch syndrome evaluation. The chapter notes that rare constitutional epimutations and the clinical context mean methylation does not universally exclude an inherited predisposition.
+
+**Imprinting.** Methylation testing at 15q11–q13 can detect abnormal patterns relevant to Prader–Willi syndrome and many Angelman syndrome cases. The pattern alone may not identify deletion, uniparental disomy, or an imprinting defect. Some Angelman mechanisms, including *UBE3A* sequence variants, are not detected by methylation testing alone.
+
+## RNA manipulation and which control failed
+
+Reverse transcriptase is an RNA-dependent DNA polymerase. It extends a primer 5′→3′ while reading the RNA template 3′→5′. Many enzymes also have DNA-dependent polymerase activity. RNase H activity depends on the enzyme. RNA secondary structure can block priming. Integrity, inhibitors, and the enzyme affect yield. Reverse transcription is not necessarily linear with input at every concentration.
+
+| Primer | What it finds | Trade-off |
+|---|---|---|
+| Oligo(dT) | A poly(A) tail on suitable mRNA | 3′ bias; unsuitable as the only primer for many non-polyadenylated RNAs, including an RNA virus genome without a poly(A) tail |
+| Random hexamers | Many complementary regions | Broad priming; abundant rRNA is also copied |
+| Gene-specific | One selected transcript | Focused; the cDNA is less reusable |
+
+RT-PCR means reverse-transcription PCR. Real-time PCR means the instrument watches the amplification signal. RT-qPCR combines both.
+
+| Reagent | Function |
+|---|---|
+| RNase A | Cleaves mainly single-stranded RNA at pyrimidines; useful to remove RNA from DNA, and a contaminant in an RNA workflow |
+| RNase H | Hydrolyzes RNA in an RNA–DNA hybrid |
+| DNase I | Hydrolyzes DNA; used to reduce genomic DNA in an RNA prep |
+| T7 RNA polymerase | Transcribes downstream of a suitable promoter |
+| Poly(A) polymerase | Adds A residues at an RNA 3′ end |
+| RNase inhibitor | Blocks susceptible RNases; protection is not universal |
+
+A BCR::ABL1 transcript assay needs adequate RNA, reverse transcription, and amplification. An endogenous reference transcript can show that RNA was amplifiable and can support a normalized measurement. A low or undetectable target result is valid only when the reference signal and the assay sensitivity are adequate. FISH on the same name measures DNA probe signals. It is not the same analyte.
+
+| Control | What a failure points toward |
+|---|---|
+| Pre-extraction process control | Recovery and whatever downstream steps the design includes |
+| Post-extraction amplification control | Amplification after extraction; not recovery |
+| No-RT control | Amplifiable DNA in an RNA assay |
+| No-template control | Reagents or setup contamination |
+| Positive RNA control | RT and amplification; extraction only if the control was added before extraction |
+
+Target signal in the no-RT tube with a negative no-template control fits amplifiable DNA carried with the RNA. A negative no-template control does not exclude specimen DNA. An RNA positive control that fails after reverse transcription, while a DNA amplification control passes, points toward RNA integrity, reverse transcription, or RNA-specific inhibition. It does not prove one cause, and it does not prove the patient specimen is negative. If a process control added before extraction also fails, recovery or the later processing of that control is in play.
+
+Choose the analyte first. Inherited variants use genomic DNA. An expressed fusion or an RNA virus may require RNA. Methylation testing reads a chemical state of DNA. Then check identity, extraction, the manipulation’s own controls, the platform, and the validated scope. If controls fail, do not release a definitive result only because the patient signal resembles an expected pattern.
+
+## Say these without looking
+
+- HindIII’s numeral names the enzyme. It does not make HindIII a Type III enzyme. EcoRI is Type II.
+- Classical Type II gives predictable fragments. Type IIS cuts outside an asymmetric site. DpnI cuts methylated GATC.
+- EcoRI leaves 5′ AATT. PstI leaves 3′ TGCA. SmaI is blunt. BamHI and BglII both leave 5′ GATC.
+- Ligase joins a nick. A gap needs a polymerase first. Kinase adds phosphate. Phosphatase removes it.
+- Only intact polymerase I has the 5′→3′ exonuclease used in classical nick translation.
+- Alpha-labeled nucleotides stay in a polymerase product. Gamma-labeled ATP is for kinase end labeling.
+- Biotin is recognized by streptavidin. DIG is recognized by anti-DIG antibody.
+- Linear DNA, n cuts, n + 1 fragments. Circular DNA, n cuts, n fragments. Comigration hides equal sizes.
+- HbS abolishes an MstII site. The 500 bp gel in these notes is hypothetical. F5 fragment sizes belong to the historical 267 bp MnlI design. A failed digestion control is not a genotype.
+- Unmethylated C becomes U, then T after PCR. A protected position stays C. Conventional bisulfite does not separate 5-methylcytosine from 5-hydroxymethylcytosine.
+- HpaII is blocked by internal CpG methylation. MspI is the usual comparator that still cuts.
+- Protected-C fraction uses C / (C + T). It is not the fraction of tumor cells.
+- No-RT signal is specimen DNA. A negative no-template control is a different question. Oligo(dT) is the wrong only-primer for RNA that lacks poly(A).
+
+Previous: [Nucleic acid quantification and quality](08-nucleic-acid-quantification-and-quality.qmd). All lessons: [MB(ASCP) study notes](../mb-ascp.qmd).
+
+## Check yourself
+
+Ten original questions drawn from this lesson’s contrasts and the teaching calculations. Answer all of them before checking.
+
+```{=html}
+<div class="mb-quiz" data-mb-quiz>
+  <div class="mb-q" data-answer="b">
+    <p class="mb-q-stem">1. A restriction enzyme is named HindIII. Which statement is most accurate?</p>
+    <label><input type="radio" name="d9q1" value="a"> It is necessarily a Type III enzyme</label>
+    <label><input type="radio" name="d9q1" value="b"> Its numeral identifies an enzyme from the named bacterial source</label>
+    <label><input type="radio" name="d9q1" value="c"> It cleaves only methylated DNA</label>
+    <label><input type="radio" name="d9q1" value="d"> It always cleaves far from its recognition site</label>
+    <p class="mb-q-why" hidden>HindIII is a Type II endonuclease from Haemophilus influenzae. The Roman numeral distinguishes it from other enzymes of that source. It is not the mechanistic class, and it is not a methylation-dependent cutter.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">2. BamHI ends are compared with BglII products. Why may these products join?</p>
+    <label><input type="radio" name="d9q2" value="a"> Both produce compatible 5′ GATC overhangs</label>
+    <label><input type="radio" name="d9q2" value="b"> Both must have the same recognition sequence</label>
+    <label><input type="radio" name="d9q2" value="c"> Both produce blunt ends</label>
+    <label><input type="radio" name="d9q2" value="d"> Both remove 5′ phosphates</label>
+    <p class="mb-q-why" hidden>BamHI recognizes G/GATCC and BglII recognizes A/GATCT. Both leave a 5′ GATC overhang, so the ends can anneal. The recognition sequences are not identical, and neither enzyme is blunt.</p>
+  </div>
+  <div class="mb-q" data-answer="d">
+    <p class="mb-q-stem">3. A digest fails after an EDTA-rich DNA eluate is added. Which direct mechanism is plausible?</p>
+    <label><input type="radio" name="d9q3" value="a"> EDTA increases DNA methylation</label>
+    <label><input type="radio" name="d9q3" value="b"> EDTA converts cytosine to uracil</label>
+    <label><input type="radio" name="d9q3" value="c"> EDTA transfers phosphate to DNA</label>
+    <label><input type="radio" name="d9q3" value="d"> EDTA reduces available divalent cations</label>
+    <p class="mb-q-why" hidden>Many restriction enzymes use Mg²⁺ to hydrolyze the backbone. EDTA binds divalent cations, so carryover can lower the free Mg²⁺ the reaction needs. EDTA is not bisulfite and it is not a kinase.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">4. A 5 kb circular DNA molecule has four distinct restriction sites. Complete digestion yields fragments of 1, 1, 1, and 2 kb. How many distinct sizes can be resolved ideally?</p>
+    <label><input type="radio" name="d9q4" value="a"> Two</label>
+    <label><input type="radio" name="d9q4" value="b"> Three</label>
+    <label><input type="radio" name="d9q4" value="c"> Four</label>
+    <label><input type="radio" name="d9q4" value="d"> Five</label>
+    <p class="mb-q-why" hidden>A circle with four sites yields four fragments. Three of those fragments are 1 kb and one is 2 kb, so an ideal separation shows two sizes. The 1 kb band can contain more than one fragment.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">5. In a validated 267 bp F5 MnlI assay, a sample has 200, 163, 67, and 37 bp bands. The known reference digest control also shows a 200 bp band. What is the best next step?</p>
+    <label><input type="radio" name="d9q5" value="a"> Report a homozygous variant</label>
+    <label><input type="radio" name="d9q5" value="b"> Report heterozygosity without qualification</label>
+    <label><input type="radio" name="d9q5" value="c"> Repeat or confirm, because the digestion control failed</label>
+    <label><input type="radio" name="d9q5" value="d"> Report that the specimen has no F5 variant of any kind</label>
+    <p class="mb-q-why" hidden>In that design the 200 bp fragment is 163 + 37 bp that stayed joined. A reference control that also shows 200 bp demonstrates a digestion problem, not a genotype. The pattern does not survey every F5 variant.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">6. A polymerase-synthesized DNA probe must keep a radiolabel in the backbone. Which nucleotide position is appropriate?</p>
+    <label><input type="radio" name="d9q6" value="a"> The alpha phosphate</label>
+    <label><input type="radio" name="d9q6" value="b"> The gamma phosphate only</label>
+    <label><input type="radio" name="d9q6" value="c"> The beta phosphate only</label>
+    <label><input type="radio" name="d9q6" value="d"> A nucleotide with no phosphate</label>
+    <p class="mb-q-why" hidden>Polymerases retain the alpha phosphate in the new phosphodiester bond and release the beta and gamma phosphates as pyrophosphate. A gamma-only label leaves with that pyrophosphate.</p>
+  </div>
+  <div class="mb-q" data-answer="a">
+    <p class="mb-q-stem">7. A strand is 5′-CCGATCG-3′. Only its second cytosine is methylated. After complete bisulfite conversion and PCR, which corresponding sequence is expected?</p>
+    <label><input type="radio" name="d9q7" value="a"> 5′-TCGATTG-3′</label>
+    <label><input type="radio" name="d9q7" value="b"> 5′-CCGATCG-3′</label>
+    <label><input type="radio" name="d9q7" value="c"> 5′-CTGATCG-3′</label>
+    <label><input type="radio" name="d9q7" value="d"> 5′-TTGATTG-3′</label>
+    <p class="mb-q-why" hidden>The strand has cytosines in the first, second, and sixth positions. The second cytosine stays C. The other two become U chemically and T after PCR. The result is 5′-TCGATTG-3′.</p>
+  </div>
+  <div class="mb-q" data-answer="c">
+    <p class="mb-q-stem">8. After validated bisulfite sequencing, a CpG site has 30 C reads and 90 T reads. What is the observed protected-C fraction?</p>
+    <label><input type="radio" name="d9q8" value="a"> 75%</label>
+    <label><input type="radio" name="d9q8" value="b"> 33%</label>
+    <label><input type="radio" name="d9q8" value="c"> 25%</label>
+    <label><input type="radio" name="d9q8" value="d"> 30%</label>
+    <p class="mb-q-why" hidden>Protected-C fraction = 30 / (30 + 90) × 100 = 25%. Dividing C by T alone, or reversing the ratio, produces the other choices. The percentage is not a tumor-cell fraction.</p>
+  </div>
+  <div class="mb-q" data-answer="d">
+    <p class="mb-q-stem">9. Under validated conditions, HpaII does not cut a CCGG site and MspI does. Which explanation fits the usual internal-cytosine comparison?</p>
+    <label><input type="radio" name="d9q9" value="a"> The entire site is deleted</label>
+    <label><input type="radio" name="d9q9" value="b"> The tube contains no DNA</label>
+    <label><input type="radio" name="d9q9" value="c"> Both enzymes are inactive</label>
+    <label><input type="radio" name="d9q9" value="d"> The internal cytosine is methylated</label>
+    <p class="mb-q-why" hidden>Both enzymes recognize CCGG. HpaII is blocked by methylation of the internal cytosine, while MspI can still cut that modification in the usual comparison. A deletion or inactive MspI would not leave a successful MspI cut.</p>
+  </div>
+  <div class="mb-q" data-answer="d">
+    <p class="mb-q-stem">10. An RNA positive control fails, and a DNA amplification control passes. Which conclusion is best supported?</p>
+    <label><input type="radio" name="d9q10" value="a"> Extraction and reverse transcription are both proven valid</label>
+    <label><input type="radio" name="d9q10" value="b"> The patient specimen is necessarily target-negative</label>
+    <label><input type="radio" name="d9q10" value="c"> PCR cannot run on the instrument</label>
+    <label><input type="radio" name="d9q10" value="d"> Investigate RNA integrity, reverse transcription, and RNA-specific inhibition</label>
+    <p class="mb-q-why" hidden>The DNA control shows that amplification of DNA can succeed. Failure of the RNA control narrows attention to the RNA substrate, the reverse-transcription step, or an inhibitor that affects that reaction. It does not identify one cause and it does not call the patient specimen negative.</p>
+  </div>
+  <div class="mb-quiz-actions">
+    <button type="button" class="mb-quiz-check">Check answers</button>
+    <button type="button" class="mb-quiz-reset">Try again</button>
+  </div>
+  <p class="mb-quiz-score" aria-live="polite"></p>
+</div>
+<script src="mb-quiz.js"></script>
+<script>
+(function () {
+  var chains = {
+    restriction: ["Restriction digestion", "Property changed: backbone continuity.", "Observable output: fragment size or number."],
+    ligation: ["Ligation", "Property changed: covalent connection of ends.", "Observable output: joined DNA or a library molecule."],
+    labeling: ["Labeling", "Property changed: detectability.", "Observable output: light, color, or a radioactive signal."],
+    bisulfite: ["Bisulfite conversion", "Property changed: base identity at a susceptible cytosine.", "Observable output: a C/T sequence readout."],
+    rt: ["Reverse transcription", "Property changed: the molecular form of the information.", "Observable output: cDNA for amplification."]
+  };
+  document.querySelectorAll("[data-mb-chain]").forEach(function (root) {
+    var title = root.querySelector("[data-chain-title]");
+    var change = root.querySelector("[data-chain-change]");
+    var signal = root.querySelector("[data-chain-signal]");
+    root.querySelectorAll("[data-chain]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var row = chains[button.getAttribute("data-chain")];
+        root.querySelectorAll("[data-chain]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        title.textContent = row[0];
+        change.textContent = row[1];
+        signal.textContent = row[2];
+      });
+    });
+  });
+
+  var ends = {
+    ecori: ["EcoRI · G/AATTC", "5′ cohesive end, AATT.", "The overhang is named for the protruding strand’s terminus, not for the side of the page."],
+    psti: ["PstI · CTGCA/G", "3′ cohesive end, TGCA.", "A 3′ overhang is not interchangeable with a 5′ overhang, even when some letters match."],
+    smai: ["SmaI · CCC/GGG", "Blunt end.", "There is no single-stranded overhang. Blunt ends can join other blunt ends, usually less efficiently, and orientation is not inherent."],
+    bamhi: ["BamHI · G/GATCC", "5′ cohesive end, GATC.", "BglII (A/GATCT) also leaves 5′ GATC, so those products can join. Different enzyme names do not guarantee directional cloning."]
+  };
+  document.querySelectorAll("[data-mb-ends]").forEach(function (root) {
+    var title = root.querySelector("[data-end-title]");
+    var kind = root.querySelector("[data-end-kind]");
+    var note = root.querySelector("[data-end-note]");
+    root.querySelectorAll("[data-end]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var row = ends[button.getAttribute("data-end")];
+        root.querySelectorAll("[data-end]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        title.textContent = row[0];
+        kind.textContent = row[1];
+        note.textContent = row[2];
+      });
+    });
+  });
+
+  var steps = [
+    {
+      title: "Original DNA",
+      bases: ["A", "C", "G", "T", "C", "G"],
+      mark: [1],
+      changed: [],
+      note: "5′-ACGTCG-3′. The amber base is the methylated cytosine. The other cytosine is still unmodified."
+    },
+    {
+      title: "After bisulfite",
+      bases: ["A", "C", "G", "T", "U", "G"],
+      mark: [1],
+      changed: [4],
+      note: "Chemistry converts the susceptible cytosine to uracil. The methylated cytosine is retained. This step is not yet PCR."
+    },
+    {
+      title: "After PCR",
+      bases: ["A", "C", "G", "T", "T", "G"],
+      mark: [1],
+      changed: [4],
+      note: "A polymerase copies uracil by inserting A, so the corresponding strand shows T. The protected position remains C. Conventional bisulfite does not separate 5-methylcytosine from 5-hydroxymethylcytosine."
+    }
+  ];
+  document.querySelectorAll("[data-mb-bisulfite]").forEach(function (root) {
+    var title = root.querySelector("[data-bisulfite-title]");
+    var list = root.querySelector("[data-bisulfite-bases]");
+    var note = root.querySelector("[data-bisulfite-note]");
+    function show(index) {
+      var step = steps[index];
+      title.textContent = step.title;
+      note.textContent = step.note;
+      list.replaceChildren();
+      step.bases.forEach(function (base, i) {
+        var item = document.createElement("li");
+        item.textContent = base;
+        if (step.mark.indexOf(i) !== -1) item.classList.add("is-mark");
+        if (step.changed.indexOf(i) !== -1) item.classList.add("is-changed");
+        list.appendChild(item);
+      });
+    }
+    show(0);
+    root.querySelectorAll("[data-step]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        root.querySelectorAll("[data-step]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        show(Number(button.getAttribute("data-step")));
+      });
+    });
+  });
+})();
+</script>
+```
+
+## Sources and figure note
+
+All figures on this page are original SVG study schematics. The three practice panels use only the contrasts in this lesson. No third-party images are embedded. The primary lesson source is the supplied *MB(ASCP) Lesson 9* expanded chapter, Manipulation of DNA and RNA. That chapter identifies Lela Buckingham, *Molecular Diagnostics: Fundamentals, Methods, and Clinical Applications*, 3rd ed., F.A. Davis, 2019, including printed pp. 12–19, 35–37, 65–69, 113–115, 126–132, 236–238, and 262–265, and it flags a polymerase III attribution in that book’s nick-translation discussion as misleading because classical nick translation uses DNA polymerase I. It also names the ASCP Board of Certification examination content guideline revised December 5, 2025, section II.B; New England Biolabs recognition-sequence, cleavage, and DNA-labeling references; Addgene molecular cloning notes; a 2021 review of techniques for detection of sickle cell disease; a historical 267 bp MnlI Factor V Leiden assay description; methods for detecting methylated and hydroxymethylated cytosine (*Biomolecules*, 2024;14:1346); Illumina’s bisulfite sequencing overview; the 2022 CAP/AANP/AMP/SNO guideline on molecular biomarker testing for diffuse gliomas; GeneReviews on Lynch syndrome; and Thermo Fisher reverse-transcription setup notes. The HBB fragment lengths in these notes are the chapter’s hypothetical teaching sizes. The F5 fragment lengths belong to the cited 267 bp design. Use the current ASCP Board of Certification content guideline to confirm scope for your examination date.
