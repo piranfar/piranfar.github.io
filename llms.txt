@@ -62,6 +62,7 @@ MB(ASCP) exam track:
 - Human and microbial genetics — https://vahhabpiranfar.com/mb-ascp/06-human-microbial-genetics.html
 - Nucleic acid extraction and isolation — https://vahhabpiranfar.com/mb-ascp/07-nucleic-acid-extraction-and-isolation.html
 - Nucleic acid quantification and quality — https://vahhabpiranfar.com/mb-ascp/08-nucleic-acid-quantification-and-quality.html
+- Manipulation of DNA and RNA — https://vahhabpiranfar.com/mb-ascp/09-manipulation-of-dna-and-rna.html
 
 ## Selected research (sole author unless noted)
 
