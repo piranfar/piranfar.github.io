@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Short lessons on antibiotic PK/PD modeling, bacterial genetics, and a preview of the latest MB(ASCP) study notes.">
+<meta name="description" content="MB(ASCP) study notes first, then short lessons on antibiotic PK/PD modeling and bacterial genetics.">
 
 <title>Learning | Vahhab Piranfar – Vahhab Piranfar</title>
 <style>
@@ -43,10 +43,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e129801d9c101e069b00c6e0cce4b65f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e129801d9c101e069b00c6e0cce4b65f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7c29f132edbcd49c273743e83e9b47ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e129801d9c101e069b00c6e0cce4b65f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -85,7 +89,8 @@ ul.task-list li input[type="checkbox"] {
 
     const options = {
       valueNames: ['listing-date','listing-title','listing-description','listing-categories','listing-reading-time',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
+      page: 5,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
       searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
 
@@ -202,16 +207,178 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" type="application/rss+xml" title="Vahhab Piranfar" href="learning.xml" data-external="1"><meta property="og:title" content="Learning | Vahhab Piranfar">
-<meta property="og:description" content="Short lessons on antibiotic PK/PD modeling, bacterial genetics, and a preview of the latest MB(ASCP) study notes.">
+<meta property="og:description" content="MB(ASCP) study notes first, then short lessons on antibiotic PK/PD modeling and bacterial genetics.">
 <meta property="og:image" content="https://vahhabpiranfar.com/profile.jpg">
 <meta property="og:site_name" content="Vahhab Piranfar">
 <meta name="twitter:title" content="Learning | Vahhab Piranfar">
-<meta name="twitter:description" content="Short lessons on antibiotic PK/PD modeling, bacterial genetics, and a preview of the latest MB(ASCP) study notes.">
+<meta name="twitter:description" content="MB(ASCP) study notes first, then short lessons on antibiotic PK/PD modeling and bacterial genetics.">
 <meta name="twitter:image" content="https://vahhabpiranfar.com/profile.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -255,6 +422,7 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -264,9 +432,10 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(21)</span></div><div class="category" data-category="QW50aWJpb3RpYyUyMFBLJTJGUEQ=">Antibiotic PK/PD <span class="quarto-category-count">(11)</span></div><div class="category" data-category="QmFjdGVyaWFsJTIwR2VuZXRpY3M=">Bacterial Genetics <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TGVhcm5pbmc=">Learning <span class="quarto-category-count">(14)</span></div><div class="category" data-category="TUItQVNDUA==">MB-ASCP <span class="quarto-category-count">(7)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(23)</span></div><div class="category" data-category="QW50aWJpb3RpYyUyMFBLJTJGUEQ=">Antibiotic PK/PD <span class="quarto-category-count">(11)</span></div><div class="category" data-category="QmFjdGVyaWFsJTIwR2VuZXRpY3M=">Bacterial Genetics <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TGVhcm5pbmc=">Learning <span class="quarto-category-count">(14)</span></div><div class="category" data-category="TUItQVNDUA==">MB-ASCP <span class="quarto-category-count">(9)</span></div></div></div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -275,7 +444,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Short lessons on antibiotic PK/PD modeling, bacterial genetics, and a preview of the latest MB(ASCP) study notes.
+    MB(ASCP) study notes first, then short lessons on antibiotic PK/PD modeling and bacterial genetics.
   </div>
 </div>
 
@@ -293,40 +462,26 @@ window.Quarto = {
 
 
 <div class="learning-intro">
-<p><span class="learning-eyebrow">Tutorials · Modeling intuition · Not clinical advice</span></p>
+<p><span class="learning-eyebrow">MB(ASCP) first · Modeling notes · Not clinical advice</span></p>
 <p class="learning-lead">
-Short, plain-language notes on antibiotic exposure, target attainment, and the bacterial biology that turns genotype into the phenotypes we simulate. The full MB(ASCP) lesson index lives on its own page so this list stays focused on modeling notes.
+The exam track is the first block on this page, with the three newest MB(ASCP) lessons linked directly. Modeling notes on antibiotic exposure and bacterial genetics stay below, five at a time, with the rest on the next pages of that list.
 </p>
 </div>
 <section id="learning-tracks" class="level2">
 <h2 class="anchored" data-anchor-id="learning-tracks">Learning tracks</h2>
 <div class="learning-tracks">
-<div class="learning-track learning-track--primary">
-<p><span class="learning-track-label">Primary track</span></p>
-<section id="antibiotic-pkpd-essentials" class="level3">
-<h3 class="anchored" data-anchor-id="antibiotic-pkpd-essentials">Antibiotic PK/PD essentials</h3>
-<p>MIC and indices, PTA/CFR, free drug, infusion mode, joint BL/BLI targets, provenance, effect site, renal strata, inoculum effect, and a CAZ-AVI style case.</p>
-</section>
-</div>
-<div class="learning-track">
-<p><span class="learning-track-label">Secondary track</span></p>
-<section id="bacterial-genetics-for-modelers" class="level3">
-<h3 class="anchored" data-anchor-id="bacterial-genetics-for-modelers">Bacterial genetics for modelers</h3>
-<p>Chromosome versus plasmid resistance, HGT-driven MIC ecology, and short-read plasmid detection versus reconstruction for AMR genomics.</p>
-</section>
-</div>
 <div class="learning-track-exam-stack">
 <a class="learning-track learning-track--exam learning-track--hub" href="mb-ascp.html">
-  <span class="learning-track-label">Exam track · open full index</span>
+  <span class="learning-track-label">Exam track</span>
   <h3 class="anchored">MB(ASCP) foundations</h3>
-  <p>Click this card for the dedicated MB(ASCP) lesson page. Search engines and study sessions both land there. The three newest lessons are previewed under the card.</p>
-  <span class="learning-track-cta">Browse all MB lessons →</span>
+  <p>Nucleic acids through extraction, quantification, and manipulation. Open a lesson below, or the full index.</p>
+  <span class="learning-track-cta">All MB lessons →</span>
 </a>
 <div class="learning-track-latest">
 <p><span class="learning-track-latest-label">Newest three lessons</span></p>
 <div id="listing-mb-latest" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="TUItQVNDUA==" data-listing-date-sort="1797570000000" data-listing-file-modified-sort="1797039826432" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="36" data-listing-word-count-sort="7147">
+<div class="quarto-post image-right" data-index="0" data-categories="TUItQVNDUA==" data-listing-date-sort="1797570000000" data-listing-file-modified-sort="1797041326084" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="36" data-listing-word-count-sort="7147">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./mb-ascp/09-manipulation-of-dna-and-rna.html" class="no-external">MB 9. Manipulation of DNA and RNA</a>
@@ -337,7 +492,7 @@ Short, plain-language notes on antibiotic exposure, target attainment, and the b
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="TUItQVNDUA==" data-listing-date-sort="1796965200000" data-listing-file-modified-sort="1797039831832" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="32" data-listing-word-count-sort="6373">
+<div class="quarto-post image-right" data-index="1" data-categories="TUItQVNDUA==" data-listing-date-sort="1796965200000" data-listing-file-modified-sort="1797041326083" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="32" data-listing-word-count-sort="6373">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="./mb-ascp/08-nucleic-acid-quantification-and-quality.html" class="no-external">MB 8. Nucleic acid quantification and quality</a>
@@ -364,10 +519,27 @@ Short, plain-language notes on antibiotic exposure, target attainment, and the b
 </div>
 </div>
 </div>
+<div class="learning-track-row">
+<div class="learning-track learning-track--primary">
+<p><span class="learning-track-label">Primary track</span></p>
+<section id="antibiotic-pkpd-essentials" class="level3">
+<h3 class="anchored" data-anchor-id="antibiotic-pkpd-essentials">Antibiotic PK/PD essentials</h3>
+<p>MIC and indices, PTA/CFR, free drug, infusion mode, joint BL/BLI targets, provenance, effect site, renal strata, inoculum effect, and a CAZ-AVI style case.</p>
+</section>
+</div>
+<div class="learning-track">
+<p><span class="learning-track-label">Secondary track</span></p>
+<section id="bacterial-genetics-for-modelers" class="level3">
+<h3 class="anchored" data-anchor-id="bacterial-genetics-for-modelers">Bacterial genetics for modelers</h3>
+<p>Chromosome versus plasmid resistance, HGT-driven MIC ecology, and short-read plasmid detection versus reconstruction for AMR genomics.</p>
+</section>
+</div>
+</div>
 </div>
 </section>
-<section id="lessons" class="level2">
-<h2 class="anchored" data-anchor-id="lessons">Lessons</h2>
+<section id="recent-modeling-notes" class="level2">
+<h2 class="anchored" data-anchor-id="recent-modeling-notes">Recent modeling notes</h2>
+<p>The five newest notes are on this page. The page links under the list open the rest.</p>
 <div id="listing-learning-posts" class="quarto-listing quarto-listing-container-default">
 <div class="listing-actions-group">
     <div class="input-group input-group-sm quarto-listing-filter">
@@ -728,6 +900,9 @@ Aug 30, 2026
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
+<nav id="learning-posts-pagination" class="listing-pagination" aria-label="Page Navigation">
+  <ul class="pagination"></ul>
+</nav>
 </div>
 
 
@@ -737,6 +912,19 @@ Aug 30, 2026
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {

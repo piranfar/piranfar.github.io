@@ -1,7 +1,7 @@
 ---
 title: "Learning"
 pagetitle: "Learning | Vahhab Piranfar"
-description: "Short lessons on antibiotic PK/PD modeling, bacterial genetics, and a preview of the latest MB(ASCP) study notes."
+description: "MB(ASCP) study notes first, then short lessons on antibiotic PK/PD modeling and bacterial genetics."
 toc: false
 listing:
   - id: learning-posts
@@ -13,7 +13,7 @@ listing:
     fields: [date, title, description, categories, reading-time]
     sort-ui: false
     filter-ui: true
-    page-size: 20
+    page-size: 5
   - id: mb-latest
     contents: mb-ascp
     sort: "lesson desc"
@@ -28,14 +28,34 @@ page-layout: full
 ---
 
 ::: {.learning-intro}
-<span class="learning-eyebrow">Tutorials · Modeling intuition · Not clinical advice</span>
+<span class="learning-eyebrow">MB(ASCP) first · Modeling notes · Not clinical advice</span>
 
-<p class="learning-lead">Short, plain-language notes on antibiotic exposure, target attainment, and the bacterial biology that turns genotype into the phenotypes we simulate. The full MB(ASCP) lesson index lives on its own page so this list stays focused on modeling notes.</p>
+<p class="learning-lead">The exam track is the first block on this page, with the three newest MB(ASCP) lessons linked directly. Modeling notes on antibiotic exposure and bacterial genetics stay below, five at a time, with the rest on the next pages of that list.</p>
 :::
 
 ## Learning tracks
 
 ::: {.learning-tracks}
+
+::: {.learning-track-exam-stack}
+```{=html}
+<a class="learning-track learning-track--exam learning-track--hub" href="mb-ascp.html">
+  <span class="learning-track-label">Exam track</span>
+  <h3>MB(ASCP) foundations</h3>
+  <p>Nucleic acids through extraction, quantification, and manipulation. Open a lesson below, or the full index.</p>
+  <span class="learning-track-cta">All MB lessons →</span>
+</a>
+```
+
+::: {.learning-track-latest}
+<span class="learning-track-latest-label">Newest three lessons</span>
+
+:::{#mb-latest}
+:::
+:::
+:::
+
+::: {.learning-track-row}
 
 ::: {.learning-track .learning-track--primary}
 <span class="learning-track-label">Primary track</span>
@@ -53,27 +73,12 @@ MIC and indices, PTA/CFR, free drug, infusion mode, joint BL/BLI targets, proven
 Chromosome versus plasmid resistance, HGT-driven MIC ecology, and short-read plasmid detection versus reconstruction for AMR genomics.
 :::
 
-::: {.learning-track-exam-stack}
-```{=html}
-<a class="learning-track learning-track--exam learning-track--hub" href="mb-ascp.html">
-  <span class="learning-track-label">Exam track · open full index</span>
-  <h3>MB(ASCP) foundations</h3>
-  <p>Click this card for the dedicated MB(ASCP) lesson page. Search engines and study sessions both land there. The three newest lessons are previewed under the card.</p>
-  <span class="learning-track-cta">Browse all MB lessons →</span>
-</a>
-```
-
-::: {.learning-track-latest}
-<span class="learning-track-latest-label">Newest three lessons</span>
-
-:::{#mb-latest}
-:::
 :::
 :::
 
-:::
+## Recent modeling notes
 
-## Lessons
+The five newest notes are on this page. The page links under the list open the rest.
 
 :::{#learning-posts}
 :::
